@@ -1,5 +1,5 @@
-/* mobile phone and smart portable devices */
-@media screen and (max-width: 479px) 
+/* Compact navigation */
+@media screen and (max-width: 767px)
   .main
     padding-top 40pt
   .navbar
@@ -93,9 +93,8 @@
           line-height: 2.5em
         &.active 
           display: block
-          white-space nowrap
+          white-space normal
           box-sizing border-box
-          overflow-x auto
 
         .dark-theme & 
           background: $dark-background-color
@@ -107,6 +106,7 @@
     
   
 
+@media screen and (max-width: 479px)
   .archive
     width 90%
     & .archive-item

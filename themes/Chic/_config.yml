@@ -3,10 +3,11 @@ navname: YuYi's Blog
 
 # navigatior items
 nav:
-  Posts: /archives
-  Categories: /category
-  Tags: /tag
-  About: /about
+  Posts: /archives/
+  Android: /android/
+  iOS: /ios/
+  AI: /ai/
+  About: /about/
 
 # favicon
 favicon: /favicon.png
