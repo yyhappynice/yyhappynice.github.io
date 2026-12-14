@@ -27,6 +27,10 @@ $font-size-32= 2rem
 
 // book-toc
 
+@media screen and (min-width: 1280px) and (prefers-reduced-motion: no-preference)
+  html:has(.post-toc)
+    scroll-behavior smooth
+
 .post-toc
   position fixed
   top 32px+63px // top value = (navbar>continer).height + (.post-wrap).padding-top
@@ -59,8 +63,11 @@ $font-size-32= 2rem
 
   .toc-link::before 
     background-color white
-  .is-active-link::before 
-    background-color $light-post-link-color
+  .is-active-link::before
+    background-color #0052ff
+    width 3px
+    height 20px
+    margin-top calc(0.5lh - 10px)
   .tocbot-list-menu 
     margin $padding-16 $padding-12
     font-size $font-size-12

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="250" viewBox="0 0 540 250" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif" fill="#142947">
+  <title id="title">IEEE 754 二进制浮点数的三个字段</title>
+  <desc id="desc">两条色带各占一行，按各字段在本行所占比例绘制。Float 共 32 位，Double 共 64 位，最高位均为符号位。</desc>
+  <rect width="540" height="250" rx="12" fill="#f3f7ff"/>
+  <g font-size="18">
+    <rect x="30" y="20" width="17" height="17" rx="4" fill="#d7542a"/><text x="56" y="35">符号位</text>
+    <rect x="193" y="20" width="17" height="17" rx="4" fill="#0052ff"/><text x="219" y="35">指数字段</text>
+    <rect x="365" y="20" width="17" height="17" rx="4" fill="#b8d5ff"/><text x="391" y="35">小数字段</text>
+  </g>
+  <g font-weight="600" font-size="19">
+    <text x="30" y="77">Float · 32 位</text>
+    <text x="510" y="77" text-anchor="end">1 + 8 + 23</text>
+    <text x="30" y="168">Double · 64 位</text>
+    <text x="510" y="168" text-anchor="end">1 + 11 + 52</text>
+  </g>
+  <g text-anchor="middle" font-size="18" font-weight="600">
+    <rect x="30" y="89" width="15" height="42" fill="#d7542a"/>
+    <rect x="45" y="89" width="120" height="42" fill="#0052ff"/>
+    <rect x="165" y="89" width="345" height="42" fill="#b8d5ff"/>
+    <text x="105" y="116" fill="white">8 位</text><text x="337.5" y="116">23 位</text>
+    <rect x="30" y="180" width="7.5" height="42" fill="#d7542a"/>
+    <rect x="37.5" y="180" width="82.5" height="42" fill="#0052ff"/>
+    <rect x="120" y="180" width="390" height="42" fill="#b8d5ff"/>
+    <text x="78.75" y="207" fill="white">11 位</text><text x="315" y="207">52 位</text>
+  </g>
+</svg>

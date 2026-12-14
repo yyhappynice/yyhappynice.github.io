@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="154" viewBox="0 0 540 154" role="img" aria-labelledby="title" text-anchor="middle" font-family="system-ui, sans-serif">
+<title id="title">两个名字共同引用一个列表</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7Z" fill="#8da8d2"/></marker></defs>
+<rect width="540" height="154" rx="12" fill="#f3f7ff"/>
+<rect x="31" y="20" width="178" height="40" rx="8" fill="#ffffff" stroke="#cbd9f1"/>
+<text x="120" y="46" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">scores</text>
+<rect x="31" y="92" width="178" height="40" rx="8" fill="#ffffff" stroke="#cbd9f1"/>
+<text x="120" y="118" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">sameScores</text>
+<path d="M209 40H240L278 68H297" fill="none" stroke="#8da8d2" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M209 112H240L278 84H297" fill="none" stroke="#8da8d2" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="298" y="56" width="220" height="40" rx="8" fill="#0052ff" stroke="#0052ff"/>
+<text x="408" y="82" font-size="19" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#fff">[80, 90, 100]</text>
+<text x="408" y="129" font-size="18" font-weight="500" fill="#465e7b">同一个列表</text>
+</svg>

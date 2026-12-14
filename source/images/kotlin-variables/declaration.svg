@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="123" viewBox="0 0 540 123" role="img" aria-labelledby="title" text-anchor="middle" font-family="system-ui, sans-serif">
+<title id="title">拆解 Kotlin 变量声明</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7Z" fill="#8da8d2"/></marker></defs>
+<rect width="540" height="123" rx="12" fill="#f3f7ff"/>
+<text x="77" y="43" font-size="26" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0052ff">val</text>
+<path d="M77 56v19" fill="none" stroke="#8da8d2" stroke-width="1.8"/>
+<text x="77" y="100" font-size="19" font-weight="500" fill="#142947">声明方式</text>
+<text x="206" y="43" font-size="26" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0052ff">age</text>
+<path d="M206 56v19" fill="none" stroke="#8da8d2" stroke-width="1.8"/>
+<text x="206" y="100" font-size="19" font-weight="500" fill="#142947">变量名</text>
+<text x="335" y="43" font-size="26" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0052ff">Int</text>
+<path d="M335 56v19" fill="none" stroke="#8da8d2" stroke-width="1.8"/>
+<text x="335" y="100" font-size="19" font-weight="500" fill="#142947">类型</text>
+<text x="463" y="43" font-size="26" font-weight="700" font-family="Menlo,Consolas,monospace" fill="#0052ff">18</text>
+<path d="M463 56v19" fill="none" stroke="#8da8d2" stroke-width="1.8"/>
+<text x="463" y="100" font-size="19" font-weight="500" fill="#142947">初始值</text>
+<text x="267" y="43" font-size="25" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">:</text>
+<text x="398" y="43" font-size="25" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">=</text>
+</svg>

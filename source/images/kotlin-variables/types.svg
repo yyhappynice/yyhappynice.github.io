@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="298" viewBox="0 0 540 298" role="img" aria-labelledby="title" text-anchor="middle" font-family="system-ui, sans-serif">
+<title id="title">Kotlin 类型关系节选</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7Z" fill="#8da8d2"/></marker></defs>
+<rect width="540" height="298" rx="12" fill="#f3f7ff"/>
+<rect x="218" y="18" width="104" height="40" rx="8" fill="#0052ff" stroke="#0052ff"/>
+<text x="270" y="44" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#fff">Any</text>
+<path d="M270 58V76 M83 96V76H464V96 M207 76V96 M327 76V96" fill="none" stroke="#8da8d2" stroke-width="1.8"/>
+<rect x="26" y="96" width="114" height="40" rx="8" fill="#0052ff" stroke="#0052ff"/>
+<text x="83" y="122" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#fff">Number</text>
+<rect x="155" y="96" width="104" height="40" rx="8" fill="#ffffff" stroke="#cbd9f1"/>
+<text x="207" y="122" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">String</text>
+<rect x="279" y="96" width="96" height="40" rx="8" fill="#ffffff" stroke="#cbd9f1"/>
+<text x="327" y="122" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">Char</text>
+<rect x="407" y="96" width="114" height="40" rx="8" fill="#ffffff" stroke="#cbd9f1"/>
+<text x="464" y="122" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">Boolean</text>
+<path d="M83 136V166" fill="none" stroke="#8da8d2" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="26" y="167" width="495" height="112" rx="10" fill="#e3edff"/>
+<rect x="43" y="176" width="140" height="40" rx="8" fill="#ffffff" stroke="#cbd9f1"/>
+<text x="113" y="202" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">Byte</text>
+<rect x="204" y="176" width="140" height="40" rx="8" fill="#ffffff" stroke="#cbd9f1"/>
+<text x="274" y="202" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">Short</text>
+<rect x="365" y="176" width="140" height="40" rx="8" fill="#ffffff" stroke="#cbd9f1"/>
+<text x="435" y="202" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">Int</text>
+<rect x="43" y="229" width="140" height="40" rx="8" fill="#ffffff" stroke="#cbd9f1"/>
+<text x="113" y="255" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">Long</text>
+<rect x="204" y="229" width="140" height="40" rx="8" fill="#ffffff" stroke="#cbd9f1"/>
+<text x="274" y="255" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">Float</text>
+<rect x="365" y="229" width="140" height="40" rx="8" fill="#ffffff" stroke="#cbd9f1"/>
+<text x="435" y="255" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">Double</text>
+</svg>

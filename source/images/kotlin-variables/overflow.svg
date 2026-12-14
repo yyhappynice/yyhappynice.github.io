@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="207" viewBox="0 0 540 207" role="img" aria-labelledby="title" text-anchor="middle" font-family="system-ui, sans-serif">
+<title id="title">32 位有符号整数加一溢出</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7Z" fill="#8da8d2"/></marker></defs>
+<rect width="540" height="207" rx="12" fill="#f3f7ff"/>
+<text x="270" y="35" font-size="19" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">Int.MAX_VALUE    2,147,483,647</text>
+<text x="41" y="67" font-size="19" font-weight="800" font-family="Menlo,Consolas,monospace" fill="#0052ff">0</text>
+<text x="55" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="69" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="83" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="97" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="111" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="125" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="139" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="161" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="175" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="189" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="203" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="217" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="231" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="245" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="259" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="281" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="295" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="309" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="323" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="337" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="351" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="365" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="379" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="401" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="415" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="429" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="443" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="457" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="471" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="485" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="499" y="67" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">1</text>
+<text x="270" y="151" font-size="19" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">Int.MIN_VALUE   −2,147,483,648</text>
+<text x="41" y="183" font-size="19" font-weight="800" font-family="Menlo,Consolas,monospace" fill="#0052ff">1</text>
+<text x="55" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="69" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="83" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="97" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="111" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="125" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="139" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="161" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="175" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="189" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="203" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="217" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="231" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="245" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="259" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="281" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="295" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="309" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="323" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="337" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="351" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="365" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="379" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="401" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="415" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="429" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="443" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="457" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="471" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="485" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<text x="499" y="183" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">0</text>
+<path d="M270 78v45" fill="none" stroke="#8da8d2" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="307" y="108" font-size="19" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#0052ff">+ 1</text>
+</svg>

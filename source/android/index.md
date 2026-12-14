@@ -1,11 +1,11 @@
 ---
-title: Android 学习地图
+title: Android 技术地图
 layout: page
 ---
 
 <h2 class="study-stage" id="language">01 Kotlin 语言基础</h2>
 
-- Kotlin 变量、类型推断与数值运算
+- {% post_link kotlin-variables-and-numbers 'Kotlin 变量、类型推断与数值运算' %}
 - Kotlin 空安全与可空类型
 - 函数、Lambda 与高阶函数
 - 集合操作与函数式编程

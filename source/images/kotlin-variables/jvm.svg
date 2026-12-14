@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="342" viewBox="0 0 540 342" role="img" aria-labelledby="title" text-anchor="middle" font-family="system-ui, sans-serif">
+<title id="title">Kotlin 在桌面和 Android 上的编译与执行</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7Z" fill="#8da8d2"/></marker></defs>
+<rect width="540" height="342" rx="12" fill="#f3f7ff"/>
+<rect x="170" y="16" width="200" height="40" rx="8" fill="#ffffff" stroke="#cbd9f1"/>
+<text x="270" y="42" font-size="18" font-weight="600" fill="#142947">Kotlin 源码</text>
+<path d="M270 56v41" fill="none" stroke="#8da8d2" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="355" y="83" font-size="16" font-weight="500" fill="#465e7b">Kotlin 编译器</text>
+<rect x="168" y="98" width="204" height="40" rx="8" fill="#0052ff" stroke="#0052ff"/>
+<text x="270" y="124" font-size="20" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#fff">.class</text>
+<path d="M270 138V160H128V244" fill="none" stroke="#8da8d2" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M270 160H412V194" fill="none" stroke="#8da8d2" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="38" y="245" width="180" height="40" rx="8" fill="#ffffff" stroke="#cbd9f1"/>
+<text x="128" y="271" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">JVM</text>
+<rect x="322" y="195" width="180" height="40" rx="8" fill="#ffffff" stroke="#cbd9f1"/>
+<text x="412" y="221" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">DEX</text>
+<text x="348" y="184" font-size="16" font-weight="500" font-family="Menlo,Consolas,monospace" fill="#465e7b">D8 / R8</text>
+<path d="M412 235v20" fill="none" stroke="#8da8d2" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="322" y="256" width="180" height="40" rx="8" fill="#ffffff" stroke="#cbd9f1"/>
+<text x="412" y="282" font-size="18" font-weight="600" font-family="Menlo,Consolas,monospace" fill="#142947">ART</text>
+<text x="128" y="315" font-size="16" font-weight="500" fill="#465e7b">桌面 JVM</text>
+<text x="412" y="322" font-size="16" font-weight="500" fill="#465e7b">Android</text>
+</svg>

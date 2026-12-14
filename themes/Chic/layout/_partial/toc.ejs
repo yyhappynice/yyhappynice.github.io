@@ -9,25 +9,16 @@
 </div>
 
 <script>
-    var tocbot_timer;
     var DEPTH_MAX = 6; // 为 6 时展开所有
     var tocbot_default_config = {
         tocSelector: '.tocbot-list',
         contentSelector: '.post-content',
         headingSelector: 'h1, h2, h3, h4, h5',
         orderedList: false,
-        scrollSmooth: true,
-        onClick: extend_click,
+        // 浏览器负责锚点滚动，Tocbot 跟随滚动更新高亮与折叠状态。
+        scrollSmooth: false,
+        hasInnerContainers: true,
     };
-
-    function extend_click() {
-        clearTimeout(tocbot_timer);
-        tocbot_timer = setTimeout(function () {
-            tocbot.refresh(obj_merge(tocbot_default_config, {
-                hasInnerContainers: true
-            }));
-        }, 420); // 这个值是由 tocbot 源码里定义的 scrollSmoothDuration 得来的
-    }
 
     document.ready(function () {
         console.log('TOC: Document ready, initializing tocbot...');
