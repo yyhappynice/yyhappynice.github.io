@@ -9,8 +9,8 @@ body
   font-size: 15px
 
 body:not(.dark-theme) .highlight
-  background: rgba(0,0,0,.02)
-  border: 1px solid #f0f0f0
+  background: $light-code-background-color
+  border: 1px solid $light-border-color
   border-radius: 4px
 
 .post-wrap
@@ -23,24 +23,11 @@ body:not(.dark-theme) .highlight
 .post-content
   figure.highlight .code pre
     margin: 0
-  blockquote
-    border-left: 4px solid #0052ffe0!important
-    background: #0052ff0f
-  a
-    color: #ef3982
-  table
-    thead
-      background: rgba(0, 82, 255, 0.9)
-      color: #fff
   h2
     font-size: 1.4em
-    color: rgb(0, 82, 255)
-    &::before
-      color: rgb(0, 82, 255)
   h3
     position: relative
     display: block
-    color: rgb(0, 82, 255)
     &::before
       content: ''
       position: absolute
@@ -49,8 +36,9 @@ body:not(.dark-theme) .highlight
       transform: translateY(-68%)
       width: 6px
       height: 28px
-      background: rgb(255, 218, 169)
-
+      background: $light-accent-muted-color
+      .dark-theme &
+        background: $dark-accent-muted-color
 
     &::after
       content: ''
@@ -60,13 +48,10 @@ body:not(.dark-theme) .highlight
       transform: translateY(-68%)
       width: 6px
       height: 28px
-      background: rgb(0, 82, 255)
+      background: currentColor
 
     a
       padding-left: 10px
-  h4
-    &::before
-      color: rgb(0, 82, 255)
   ol
     padding-left: 30px
     li::marker

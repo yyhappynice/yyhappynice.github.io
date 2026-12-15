@@ -49,16 +49,10 @@ a
   transition color 0.2s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease
   cursor pointer
 
-  &:hover
+  &:hover, &:focus-visible
     color $light-global-link-hover-color
-    text-decoration none
-    transition color 0.2s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease
 
   .dark-theme &
     color $dark-global-link-color
-    text-decoration none
-    transition color 0.2s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease
-    &:hover
+    &:hover, &:focus-visible
       color $dark-global-link-hover-color
-      text-decoration none
-      transition color 0.2s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease

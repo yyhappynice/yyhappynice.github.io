@@ -9,22 +9,24 @@
   .post-title
     font-size 2em
     line-height 1.5em
+    color $light-heading-color
+    .dark-theme &
+      color $dark-heading-color
 
   .post-meta
-    color rgba(85, 85, 85, 0.52941) !important
+    color $light-font-secondary-color
     .dark-theme &
-      color $dark-font-secondary-color !important
+      color $dark-font-secondary-color
 
     a
       color $light-post-link-color
       .dark-theme &
         color $dark-post-link-color
 
-      &:hover
-        color $light-post-link-hover-color
-        .dark-theme &
-          color $dark-post-link-hover-color
-        
-      
-    
-  
+    .post-time a
+      color inherit
+
+    a:hover, a:focus-visible
+      color $light-post-link-hover-color
+      .dark-theme &
+        color $dark-post-link-hover-color

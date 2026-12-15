@@ -1,6 +1,6 @@
 /** pagination **/
 
-.pagination 
+.pagination
   display flex
   flex-direction row
   justify-content center
@@ -8,74 +8,52 @@
   white-space nowrap
   width 100%
   padding-top 2em
-  a,span
+  a, span
     -webkit-font-smoothing antialiased
     font-size 12px
-    color #bfbfbf
+    color $light-pagination-link-color
     letter-spacing 0.1em
     font-weight 700
     padding 5px 5px
     text-decoration none
     transition 0.3s
-  
+    .dark-theme &
+      color $dark-pagination-link-color
+
   .page-number
     padding-bottom 3px
     margin 0 20px
     box-sizing border-box
     position relative
     display inline
-    &.disabled 
+    &.disabled
       display none
-    
-    &:hover a 
-      color  $light-pagination-link-active-color
-    
 
-    .dark-theme &:hover a 
-      color  $dark-pagination-link-active-color
-    
-
-    &:before,
-    &:after 
+    &::before, &::after
       position absolute
       content ""
       width 0
       height 1px
-      background $light-pagination-link-active-color
-      transition 0.3s
-      bottom 0px
-    
-    .dark-theme &:before,
-    .dark-theme &:after
-      background $dark-pagination-link-active-color
-    
+      background currentColor
+      transition width 0.3s
+      bottom 0
 
-    &:before .current,
-    &:after .current
-      width 100%
-    
-    &:before 
+    &::before
       left 50%
-    
-    &:after 
+
+    &::after
       right 50%
-    
-    &:hover 
-      &:before,
-      &:after 
+
+    &:hover, &:focus-visible
+      color $light-global-link-hover-color
+      .dark-theme &
+        color $dark-global-link-hover-color
+      &::before, &::after
         width 50%
-      
-    
+
     &.current
       color $light-pagination-link-active-color
-      
-
       .dark-theme &
         color $dark-pagination-link-active-color
-      
-      &:before,
-      &:after 
+      &::before, &::after
         width 60%
-      
-    
-  

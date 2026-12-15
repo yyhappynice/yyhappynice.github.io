@@ -10,40 +10,26 @@
     padding-top .8em
     padding-bottom .3em
     margin: 0
-  h1::before
-       content "#"
-       margin-right 5px
-       color $light-post-link-color
-       .dark-theme &
-         color $dark-post-link-color
-  h2::before
-       content "#"
-       margin-right 5px
-       color $light-post-link-color
-       .dark-theme &
-         color $dark-post-link-color
+  h2, h3, h1::before, h4::before
+    color $light-accent-color
+    .dark-theme &
+      color $dark-accent-color
 
-  h3::before
-       content "|"
-       margin-right 5px
-       color $light-post-link-color
-       .dark-theme &
-         color $dark-post-link-color
+  h1::before, h2::before
+    content "#"
+    margin-right 5px
   h4::before
-       content "*"
-       margin-right 5px
-       color $light-post-link-color
-       .dark-theme &
-         color $dark-post-link-color
+    content "*"
+    margin-right 5px
 
   a
     color $light-post-link-color
     .dark-theme &
       color $dark-post-link-color
 
-  a:hover
+  a:hover, a:focus-visible
     color $light-post-link-hover-color
-    .dark-theme &:hover
+    .dark-theme &
       color $dark-post-link-hover-color
       text-decoration underline
 
@@ -96,11 +82,15 @@
     border-spacing 0
     thead
       background $light-post-table-background-color
+      color $light-background-color
       .dark-theme &
         background $dark-post-table-background-color
+        color $dark-heading-color
     th, td
       padding 5px 15px
       border .5px solid $light-border-color
+      .dark-theme &
+        border-color $dark-border-color
 
 
   .image-caption:not(:empty)
@@ -109,10 +99,13 @@
     display inline-block
     padding 10px
     margin 0 auto
-    border-bottom 1px solid #d9d9d9
+    border-bottom 1px solid $light-border-color
     font-size 14px
-    color #969696
+    color $light-font-secondary-color
     line-height 1.7
+    .dark-theme &
+      border-color $dark-border-color
+      color $dark-font-secondary-color
 
   img
     display block
@@ -142,19 +135,16 @@
     margin 1em 0
     padding 0.6em 1em 0.6em 1em
     position relative
-    color rgba(#34495e, 0.8)
     background-color $light-post-blockquote-background-color
-    border-left 2px solid $light-post-blockquote-border-color
-    //box-shadow 1px 1px 2px rgba(0,0,0,0.125)
+    border-left 4px solid $light-post-blockquote-border-color
     p
       margin 0
     footer
       strong
         margin-right 0.5em
     .dark-theme &
-      color $dark-font-color
       background-color $dark-post-blockquote-background-color
-      border-left 2px solid $dark-post-blockquote-border-color
+      border-left-color $dark-post-blockquote-border-color
     &.pullquote
       background-color transparent
       max-width 45%

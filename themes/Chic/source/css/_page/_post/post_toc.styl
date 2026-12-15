@@ -61,23 +61,28 @@ $font-size-32= 2rem
       li 
         margin-left $padding-4
 
-  .toc-link::before 
-    background-color white
+  .toc-link::before
+    background-color transparent
   .is-active-link::before
-    background-color #0052ff
+    background-color $light-accent-color
+    .dark-theme &
+      background-color $dark-accent-color
     width 3px
     height 20px
     margin-top calc(0.5lh - 10px)
   .tocbot-list-menu 
     margin $padding-16 $padding-12
     font-size $font-size-12
-    a 
+    a
       display block
       margin $padding-6 0
-      color #999
+      color $light-font-secondary-color
       cursor pointer
-    a:hover 
-      color gray
-    
-  
+      .dark-theme &
+        color $dark-font-secondary-color
+
+  a:hover, a:focus-visible
+    color $light-global-link-hover-color
+    .dark-theme &
+      color $dark-global-link-hover-color
 
