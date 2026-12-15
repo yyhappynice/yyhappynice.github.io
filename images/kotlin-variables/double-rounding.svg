@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="230" viewBox="0 0 540 230" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif" text-anchor="middle" fill="#142947">
+  <title id="title">0.1 加 0.2 的 Double 舍入过程</title>
+  <desc id="desc">两个近似值的精确和位于相邻 Double 的中点。右端的二进制有效数字末位为 0，舍入到右端，打印为 0.30000000000000004。</desc>
+  <rect width="540" height="230" rx="12" fill="#f3f7ff"/>
+  <text x="270" y="32" font-size="20" font-weight="600">0.1 与 0.2 的 Double 近似值之和</text>
+  <text x="270" y="62" font-size="18" fill="#af3c17" font-weight="600">恰好在中点</text>
+  <path d="M270 69V90" stroke="#d7542a" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M26 97H514" stroke="#8da8d2" stroke-width="2"/>
+  <circle cx="127" cy="97" r="8" fill="#0052ff"/>
+  <circle cx="270" cy="97" r="8" stroke="#d7542a" stroke-width="3" fill="white"/>
+  <circle cx="413" cy="97" r="14" fill="#dbe7ff"/>
+  <circle cx="413" cy="97" r="8" fill="#0052ff"/>
+  <path d="M270 115 Q340 171 410 116 M397 116 L410 116 L407 129" fill="none" stroke="#0052ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-size="19" font-family="Menlo,Consolas,monospace">
+    <text x="127" y="175">0.3</text>
+    <text x="413" y="175" fill="#0052ff" font-weight="700">0.30000000000000004</text>
+  </g>
+  <g font-size="18">
+    <text x="127" y="206" fill="#465e7b">二进制有效数字末位为 1</text>
+    <text x="413" y="206" fill="#0052ff">二进制有效数字末位为 0</text>
+  </g>
+</svg>

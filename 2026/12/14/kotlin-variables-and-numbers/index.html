@@ -479,7 +479,7 @@
 
 <p>左边的类型标注告诉编译器，右边需要提供什么类型的值。这叫作<strong>期望类型</strong>。没有后缀的整数字面量 <code>20</code> 既能用 <code>Byte</code> 表示，也能用 <code>Long</code> 表示。编译器可以根据期望类型直接确定它的类型。把第一行的 20 换成 128 就会失败，因为 <code>Byte</code> 最大只能表示 127。</p>
 <p>声明 <code>reading</code> 时没有提供期望类型，编译器选用了 <code>Int</code>。后面再读取 <code>reading</code>，得到的就是一个已经确定类型的值。调用 <code>toLong()</code> 会产生新的 <code>Long</code> 值，<code>reading</code> 自身仍是 <code>Int</code>。</p>
-<h3 id="3-4-从表达式推断结果类型"><a href="#3-4-从表达式推断结果类型" class="headerlink" title="3.4 从表达式推断结果类型"></a>3.4 从表达式推断结果类型</h3><p>当右侧是算式时，先确定每一步运算的结果类型，再看整个表达式的类型。</p>
+<h3 id="3-4-从表达式推断结果类型"><a href="#3-4-从表达式推断结果类型" class="headerlink" title="3.4 从表达式推断结果类型"></a>3.4 从表达式推断结果类型</h3><p>下面的加号两边分别是整数和小数。编译器会把 <code>result</code> 推断为什么类型？</p>
 <figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> count = <span class="number">10</span></span><br><span class="line"><span class="keyword">val</span> result = count + <span class="number">2.5</span></span><br><span class="line">println(result)  <span class="comment">// 12.5</span></span><br></pre></td></tr></table></figure>
 
 <p><img src="/images/kotlin-variables/inference.svg" alt="表达式推断过程。count 是 Int，2.5 是 Double，二者相加得到 Double，因此 result 推断为 Double。"></p>
@@ -518,7 +518,11 @@
 </tr>
 </tbody></table>
 <p><code>div</code> 表示除法。只有第二行和第四行的结果可以直接赋给 <code>Double</code> 变量。对照后两行，左边都要求 <code>Double</code>，真正改变除法的是右边的 <code>3.0</code>。第 5 节会拆开计算过程，解释两种除法怎样处理余数。</p>
-<p><strong>分析这类算式时，先确定操作数的类型，再找出运算返回的类型，最后检查能否赋给目标变量。</strong></p>
+<p><strong>操作数类型确定后，可以按运算顺序推导每一步的结果类型，再检查结果能否赋给目标变量。</strong></p>
+<p>再看第 3.3 节的期望类型。把下面第一行的 <code>1</code> 提取成变量，加法的结果还能直接赋给 <code>Long</code> 吗？</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> a: <span class="built_in">Long</span> = <span class="number">1</span> + <span class="number">2</span></span><br><span class="line">println(a)  <span class="comment">// 3</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">val</span> n = <span class="number">1</span></span><br><span class="line"><span class="comment">// val b: Long = n + 2  // 编译失败</span></span><br><span class="line"><span class="keyword">val</span> c: <span class="built_in">Long</span> = n + <span class="number">2L</span></span><br><span class="line">println(c)  <span class="comment">// 3</span></span><br></pre></td></tr></table></figure>
+
+<p>在 <code>1 + 2</code> 这样由整数字面量组成的表达式中，编译器可以结合左侧期望的 <code>Long</code> 类型确定结果类型。把 <code>1</code> 单独赋给 <code>n</code> 时，编译器已经把 <code>n</code> 推断为 <code>Int</code>。<code>n + 2</code> 调用 <code>Int.plus(Int)</code>，返回的 <code>Int</code> 不能直接赋给 <code>Long</code>。把 <code>2</code> 改成 <code>2L</code>，就会选中返回 <code>Long</code> 的 <code>Int.plus(Long)</code>。</p>
 <h3 id="3-5-显式转换会丢掉什么"><a href="#3-5-显式转换会丢掉什么" class="headerlink" title="3.5 显式转换会丢掉什么"></a>3.5 显式转换会丢掉什么</h3><figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">println(<span class="number">18.9</span>.toInt())    <span class="comment">// 18</span></span><br><span class="line">println((-<span class="number">18.9</span>).toInt()) <span class="comment">// -18</span></span><br><span class="line">println(<span class="number">130.</span>toByte())    <span class="comment">// -126</span></span><br></pre></td></tr></table></figure>
 
 <p>前两个数在 <code>Int</code> 的范围内，转成整数时直接舍弃小数部分。第三个数超出了 <code>Byte</code> 的范围，转换只保留低 8 位 <code>10000010</code>。按有符号整数的补码规则，最高位的权重是 −128，剩下的位表示 2，两者相加得到 −126。</p>
@@ -851,10 +855,10 @@
 <figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">folded</span><span class="params">()</span></span>: <span class="built_in">Double</span> = <span class="number">0.1</span> + <span class="number">0.2</span></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">add</span><span class="params">(a: <span class="type">Double</span>, b: <span class="type">Double</span>)</span></span>: <span class="built_in">Double</span> = a + b</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    println(folded())       <span class="comment">// 0.30000000000000004</span></span><br><span class="line">    println(add(<span class="number">0.1</span>, <span class="number">0.2</span>)) <span class="comment">// 0.30000000000000004</span></span><br><span class="line">    println(add(<span class="number">0.1</span>, <span class="number">0.4</span>)) <span class="comment">// 0.5</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>舍入分两个阶段。先把每个十进制字面量转换成最接近它的 <code>Double</code>，再把这两个近似值的和舍入到最接近的 <code>Double</code>。</p>
-<ul>
-<li><strong>0.1 加 0.2</strong>。两个近似值的和恰好落在两个相邻的 <code>Double</code> 正中间。一个打印为 <code>0.3</code>，另一个打印为 <code>0.30000000000000004</code>。距离相等时，选二进制有效数字末位为 0 的那个值，这次选中了较大的一个。</li>
-<li><strong>0.1 加 0.4</strong>。两个近似值的和略大于 0.5，但离 0.5 最近。0.5 恰好等于二分之一，能用二进制精确表示，所以舍入后正好得到它。</li>
-</ul>
+<p><strong>0.1 加 0.2</strong>。想象用无限精度把两个 <code>Double</code> 近似值相加。得到的和恰好落在两个相邻的 <code>Double</code> 正中间。下图用打印出来的十进制数标记两个端点。</p>
+<p><img src="/images/kotlin-variables/double-rounding.svg" alt="0.1 与 0.2 的 Double 近似值之和恰在中点。左端打印为 0.3，二进制有效数字末位为 1。右端打印为 0.30000000000000004，末位为 0，因此选中右端。"></p>
+<p>还记得第 7.3 节的 <code>16,777,217</code> 吗？两次都遇到了中点，选的都是<strong>二进制有效数字末位为 0</strong> 的那个值。上次它在左边，这次它在右边，所以打印出 <code>0.30000000000000004</code>。</p>
+<p><strong>0.1 加 0.4</strong>。两个近似值的和略大于 0.5，但离 0.5 最近。0.5 恰好等于二分之一，能用二进制精确表示，所以舍入后正好得到它。</p>
 <p><strong>输入有误差，最后的结果仍可能精确。</strong> 要判断误差是否保留下来，还得看结果附近有哪些数可以表示。</p>
 <details>
 <summary>用字节码验证前两行的加法发生在什么时候</summary>

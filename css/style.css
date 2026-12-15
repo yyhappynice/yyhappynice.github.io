@@ -672,7 +672,7 @@ header .menu label {
   color: #a4afc1;
 }
 .post-wrap .post-meta a {
-  color: #365eab;
+  color: #ef3982;
 }
 .dark-theme .post-wrap .post-meta a {
   color: #98bbff;
@@ -682,7 +682,7 @@ header .menu label {
 }
 .post-wrap .post-meta a:hover,
 .post-wrap .post-meta a:focus-visible {
-  color: #0052ff;
+  color: #ef3982;
 }
 .dark-theme .post-wrap .post-meta a:hover,
 .dark-theme .post-wrap .post-meta a:focus-visible {
@@ -723,14 +723,14 @@ header .menu label {
   margin-right: 5px;
 }
 .post-content a {
-  color: #365eab;
+  color: #ef3982;
 }
 .dark-theme .post-content a {
   color: #98bbff;
 }
 .post-content a:hover,
 .post-content a:focus-visible {
-  color: #0052ff;
+  color: #ef3982;
 }
 .dark-theme .post-content a:hover,
 .dark-theme .post-content a:focus-visible {
@@ -886,14 +886,14 @@ header .menu label {
   line-height: 1.5;
 }
 .post-copyright a {
-  color: #365eab;
+  color: #ef3982;
 }
 .dark-theme .post-copyright a {
   color: #98bbff;
 }
 .post-copyright a:hover,
 .post-copyright a:focus-visible {
-  color: #0052ff;
+  color: #ef3982;
 }
 .dark-theme .post-copyright a:hover,
 .dark-theme .post-copyright a:focus-visible {
