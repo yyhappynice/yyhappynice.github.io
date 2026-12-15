@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="296" viewBox="0 0 540 296" role="img" aria-labelledby="title desc" text-anchor="middle" font-family="system-ui, sans-serif" fill="#142947">
+  <title id="title">text 的非空检查与分支汇合</title>
+  <desc id="desc">判断 text 不等于 null。成立时可以取字符串长度，否则输出提示。两条分支都能继续向下执行，汇合处不能排除 null。</desc>
+  <defs>
+    <marker id="arrow" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L6 3.5L0 7Z" fill="#7591bc"/></marker>
+  </defs>
+  <rect width="540" height="296" rx="12" fill="#f3f7ff"/>
+  <rect x="144" y="16" width="252" height="47" rx="9" fill="#173963"/>
+  <text x="270" y="47" fill="white" font-size="21" font-family="Menlo, Consolas, monospace">text != null</text>
+  <g fill="none" stroke="#7591bc" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M270 63V85H140V115"/>
+    <path d="M270 63V85H400V115"/>
+    <path d="M140 196V217H270V239"/>
+  </g>
+  <path d="M400 196V217H270" fill="none" stroke="#7591bc" stroke-width="2"/>
+  <g font-size="18" font-weight="600">
+    <text x="104" y="103" fill="#0052ff">成立</text>
+    <text x="445" y="103" fill="#a43d15">不成立</text>
+  </g>
+  <rect x="21" y="118" width="238" height="78" rx="10" fill="white" stroke="#94b6f6"/>
+  <rect x="281" y="118" width="238" height="78" rx="10" fill="white" stroke="#ecb598"/>
+  <text x="140" y="148" font-size="19" fill="#0052ff">可以当作 String 使用</text>
+  <text x="400" y="148" font-size="19" fill="#a43d15">值为 null</text>
+  <text x="140" y="178" font-family="Menlo, Consolas, monospace" font-size="20">text.length</text>
+  <text x="400" y="178" font-size="19">输出「没有收到文字」</text>
+  <rect x="65" y="241" width="410" height="40" rx="8" fill="#dfeaff"/>
+  <text x="270" y="268" font-size="19" font-weight="600">分支汇合，text 仍可能是 null</text>
+</svg>

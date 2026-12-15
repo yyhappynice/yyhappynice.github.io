@@ -6,7 +6,7 @@ layout: page
 <h2 class="study-stage" id="language">01 Kotlin 语言基础</h2>
 
 - {% post_link kotlin-variables-and-numbers 'Kotlin 变量、类型推断与数值运算' %}
-- Kotlin 空安全与可空类型
+- {% post_link kotlin-null-safety 'Kotlin 空安全与可空类型' %}
 - 函数、Lambda 与高阶函数
 - 集合操作与函数式编程
 - 类、数据类与单例对象

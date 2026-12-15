@@ -131,7 +131,7 @@ Android 和 iOS 专栏采用**知识递进型**写法。像编写教材的一章
 | --- | --- | --- | --- |
 | 第 1 周 | Android | Kotlin 怎样确定变量和每一步运算的类型？ | [Kotlin 变量、类型推断与数值运算](source/_posts/kotlin-variables-and-numbers.md) |
 | 第 2 周 | iOS | Swift 的 let 和 var 在值类型与引用类型上有何差异？ | Playground 示例、同一组温度输入 |
-| 第 3 周 | Android | Kotlin 怎样区分空值、空串、非法数字和零？ | 可空类型与解析结果表 |
+| 第 3 周 | Android | Kotlin 怎样区分空值、空串、非法数字和零？ | [Kotlin 空安全与可空类型](source/_posts/kotlin-null-safety.md) |
 | 第 4 周 | iOS | Swift 怎样用 Optional 保留解析失败的信息？ | 对应输入、解包路径与测试 |
 
 建议每周完成一篇，每两周对照同一问题。每月补一次旧文链接和边界用例，每个阶段结束后从空工程复跑练习。只有两端的行为或设计取舍值得展开时，才单独写对比文章。
@@ -143,23 +143,23 @@ Android 和 iOS 专栏采用**知识递进型**写法。像编写教材的一章
 3. 在对应平台地图中，把已发布主题替换成 Hexo 的 `post_link`。未发布主题保留纯文本。更新本 README 中对应的草稿链接，回填上一篇的后续阅读链接，并核对另一端的对照链接。
 4. 调整阶段顺序时，同步核对阶段标题的 `id`、旧架构页和本 README 的主题计数。
 
-例如，文件 `source/_posts/kotlin-null-safety.md` 可以使用以下文章头信息，日期为示例值。
+以 [Kotlin 空安全与可空类型](source/_posts/kotlin-null-safety.md) 为例，文章头信息如下。
 
 ```yaml
 ---
-title: Kotlin 怎样区分空值、空串和零？
-date: 2026-12-14 09:00:00
+title: Kotlin 空安全与可空类型
+date: 2026-12-15 22:50:44
 categories:
   - 移动开发
   - Android
-tags: [Kotlin, 空安全]
+tags: [Kotlin, 空安全, 可空类型]
 ---
 ```
 
 文章加入站点后，在 Android 地图的第一阶段填写对应链接。
 
 ```markdown
-- {% post_link kotlin-null-safety 'Kotlin 怎样区分空值、空串和零？' %}
+- {% post_link kotlin-null-safety 'Kotlin 空安全与可空类型' %}
 ```
 
 ## 本地预览与检查

@@ -1034,7 +1034,7 @@ println("4 组自测全部通过")
 
 </details>
 
-下一篇《Kotlin 空安全与可空类型》会把输入换成字符串。输入 `"0"` 可以换算出 32°F，输入 `""` 和 `"abc"` 时，怎样保留解析失败的信息？
+延伸阅读　{% post_link kotlin-null-safety 'Kotlin 空安全与可空类型' %}
 
 [返回 Android 技术地图](/android/#language)
 

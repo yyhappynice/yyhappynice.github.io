@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="196" viewBox="0 0 520 196" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif" text-anchor="middle">
+  <title id="title">String 和 String? 可以保存哪些值</title>
+  <desc id="desc">String? 的蓝色大框包含整个 String 区域和一个额外的空值。空字符串、一个空格、文字 0 和文字 null 都在 String 内。</desc>
+  <rect x="1" y="1" width="518" height="194" rx="14" fill="#f3f7ff" stroke="#b6ccf7" stroke-width="2"/>
+  <g font-family="Menlo, Consolas, monospace">
+    <text x="24" y="39" text-anchor="start" fill="#0052ff" font-weight="700" font-size="24">String?</text>
+    <rect x="19" y="58" width="350" height="117" rx="10" fill="white" stroke="#94b6f6" stroke-width="1.5"/>
+    <text x="39" y="94" text-anchor="start" font-size="23" font-weight="700" fill="#142947">String</text>
+    <g font-size="22" fill="#142947">
+      <text x="56" y="143">""</text>
+      <text x="120" y="143">" "</text>
+      <text x="191" y="143">"0"</text>
+      <text x="274" y="143">"null"</text>
+      <text x="337" y="143">…</text>
+    </g>
+    <rect x="390" y="96" width="108" height="53" rx="26.5" fill="#ffede4" stroke="#ecb598"/>
+    <text x="444" y="130" font-size="23" font-weight="700" fill="#a43d15">null</text>
+  </g>
+  <g text-anchor="start" font-size="18" fill="#465e7b">
+    <text x="148" y="38">可空类型</text>
+    <text x="148" y="93">非空类型</text>
+  </g>
+</svg>
