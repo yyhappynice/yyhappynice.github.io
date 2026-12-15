@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="154" viewBox="0 0 540 154" role="img" aria-labelledby="title desc" font-family="Menlo,Consolas,monospace" text-anchor="middle">
+  <title id="title">重新赋值后，两个变量分别指向不同的列表</title>
+  <desc id="desc">scores 指向新列表 [60]，sameScores 保留了对原列表 [80, 90, 100] 的引用。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7Z" fill="#8da8d2"/></marker>
+  </defs>
+  <rect width="540" height="154" rx="12" fill="#f3f7ff"/>
+  <g fill="white" stroke="#cbd9f1">
+    <rect x="31" y="20" width="178" height="40" rx="8"/>
+    <rect x="31" y="92" width="178" height="40" rx="8"/>
+  </g>
+  <g stroke="#8da8d2" stroke-width="1.8" marker-end="url(#arrow)">
+    <path d="M209 40H297"/>
+    <path d="M209 112H297"/>
+  </g>
+  <rect x="298" y="20" width="220" height="40" rx="8" fill="#126b62"/>
+  <rect x="298" y="92" width="220" height="40" rx="8" fill="#0052ff"/>
+  <g fill="#142947" font-size="18" font-weight="600">
+    <text x="120" y="46">scores</text>
+    <text x="120" y="118">sameScores</text>
+  </g>
+  <g fill="white" font-size="19" font-weight="600">
+    <text x="408" y="46">[60]</text>
+    <text x="408" y="118">[80, 90, 100]</text>
+  </g>
+</svg>

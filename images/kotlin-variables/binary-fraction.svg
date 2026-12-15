@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="226" viewBox="0 0 540 226" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif" text-anchor="middle" fill="#142947">
+  <title id="title">二进制小数 1.11 的位权</title>
+  <desc id="desc">小数点从左到右的三位分别贡献 1、0.5 和 0.25，相加为 1.75。</desc>
+  <rect width="540" height="226" rx="12" fill="#f3f7ff"/>
+  <g fill="white" stroke="#cbd9f1">
+    <rect x="114" y="16" width="114" height="145" rx="9"/>
+    <rect x="264" y="16" width="114" height="145" rx="9"/>
+    <rect x="400" y="16" width="114" height="145" rx="9"/>
+  </g>
+  <g font-size="18" fill="#465e7b">
+    <text x="62" y="52">二进制</text>
+    <text x="62" y="98">位权</text>
+    <text x="62" y="143">十进制</text>
+  </g>
+  <g font-size="32" font-weight="700" fill="#0052ff">
+    <text x="171" y="54">1</text><circle cx="246" cy="50" r="4"/>
+    <text x="321" y="54">1</text><text x="457" y="54">1</text>
+  </g>
+  <path stroke="#dbe5f5" d="M128 69H214M278 69H364M414 69H500"/>
+  <g font-size="21">
+    <text x="171" y="100">2⁰</text><text x="321" y="100">2⁻¹</text><text x="457" y="100">2⁻²</text>
+    <text x="171" y="143">1</text><text x="321" y="143">0.5</text><text x="457" y="143">0.25</text>
+  </g>
+  <text x="270" y="203" font-size="22" font-weight="600">1 + 0.5 + 0.25 = 1.75</text>
+</svg>

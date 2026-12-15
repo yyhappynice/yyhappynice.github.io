@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <meta name="author" content="yyhappynice">
+
+
+
+
+
+<title>提示工程到上下文工程的转变 | Hexo</title>
+
+
+
+    <link rel="icon" href="/favicon.png">
+
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/script.js"></script>
+    
+    <script src="/js/tocbot.min.js"></script>
+    
+
+
+
+    
+    
+        
+    
+
+
+
+        <!-- 背景图片自动替换样式 -->
+        <style type="text/css">
+            .back {
+                position: fixed;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                background-position: center center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                z-index: -1;
+                transition: background-image 0.5s ease-in-out;
+            }
+        </style>
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+<body>
+    <!-- 背景图片容器 -->
+    <div class="back"></div>
+
+    <script>
+        // this function is used to check current theme before page loaded.
+        (() => {
+            const pagebody = document.getElementsByTagName('body')[0]
+
+            function setTheme(status) {
+
+                if (status === 'dark') {
+                    window.sessionStorage.theme = 'dark'
+                    pagebody.classList.add('dark-theme');
+
+                } else if (status === 'light') {
+                    window.sessionStorage.theme = 'light'
+                    pagebody.classList.remove('dark-theme');
+                }
+            };
+
+            setTheme(window.sessionStorage.theme)
+        })();
+
+        // 背景图片自动替换功能
+        (function () {
+            // 获取当前时间并计算图片索引（每2分钟更换一次）
+            function getImageIndex() {
+                const minutes = new Date().getMinutes();
+                return Math.floor((minutes + 1) / 2);
+            }
+
+            // 设置背景图片
+            function setBackgroundImage() {
+                const imageIndex = getImageIndex();
+                const imageUrl = `/bgimg/${imageIndex}.jpg`;
+                const backElement = document.querySelector('.back');
+
+                if (backElement) {
+                    backElement.style.backgroundImage = `url(${imageUrl})`;
+                }
+            }
+
+            // 页面加载完成后设置背景图片
+            // if (document.readyState === 'loading') {
+            //     document.addEventListener('DOMContentLoaded', setBackgroundImage);
+            // } else {
+            //     setBackgroundImage();
+            // }
+        })();
+    </script>
+
+    <div class="wrapper">
+        <header>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-header header-logo"><a href="/">YuYi&#39;s Blog</a></div>
+            <div class="menu navbar-right">
+                
+                <a class="menu-item" href="/archives/">Posts</a>
+                
+                <a class="menu-item" href="/android/">Android</a>
+                
+                <a class="menu-item" href="/ios/">iOS</a>
+                
+                <a class="menu-item" href="/ai/">AI</a>
+                
+                <a class="menu-item" href="/about/">About</a>
+                
+                
+                <input id="switch_default" type="checkbox" class="switch_default">
+                <label for="switch_default" class="toggleBtn"></label>
+            </div>
+        </div>
+    </nav>
+
+    
+    <nav class="navbar-mobile" id="nav-mobile">
+        <div class="container">
+            <div class="navbar-header">
+                <div>
+                    <a href="/">YuYi&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                </div>
+                <div class="menu-toggle" onclick="mobileBtn()">
+                    <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 17.27q-.213 0-.356-.145T4 16.768t.144-.356t.356-.143h15q.213 0 .356.144q.144.144.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.144T4 11.999t.144-.356t.356-.143h15q.213 0 .356.144t.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.143Q4 7.443 4 7.23t.144-.356t.356-.143h15q.213 0 .356.144T20 7.23t-.144.356t-.356.144z"/></svg>
+                    <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Material Symbols Light by Google - https://github.com/google/material-design-icons/blob/master/LICENSE --><path fill="currentColor" d="m12 12.708l-5.246 5.246q-.14.14-.344.15t-.364-.15t-.16-.354t.16-.354L11.292 12L6.046 6.754q-.14-.14-.15-.344t.15-.364t.354-.16t.354.16L12 11.292l5.246-5.246q.14-.14.345-.15q.203-.01.363.15t.16.354t-.16.354L12.708 12l5.246 5.246q.14.14.15.345q.01.203-.15.363t-.354.16t-.354-.16z"/></svg>
+                </div>
+            </div>
+            <div class="menu" id="mobile-menu">
+                
+                <a class="menu-item" href="/archives/">Posts</a>
+                
+                <a class="menu-item" href="/android/">Android</a>
+                
+                <a class="menu-item" href="/ios/">iOS</a>
+                
+                <a class="menu-item" href="/ai/">AI</a>
+                
+                <a class="menu-item" href="/about/">About</a>
+                
+            </div>
+        </div>
+    </nav>
+
+</header>
+<script>
+    var mobileBtn = function f() {
+        var toggleMenu = document.getElementsByClassName("menu-toggle")[0];
+        var mobileMenu = document.getElementById("mobile-menu");
+        if (toggleMenu.classList.contains("active")) {
+            toggleMenu.classList.remove("active")
+            mobileMenu.classList.remove("active")
+        } else {
+            toggleMenu.classList.add("active")
+            mobileMenu.classList.add("active")
+        }
+    }
+</script>
+            <div class="main">
+                <div class="container">
+    
+        
+            <div class="post-toc">
+    <div class="tocbot-list">
+    </div>
+    <div class="tocbot-list-menu">
+        <a class="tocbot-toc-expand" onclick="expand_toc()">Expand all</a>
+        <a onclick="go_top()">Back to top</a>
+        <a onclick="go_bottom()">Go to bottom</a>
+    </div>
+</div>
+
+<script>
+    var DEPTH_MAX = 6; // 为 6 时展开所有
+    var tocbot_default_config = {
+        tocSelector: '.tocbot-list',
+        contentSelector: '.post-content',
+        headingSelector: 'h1, h2, h3, h4, h5',
+        orderedList: false,
+        // 浏览器负责锚点滚动，Tocbot 跟随滚动更新高亮与折叠状态。
+        scrollSmooth: false,
+        hasInnerContainers: true,
+    };
+
+    document.ready(function () {
+        console.log('TOC: Document ready, initializing tocbot...');
+        console.log('TOC: Content selector:', tocbot_default_config.contentSelector);
+        console.log('TOC: Heading selector:', tocbot_default_config.headingSelector);
+
+        // 检查内容容器是否存在
+        var contentElement = document.querySelector(tocbot_default_config.contentSelector);
+        console.log('TOC: Content element found:', contentElement);
+
+        if (contentElement) {
+            var headings = contentElement.querySelectorAll(tocbot_default_config.headingSelector);
+            console.log('TOC: Found headings:', headings.length);
+
+            try {
+                tocbot.init(obj_merge(tocbot_default_config, {
+                    collapseDepth: 1
+                }));
+                console.log('TOC: tocbot initialized successfully');
+            } catch (error) {
+                console.error('TOC: tocbot initialization failed:', error);
+            }
+        } else {
+            console.error('TOC: Content element not found:', tocbot_default_config.contentSelector);
+        }
+    });
+
+    function expand_toc() {
+        var b = document.querySelector('.tocbot-toc-expand');
+        var expanded = b.getAttribute('data-expanded');
+        expanded ? b.removeAttribute('data-expanded') : b.setAttribute('data-expanded', true);
+        tocbot.refresh(obj_merge(tocbot_default_config, {
+            collapseDepth: expanded ? 1 : DEPTH_MAX
+        }));
+        b.innerText = expanded ? 'Expand all' : 'Collapse all';
+    }
+
+    function go_top() {
+        window.scrollTo(0, 0);
+    }
+
+    function go_bottom() {
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function obj_merge(target, source) {
+        for (var item in source) {
+            if (source.hasOwnProperty(item)) {
+                target[item] = source[item];
+            }
+        }
+        return target;
+    }
+</script>
+
+                
+
+                    
+                        <article class="post-wrap">
+                            <header class="post-header">
+                                <h1 class="post-title">
+                                    提示工程到上下文工程的转变
+                                </h1>
+                                
+                                    <div class="post-meta">
+                                        
+                                            Author: <a itemprop="author" rel="author" href="/">yyhappynice</a>
+                                            
+
+                                                
+                                                    <span class="post-time">
+                                                        Date: <a href="#">十一月 26, 2025&nbsp;&nbsp;10:05:15</a>
+                                                    </span>
+                                                    
+                                                        
+                                                            <span class="post-category">
+                                                                Category:
+                                                                
+                                                                    <a href="/categories/ai%E7%AC%94%E8%AE%B0/">ai笔记</a>
+                                                                    
+                                                            </span>
+                                                            
+                                    </div>
+                                    
+                            </header>
+
+                            <div class="post-content">
+                                <h2 id="引言"><a href="#引言" class="headerlink" title="引言"></a>引言</h2><p>随着 AI Agent 的快速发展，一个新的名词「<strong>上下文工程</strong>」进入大家的视野，很多人会好奇它与「提示词工程」有什么区别，是又在造新的概念吗？我们今天就来聊聊，究竟什么是「上下文工程」，以及它是如何工作的。</p>
+<p>本文将围绕三个核心主题展开：</p>
+<ol>
+<li><p><strong>概念定义</strong>：介绍上下文工程的基本概念和核心组成部分。</p>
+</li>
+<li><p><strong>业界工程实践</strong>：深入分析业界知名产品在上下文工程方面的具体实践。</p>
+</li>
+<li><p><strong>未来展望</strong>：探讨上下文工程后续可能的演进方向。</p>
+</li>
+</ol>
+<p>今天我们将探讨的问题：</p>
+<ul>
+<li>为什么需要上下文工程？</li>
+<li>为什么 Claude Code 效果这么好？</li>
+<li>Manus 在优化 Agent 上做了哪些尝试？</li>
+<li>为什么 <strong>Spec Driven + Context Engineering</strong> 会代替 <strong>Vibe Coding + Prompt Engineering</strong>？</li>
+</ul>
+<h2 id="概念定义"><a href="#概念定义" class="headerlink" title="概念定义"></a>概念定义</h2><h3 id="什么是上下文工程"><a href="#什么是上下文工程" class="headerlink" title="什么是上下文工程"></a>什么是上下文工程</h3><p>上下文工程是指构建动态系统，以合适的格式为大语言模型（LLM）提供正确的信息和工具，从而让LLM能够合理地完成任务。</p>
+<p>上下文不仅指你发送给 LLM 的单一提示词（prompt），更应该被视为模型在生成响应前所看到的一切信息。上下文工程就是如何将合适的信息填充到有限的上下文里的艺术和科学。</p>
+<p>其核心特点包括：</p>
+<ul>
+<li>动态构建系统</li>
+<li>提供正确信息和工具</li>
+<li>合适的格式化</li>
+<li>让LLM合理完成任务</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/beac08aa-5fa5-4d88-b932-5d2fe9ff5c5e" alt="Image"></p>
+<h3 id="上下文工程的组成部分"><a href="#上下文工程的组成部分" class="headerlink" title="上下文工程的组成部分"></a>上下文工程的组成部分</h3><p>一个完整的上下文工程系统包含以下<strong>七个核心组成部分</strong>：</p>
+<ol>
+<li><p><strong>指令&#x2F;系统提示词</strong>：定义模型整体行为的初始指令，可以（也应该）包含示例、规则等。</p>
+</li>
+<li><p><strong>用户提示词</strong>：用户提出的即时任务或问题。</p>
+</li>
+<li><p><strong>当前状态或对话历史（短期记忆）</strong>：用户和模型此前的对话内容，展现当前交流的背景。</p>
+</li>
+<li><p><strong>长期记忆</strong>：跨多次对话积累的持久性知识库，比如用户喜好、历史项目摘要、记住的特定事实。</p>
+</li>
+<li><p><strong>检索的信息（RAG）</strong>：外部的、最新的信息，包括从文档、数据库或 API 获取的相关内容，用于回答特定问题。</p>
+</li>
+<li><p><strong>可用工具</strong>：模型可以调用的所有函数或内置工具定义（如检查库存、发送邮件等）。</p>
+</li>
+<li><p><strong>结构化输出</strong>：明确定义模型输出的格式，例如 JSON 格式的对象。</p>
+</li>
+</ol>
+<h3 id="提示工程-vs-上下文工程"><a href="#提示工程-vs-上下文工程" class="headerlink" title="提示工程 vs 上下文工程"></a>提示工程 vs 上下文工程</h3><p><img src="https://github.com/user-attachments/assets/cbf9854b-97a5-4f4b-8613-b75d852c3143" alt="Image"></p>
+<p>Context Engineering 代表着从传统 Prompt Engineering 到新范式的转变。</p>
+<p><img src="https://github.com/user-attachments/assets/3a587a0e-0f0e-4340-bfc0-3d9d9e71a6df" alt="Image"></p>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>Prompt Engineering</th>
+<th>Context Engineering</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>关注点</td>
+<td>词句技巧和表达方式</td>
+<td>提供全面上下文</td>
+</tr>
+<tr>
+<td>作用范围</td>
+<td>只限于任务描述的表达</td>
+<td>包含文档、示例、规则、模式和验证</td>
+</tr>
+<tr>
+<td>类比</td>
+<td>就像贴一张便签</td>
+<td>就像写一部详细剧本</td>
+</tr>
+</tbody></table>
+<h3 id="为什么需要上下文工程"><a href="#为什么需要上下文工程" class="headerlink" title="为什么需要上下文工程"></a>为什么需要上下文工程</h3><h4 id="简单演示对比"><a href="#简单演示对比" class="headerlink" title="简单演示对比"></a>简单演示对比</h4><p>让我们通过一个简单的演示来理解上下文工程的价值：</p>
+<p>上下文贫乏的情况：</p>
+<blockquote>
+<p>用户：”Hey, just checking if you’re around for a quick sync tomorrow. 嘿，想问一问明天方不方便，我们快速碰个头？”<br>AI：”Thank you for your message. Tomorrow works for me. May I ask what time you had in mind? 感谢来信！明天我有空。你想约在几点？”</p>
+</blockquote>
+<p>上下文丰富的”神奇”产品：</p>
+<blockquote>
+<p>上下文：你的日历信息（显示你日程已满）、你与此人的过往邮件（用于确定合适的非正式语气）、你的联系人列表（用于识别 ta 为关键的合作伙伴）、send_invite 或 send_email 工具。<br>AI：”Hey Jim! Tomorrow’s packed on my end, back-to-back all day. Thursday AM free if that works for you? Sent an invite, lmk if it works. 嗨 Jim！明天我这边日程全排满了，从早到晚连轴转。周四上午有空，你看行不？邀请已发，确认下是否合适~”</p>
+</blockquote>
+<h4 id="上下文工程的价值"><a href="#上下文工程的价值" class="headerlink" title="上下文工程的价值"></a>上下文工程的价值</h4><p>上下文工程能够带来以下重要价值：</p>
+<ol>
+<li><p><strong>降低 AI 失败率</strong>：大多数 Agent 失败不是模型问题，而是上下文不全。</p>
+</li>
+<li><p><strong>保证一致性</strong>：AI 能遵循你的项目模式和规范。</p>
+</li>
+<li><p><strong>支持复杂特性</strong>：有了完整上下文，AI 能处理多步骤实现。</p>
+</li>
+<li><p><strong>自我修正</strong>：验证循环让 AI 能自动修正错误。</p>
+</li>
+</ol>
+<h2 id="业界工程实践概览"><a href="#业界工程实践概览" class="headerlink" title="业界工程实践概览"></a>业界工程实践概览</h2><p>在上下文工程领域，有三个产品代表了不同的实践方向：</p>
+<ol>
+<li><p><strong>LangChain</strong>：代表 Agent 框架和工具集合，早期的 Agent 框架，提供了各种Agent开发的基础设施，提出了一套上下文管理的方法论。</p>
+</li>
+<li><p><strong>Claude Code</strong>：代表 Code Agent 能力上限，编码 Agent 的能力标杆，在长短记忆、分层多 Agent 协作等方面有独到实践。</p>
+</li>
+<li><p><strong>Manus</strong>：重新展现 Agent 能力，让 Agent 回到大众视野，带动 MCP 发展，在工具使用、缓存设计等方面有独到实践。</p>
+</li>
+</ol>
+<h3 id="长上下文的Context-Rot问题"><a href="#长上下文的Context-Rot问题" class="headerlink" title="长上下文的Context-Rot问题"></a>长上下文的Context-Rot问题</h3><p>随着上下文长度的增加，模型的注意力机制可能会出现”腐蚀”现象，导致对关键信息的关注度下降。</p>
+<p><img src="https://github.com/user-attachments/assets/8a4610a0-9a90-47a3-8fd0-d56d863000cd" alt="Image"></p>
+<h4 id="问题表现"><a href="#问题表现" class="headerlink" title="问题表现"></a>问题表现</h4><ul>
+<li>产生幻觉后，会被持续带偏。</li>
+<li>模糊性导致信息冲突，模型的行为会变得不可预测。</li>
+<li>关键信息被稀释，随着上下文的增长，模型的注意力会被分散。</li>
+<li>大量重复文本导致的”行动瘫痪”。</li>
+</ul>
+<h4 id="影响因素"><a href="#影响因素" class="headerlink" title="影响因素"></a>影响因素</h4><ul>
+<li>上下文长度超过训练时的常见长度。</li>
+<li>模型能力的限制。</li>
+<li>信息密度不均匀分布。</li>
+<li>自然语言的模糊性。</li>
+</ul>
+<h4 id="解决方案"><a href="#解决方案" class="headerlink" title="解决方案"></a>解决方案</h4><p>为了解决长上下文带来的问题，业界提出了系统性的上下文工程方法论：</p>
+<ul>
+<li><strong>Offload</strong>：通过引用减少上下文长度。</li>
+<li><strong>Retrieve</strong>：RAG 技术动态检索相关信息。</li>
+<li><strong>Reduce</strong>：压缩裁剪冗余信息。</li>
+<li><strong>Isolate</strong>：分而治之，通过SubAgent处理子任务。</li>
+</ul>
+<p>因此系统性的上下文工程方法论显得尤为重要。</p>
+<h3 id="LangChain的上下文管理方法论"><a href="#LangChain的上下文管理方法论" class="headerlink" title="LangChain的上下文管理方法论"></a>LangChain的上下文管理方法论</h3><p>LangChain 提出了<strong>四类上下文管理的基本方法</strong>：</p>
+<p><img src="https://github.com/user-attachments/assets/3a01f04a-a82f-43c5-a0d3-d47763a81e7d" alt="Image"></p>
+<h4 id="写入（Offload）上下文"><a href="#写入（Offload）上下文" class="headerlink" title="写入（Offload）上下文"></a>写入（Offload）上下文</h4><p>将信息保存在上下文窗口之外，以帮助 Agent 完成任务。不要将工具返回的全部原始信息都直接喂给 LLM。相反，应将其”卸载”到外部存储（如文件系统、数据库或一个专门的代理状态对象中），然后只将一个轻量级的”指针”返回给模型。</p>
+<p>核心组件包括：</p>
+<ul>
+<li>File System - 文件系统</li>
+<li>Memories - 长期记忆系统(zep, mem0)</li>
+<li>DataBase - 数据库存储</li>
+</ul>
+<p>应用场景：</p>
+<ul>
+<li>长期记忆构建-claude</li>
+<li>任务计划保存-manus</li>
+<li>用户偏好记录</li>
+<li>知识库管理</li>
+</ul>
+<h4 id="选择（Retrieve）上下文"><a href="#选择（Retrieve）上下文" class="headerlink" title="选择（Retrieve）上下文"></a>选择（Retrieve）上下文</h4><p>简单来说就是我们所熟悉的 RAG，通过检索和过滤相关信息，来控制进入 Context 的内容的数量和质量。</p>
+<p>核心组件：</p>
+<ul>
+<li>更高级的检索（agentic search）- 从向量检索出发，逐渐往更复杂的搜索体系演化。例如混合召回，结合图谱的 GraphRAG，rerank 等等。</li>
+<li>返璞归真的文本检索 - 仅仅使用 llms.txt + grep&#x2F;find 之类的工具，通过 agent 的多轮工具调用来获取相关信息。这也是 Claude Code 的实现方式。</li>
+</ul>
+<p>应用场景：</p>
+<ul>
+<li>代码索引：DeepWiki</li>
+<li>todolist 召回</li>
+<li>过多工具的召回 langgraph-bigtool（Manus 不推荐，可能导致缓存失效）</li>
+<li>知识库</li>
+</ul>
+<h4 id="压缩（Compress）上下文"><a href="#压缩（Compress）上下文" class="headerlink" title="压缩（Compress）上下文"></a>压缩（Compress）上下文</h4><p>通过各种手段来裁剪上下文的内容，只保留完成任务所需的 tokens。</p>
+<p><img src="https://github.com/user-attachments/assets/a7830c67-b01c-417a-a6f3-2fe35a18ca78" alt="Image"></p>
+<p>核心组件：</p>
+<ul>
+<li>摘要生成 - 提取核心信息。</li>
+<li>Rerank - 移除不太相关的信息，RAG 场景中常用。</li>
+<li>语义总结、压缩 - 保持含义精简表达。如果总结得不好，一样会出现关键信息丢失，甚至引入幻觉等问题。</li>
+</ul>
+<p>应用场景：</p>
+<ul>
+<li>网络搜索</li>
+<li>RAG</li>
+<li>大量工具使用</li>
+<li>多轮聊天</li>
+</ul>
+<h4 id="隔离（Isolate）上下文"><a href="#隔离（Isolate）上下文" class="headerlink" title="隔离（Isolate）上下文"></a>隔离（Isolate）上下文</h4><p>非常类似 Workflow 时代的”分而治之”思想，如果一个任务的 context 压力太过巨大，我们就拆分一下，分配给不同的 sub agents 来完成各个子任务。这样每个 agent 的 context 内容都是独立的，会更加清晰和聚焦。</p>
+<p><img src="https://github.com/user-attachments/assets/8db66629-faa3-45b1-a5ba-f4eae99470bc" alt="Image"></p>
+<p>核心组件：</p>
+<ul>
+<li>环境隔离 - 环境&#x2F;沙盒隔离，让部分内容在 LLM 环境外运行，如代码执行场景，非常类似”卸载”。</li>
+<li>多 Agent 分离 - 不同角色独立上下文，容易产生冲突的工作尤其要注意。”只读”类的工作最合适。</li>
+</ul>
+<p>应用场景：</p>
+<ul>
+<li>智能体中涉及代码执行或数据分析。</li>
+<li>智能体工具调用。</li>
+<li>复杂的多智能体系统如 Manus。</li>
+</ul>
+<h3 id="Claude-Code的工程实践"><a href="#Claude-Code的工程实践" class="headerlink" title="Claude Code的工程实践"></a>Claude Code的工程实践</h3><p>Claude Code 作为编码 Agent 的标杆，在上下文工程方面有很多独到的实践：</p>
+<ul>
+<li>三层记忆架构：实现从实时访问到持久化存储的完整覆盖。</li>
+<li>实时 Steering 机制：流式输出提供持续交互反馈。</li>
+<li>分层多 Agent 协作：主 Agent 协调 + SubAgent 执行的分层架构。</li>
+<li>动态上下文注入：自动识别和注入相关文件内容。</li>
+</ul>
+<h4 id="三层记忆架构"><a href="#三层记忆架构" class="headerlink" title="三层记忆架构"></a>三层记忆架构</h4><p>在长对话中，上下文管理面临 Token 限制导致信息丢失、传统压缩方法破坏上下文连续性、无法支持复杂多轮协作任务等挑战。</p>
+<p>Claude Code 的解决方案是构建三层记忆系统：</p>
+<ul>
+<li>短期记忆（当前对话）</li>
+<li>中期记忆（智能压缩）</li>
+<li>长期记忆（CLAUDE.md 项目知识库）</li>
+</ul>
+<p>实现从实时访问到持久化存储的完整覆盖。</p>
+<p>关键要点：</p>
+<ul>
+<li>92% 阈值自动触发智能压缩</li>
+<li>8 段式结构化保存核心信息</li>
+<li>跨会话恢复项目背景和用户偏好</li>
+</ul>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>通过对 Claude Code、Manus 和 Kiro 等产品的分析，我们可以看到上下文工程在现代 AI 系统中的关键作用。它不仅解决了传统提示词工程的局限性，还为构建更智能、更可靠的 AI Agent 提供了系统化的方法论。</p>
+<p>从 LangChain 的四类上下文管理方法，到 Claude Code 的三层记忆架构和实时 Steering 机制，再到 Manus 的 KV 缓存优化和工具遮蔽技术，以及 Kiro 的规范驱动开发模式，业界正在不断探索和完善上下文工程的最佳实践。</p>
+<p>未来，随着环境工程概念的成熟，我们将看到 AI 系统从被动接受上下文走向主动感知和塑造环境，实现更高级别的智能交互。</p>
+
+                            </div>
+
+                            
+                                <section class="post-copyright">
+                                    
+                                        <p class="copyright-item">
+                                            <span>Author:</span>
+                                            <span>yyhappynice</span>
+                                        </p>
+                                        
+                                            
+                                                <p class="copyright-item">
+                                                    <span>Permalink:</span>
+                                                    <span><a href="https://yyhappynice.github.io/2025/11/26/prompt-context/">https://yyhappynice.github.io/2025/11/26/prompt-context/</a></span>
+                                                </p>
+                                                
+                                                    
+                                                        <p class="copyright-item">
+                                                            <span>License:</span>
+                                                            <span>Copyright (c) 2019 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> LICENSE</span>
+                                                        </p>
+                                                        
+                                                            
+                                                                <p class="copyright-item">
+                                                                    <span>Slogan:</span>
+                                                                    <span>Do you believe in <strong>DESTINY</strong>?</span>
+                                                                </p>
+                                                                
+
+                                </section>
+                                
+                                    <section class="post-tags">
+                                        <div>
+                                            <span>Tag(s):</span>
+                                            <span class="tag">
+                                                
+                                                    
+                                                        <a href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"># 人工智能</a>
+                                                        
+                                                        <a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"># 机器学习</a>
+                                                        
+                                                            
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <a href="javascript:window.history.back();">back</a>
+                                            <span>· </span>
+                                            <a href="/">home</a>
+                                        </div>
+                                    </section>
+                                    <section class="post-nav">
+                                        
+                                            <a class="prev" rel="prev" href="/2025/12/09/midscenejs/">Midscene.js 实战与剖析</a>
+                                            
+                                                
+                                                    <a class="next" rel="next" href="/2025/11/18/gemini-cli/">Google gemini-cli 源码解构</a>
+                                                    
+                                    </section>
+
+                                    <script src="https://giscus.app/client.js" data-repo="yyhappynice/yyhappynice.github.io"
+  data-repo-id="MDEwOlJlcG9zaXRvcnkxNTk5NTcwNzA=" data-category="Announcements" data-category-id="DIC_kwDOCYjATs4Cwd0z"
+  data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom"
+  data-theme="preferred_color_scheme" data-lang="zh-CN" crossorigin="anonymous" async>
+  </script>
+
+                        </article>
+</div>
+            </div>
+            <footer id="footer" class="footer">
+    <div class="copyright">
+        <span>© yyhappynice | Powered by <a href="https://hexo.io" target="_blank">Hexo</a> & <a href="https://github.com/Siricee/hexo-theme-Chic" target="_blank">Chic</a></span>
+    </div>
+</footer>
+
+    </div>
+</body>
+
+</html>

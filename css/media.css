@@ -1,5 +1,5 @@
-/* mobile phone and smart portable devices */
-@media screen and (max-width: 479px) {
+/* Compact navigation */
+@media screen and (max-width: 767px) {
   .main {
     padding-top: 40pt;
   }
@@ -76,7 +76,7 @@
   .navbar-mobile .container .menu {
     text-align: center;
     background: $light-background-color;
-    border-top: 1px solid #000;
+    border-top: 1px solid $light-border-color;
     padding-top: 1em;
     padding-bottom: 1em;
     user-select: none;
@@ -90,17 +90,18 @@
   }
   .navbar-mobile .container .menu.active {
     display: block;
-    white-space: nowrap;
+    white-space: normal;
     box-sizing: border-box;
-    overflow-x: auto;
   }
   .dark-theme .navbar-mobile .container .menu {
     background: $dark-background-color;
-    border-top: 2px solid $dark-font-secondary-color;
+    border-top: 2px solid $dark-border-color;
   }
   .dark-theme .navbar-mobile .container {
     background: $dark-background-color !important;
   }
+}
+@media screen and (max-width: 479px) {
   .archive {
     width: 90%;
   }

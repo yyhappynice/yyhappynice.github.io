@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <meta name="author" content="yyhappynice">
+
+
+
+
+
+<title>Kotlin 变量、类型推断与数值运算 | Hexo</title>
+
+
+
+    <link rel="icon" href="/favicon.png">
+
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/script.js"></script>
+    
+    <script src="/js/tocbot.min.js"></script>
+    
+
+
+
+    
+    
+        
+    
+
+
+
+        <!-- 背景图片自动替换样式 -->
+        <style type="text/css">
+            .back {
+                position: fixed;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                background-position: center center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                z-index: -1;
+                transition: background-image 0.5s ease-in-out;
+            }
+        </style>
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+<body>
+    <!-- 背景图片容器 -->
+    <div class="back"></div>
+
+    <script>
+        // this function is used to check current theme before page loaded.
+        (() => {
+            const pagebody = document.getElementsByTagName('body')[0]
+
+            function setTheme(status) {
+
+                if (status === 'dark') {
+                    window.sessionStorage.theme = 'dark'
+                    pagebody.classList.add('dark-theme');
+
+                } else if (status === 'light') {
+                    window.sessionStorage.theme = 'light'
+                    pagebody.classList.remove('dark-theme');
+                }
+            };
+
+            setTheme(window.sessionStorage.theme)
+        })();
+
+        // 背景图片自动替换功能
+        (function () {
+            // 获取当前时间并计算图片索引（每2分钟更换一次）
+            function getImageIndex() {
+                const minutes = new Date().getMinutes();
+                return Math.floor((minutes + 1) / 2);
+            }
+
+            // 设置背景图片
+            function setBackgroundImage() {
+                const imageIndex = getImageIndex();
+                const imageUrl = `/bgimg/${imageIndex}.jpg`;
+                const backElement = document.querySelector('.back');
+
+                if (backElement) {
+                    backElement.style.backgroundImage = `url(${imageUrl})`;
+                }
+            }
+
+            // 页面加载完成后设置背景图片
+            // if (document.readyState === 'loading') {
+            //     document.addEventListener('DOMContentLoaded', setBackgroundImage);
+            // } else {
+            //     setBackgroundImage();
+            // }
+        })();
+    </script>
+
+    <div class="wrapper">
+        <header>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-header header-logo"><a href="/">YuYi&#39;s Blog</a></div>
+            <div class="menu navbar-right">
+                
+                <a class="menu-item" href="/archives/">Posts</a>
+                
+                <a class="menu-item" href="/android/">Android</a>
+                
+                <a class="menu-item" href="/ios/">iOS</a>
+                
+                <a class="menu-item" href="/ai/">AI</a>
+                
+                <a class="menu-item" href="/about/">About</a>
+                
+                
+                <input id="switch_default" type="checkbox" class="switch_default">
+                <label for="switch_default" class="toggleBtn"></label>
+            </div>
+        </div>
+    </nav>
+
+    
+    <nav class="navbar-mobile" id="nav-mobile">
+        <div class="container">
+            <div class="navbar-header">
+                <div>
+                    <a href="/">YuYi&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                </div>
+                <div class="menu-toggle" onclick="mobileBtn()">
+                    <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 17.27q-.213 0-.356-.145T4 16.768t.144-.356t.356-.143h15q.213 0 .356.144q.144.144.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.144T4 11.999t.144-.356t.356-.143h15q.213 0 .356.144t.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.143Q4 7.443 4 7.23t.144-.356t.356-.143h15q.213 0 .356.144T20 7.23t-.144.356t-.356.144z"/></svg>
+                    <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Material Symbols Light by Google - https://github.com/google/material-design-icons/blob/master/LICENSE --><path fill="currentColor" d="m12 12.708l-5.246 5.246q-.14.14-.344.15t-.364-.15t-.16-.354t.16-.354L11.292 12L6.046 6.754q-.14-.14-.15-.344t.15-.364t.354-.16t.354.16L12 11.292l5.246-5.246q.14-.14.345-.15q.203-.01.363.15t.16.354t-.16.354L12.708 12l5.246 5.246q.14.14.15.345q.01.203-.15.363t-.354.16t-.354-.16z"/></svg>
+                </div>
+            </div>
+            <div class="menu" id="mobile-menu">
+                
+                <a class="menu-item" href="/archives/">Posts</a>
+                
+                <a class="menu-item" href="/android/">Android</a>
+                
+                <a class="menu-item" href="/ios/">iOS</a>
+                
+                <a class="menu-item" href="/ai/">AI</a>
+                
+                <a class="menu-item" href="/about/">About</a>
+                
+            </div>
+        </div>
+    </nav>
+
+</header>
+<script>
+    var mobileBtn = function f() {
+        var toggleMenu = document.getElementsByClassName("menu-toggle")[0];
+        var mobileMenu = document.getElementById("mobile-menu");
+        if (toggleMenu.classList.contains("active")) {
+            toggleMenu.classList.remove("active")
+            mobileMenu.classList.remove("active")
+        } else {
+            toggleMenu.classList.add("active")
+            mobileMenu.classList.add("active")
+        }
+    }
+</script>
+            <div class="main">
+                <div class="container">
+    
+        
+            <div class="post-toc">
+    <div class="tocbot-list">
+    </div>
+    <div class="tocbot-list-menu">
+        <a class="tocbot-toc-expand" onclick="expand_toc()">Expand all</a>
+        <a onclick="go_top()">Back to top</a>
+        <a onclick="go_bottom()">Go to bottom</a>
+    </div>
+</div>
+
+<script>
+    var DEPTH_MAX = 6; // 为 6 时展开所有
+    var tocbot_default_config = {
+        tocSelector: '.tocbot-list',
+        contentSelector: '.post-content',
+        headingSelector: 'h1, h2, h3, h4, h5',
+        orderedList: false,
+        // 浏览器负责锚点滚动，Tocbot 跟随滚动更新高亮与折叠状态。
+        scrollSmooth: false,
+        hasInnerContainers: true,
+    };
+
+    document.ready(function () {
+        console.log('TOC: Document ready, initializing tocbot...');
+        console.log('TOC: Content selector:', tocbot_default_config.contentSelector);
+        console.log('TOC: Heading selector:', tocbot_default_config.headingSelector);
+
+        // 检查内容容器是否存在
+        var contentElement = document.querySelector(tocbot_default_config.contentSelector);
+        console.log('TOC: Content element found:', contentElement);
+
+        if (contentElement) {
+            var headings = contentElement.querySelectorAll(tocbot_default_config.headingSelector);
+            console.log('TOC: Found headings:', headings.length);
+
+            try {
+                tocbot.init(obj_merge(tocbot_default_config, {
+                    collapseDepth: 1
+                }));
+                console.log('TOC: tocbot initialized successfully');
+            } catch (error) {
+                console.error('TOC: tocbot initialization failed:', error);
+            }
+        } else {
+            console.error('TOC: Content element not found:', tocbot_default_config.contentSelector);
+        }
+    });
+
+    function expand_toc() {
+        var b = document.querySelector('.tocbot-toc-expand');
+        var expanded = b.getAttribute('data-expanded');
+        expanded ? b.removeAttribute('data-expanded') : b.setAttribute('data-expanded', true);
+        tocbot.refresh(obj_merge(tocbot_default_config, {
+            collapseDepth: expanded ? 1 : DEPTH_MAX
+        }));
+        b.innerText = expanded ? 'Expand all' : 'Collapse all';
+    }
+
+    function go_top() {
+        window.scrollTo(0, 0);
+    }
+
+    function go_bottom() {
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function obj_merge(target, source) {
+        for (var item in source) {
+            if (source.hasOwnProperty(item)) {
+                target[item] = source[item];
+            }
+        }
+        return target;
+    }
+</script>
+
+                
+
+                    
+                        <article class="post-wrap">
+                            <header class="post-header">
+                                <h1 class="post-title">
+                                    Kotlin 变量、类型推断与数值运算
+                                </h1>
+                                
+                                    <div class="post-meta">
+                                        
+                                            Author: <a itemprop="author" rel="author" href="/">yyhappynice</a>
+                                            
+
+                                                
+                                                    <span class="post-time">
+                                                        Date: <a href="#">十二月 14, 2026&nbsp;&nbsp;21:57:20</a>
+                                                    </span>
+                                                    
+                                                        
+                                                            <span class="post-category">
+                                                                Category:
+                                                                
+                                                                    <a href="/categories/%E7%A7%BB%E5%8A%A8%E5%BC%80%E5%8F%91/">移动开发</a>
+                                                                    
+                                                                    <a href="/categories/%E7%A7%BB%E5%8A%A8%E5%BC%80%E5%8F%91/Android/">Android</a>
+                                                                    
+                                                            </span>
+                                                            
+                                    </div>
+                                    
+                            </header>
+
+                            <div class="post-content">
+                                <h2 id="1-变量的声明与赋值"><a href="#1-变量的声明与赋值" class="headerlink" title="1. 变量的声明与赋值"></a>1. 变量的声明与赋值</h2><p><strong>变量用来保存值。</strong> 每个变量都有名字和类型。名字让我们能在代码里读到这个值，类型决定它能保存哪些值、可以参与哪些运算。</p>
+<p>在 Kotlin 中，<code>val age: Int = 18</code> 声明了一个名为 <code>age</code> 的变量。冒号后的 <code>Int</code> 表示整数类型，等号右边的 <code>18</code> 是它的初始值。</p>
+<p><img src="/images/kotlin-variables/declaration.svg" alt="变量声明的组成。val 表示只读，age 是变量名，Int 是类型，18 是初始值。"></p>
+<p>声明时可以选择 <code>val</code> 或 <code>var</code>。用 <code>val</code> 声明的变量有了初始值之后，就不能再给它赋新值。需要重新赋值时，用 <code>var</code>。</p>
+<span id="more"></span>
+
+<h3 id="1-1-声明、初始化和读取"><a href="#1-1-声明、初始化和读取" class="headerlink" title="1.1 声明、初始化和读取"></a>1.1 声明、初始化和读取</h3><p>为变量指定名字是<strong>声明</strong>，给它第一个值是<strong>初始化</strong>。下面的程序在同一行完成这两件事，下一行再通过名字<strong>读取</strong>它的值。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> age: <span class="built_in">Int</span> = <span class="number">18</span></span><br><span class="line">    println(age)  <span class="comment">// 输出 18</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>fun main()</code> 定义了程序的入口函数。花括号里的语句从上到下执行，<code>println</code> 打印括号里的值。<code>//</code> 后面是注释，不参与执行。</p>
+<p>把 <code>val age: Int = 18</code> 拆成两行，输出保持不变。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> age: <span class="built_in">Int</span>     <span class="comment">// 声明</span></span><br><span class="line">    age = <span class="number">18</span>         <span class="comment">// 初始化</span></span><br><span class="line">    println(age)     <span class="comment">// 读取，输出 18</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>试着把 <code>println(age)</code> 移到 <code>age = 18</code> 前面。此时编译器认识 <code>age</code> 这个名字，却无法保证它已经有值，因此拒绝这次读取。<strong>声明之后可以暂时不给值，第一次读取之前必须完成初始化。</strong></p>
+<p>像 <code>age</code> 这样在函数内部声明的变量叫作<strong>局部变量</strong>。命名通常采用小驼峰写法，例如 <code>userAge</code>。时间、大小等数据还可以把单位写进名字，例如 <code>timeoutMillis</code> 和 <code>fileSizeBytes</code>。</p>
+<p>可在 <a target="_blank" rel="noopener" href="https://play.kotlinlang.org/">Kotlin Playground</a> 选择 JVM，分别运行这两个程序。下文没有特殊说明的短片段都用来替换 <code>main</code> 里的内容，带有 <code>fun main()</code> 的完整示例单独运行。</p>
+<h3 id="1-2-val-和-var"><a href="#1-2-val-和-var" class="headerlink" title="1.2 val 和 var"></a>1.2 val 和 var</h3><p>已知现在的年龄，怎样计算明年的年龄？一种做法是把结果放进另一个变量，保留当前年龄。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> age: <span class="built_in">Int</span> = <span class="number">18</span></span><br><span class="line"><span class="keyword">val</span> nextAge: <span class="built_in">Int</span> = age + <span class="number">1</span></span><br><span class="line">println(age)      <span class="comment">// 18</span></span><br><span class="line">println(nextAge)  <span class="comment">// 19</span></span><br></pre></td></tr></table></figure>
+
+<p><code>age + 1</code> 是一个<strong>表达式</strong>，也就是一段能算出值的代码。它算出了 19，<code>nextAge</code> 接收了这个结果，<code>age</code> 仍然是 18。</p>
+<p>如果过了一年，要让 <code>age</code> 本身也变成 19，就要把结果写回去。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> age: <span class="built_in">Int</span> = <span class="number">18</span></span><br><span class="line"><span class="keyword">val</span> originalAge: <span class="built_in">Int</span> = age</span><br><span class="line">age = age + <span class="number">1</span></span><br><span class="line"></span><br><span class="line">println(originalAge)  <span class="comment">// 18</span></span><br><span class="line">println(age)          <span class="comment">// 19</span></span><br></pre></td></tr></table></figure>
+
+<p>这一次，<code>age = age + 1</code> 先用旧值 18 算出 19，再把 19 写回 <code>age</code>。<code>originalAge</code> 初始化时拿到的是整数 18。后来给 <code>age</code> 赋新值，不会让 <code>originalAge</code> 跟着变化。这里的 <code>=</code> 表示赋值，判断两个值是否相等用 <code>==</code>。</p>
+<p>把第一行的 <code>var</code> 换成 <code>val</code>，第三行就会编译失败。写局部变量时可以先选 <code>val</code>，需要更新同一个变量时再选 <code>var</code>。</p>
+<h3 id="1-3-作用域和分支初始化"><a href="#1-3-作用域和分支初始化" class="headerlink" title="1.3 作用域和分支初始化"></a>1.3 作用域和分支初始化</h3><p>一个名字在代码中可以使用的范围叫作<strong>作用域</strong>。例如，购买多件商品时每件优惠 2 元。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> quantity: <span class="built_in">Int</span> = <span class="number">3</span></span><br><span class="line"><span class="keyword">if</span> (quantity &gt; <span class="number">1</span>) &#123;</span><br><span class="line">    <span class="keyword">val</span> discount: <span class="built_in">Int</span> = quantity * <span class="number">2</span></span><br><span class="line">    println(discount)  <span class="comment">// 6</span></span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">// println(discount)   // 编译失败，已经离开 discount 的作用域</span></span><br></pre></td></tr></table></figure>
+
+<p>外面的 <code>quantity</code> 在分支里也能读取，里面声明的 <code>discount</code> 却只能在这对花括号里使用。若结算时还要读取优惠金额，可以把声明移到外层。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> quantity: <span class="built_in">Int</span> = <span class="number">3</span></span><br><span class="line"><span class="keyword">val</span> discount: <span class="built_in">Int</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (quantity &gt; <span class="number">1</span>) &#123;</span><br><span class="line">    discount = quantity * <span class="number">2</span></span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    discount = <span class="number">0</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">println(discount)  <span class="comment">// 6</span></span><br></pre></td></tr></table></figure>
+
+<p>源码中有两处 <code>discount =</code>，为什么仍然可以用 <code>val</code>？因为一次执行只会进入一个分支。编译器能确认，每条到达 <code>println</code> 的路径都恰好给 <code>discount</code> 赋过一次值。</p>
+<p>删掉整个 <code>else</code> 分支再试一次。这次编译器能找到 <code>discount</code>，却无法保证它已经初始化。对比前一个例子，<strong>名字是否可见</strong>和<strong>值是否已经确定</strong>是两个独立的问题。</p>
+<h2 id="2-数据类型"><a href="#2-数据类型" class="headerlink" title="2. 数据类型"></a>2. 数据类型</h2><h3 id="2-1-类型决定了哪些操作"><a href="#2-1-类型决定了哪些操作" class="headerlink" title="2.1 类型决定了哪些操作"></a>2.1 类型决定了哪些操作</h3><p><strong>类型限定了值的范围和可以执行的操作。</strong> 例如，整数 <code>18</code> 和文本 <code>&quot;18&quot;</code> 打印出来看起来一样，参与加法时却会产生不同的结果。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> age: <span class="built_in">Int</span> = <span class="number">18</span></span><br><span class="line"><span class="keyword">val</span> input: String = <span class="string">&quot;18&quot;</span></span><br><span class="line"></span><br><span class="line">println(age + <span class="number">5</span>)    <span class="comment">// 23</span></span><br><span class="line">println(input + <span class="number">5</span>)  <span class="comment">// 185</span></span><br></pre></td></tr></table></figure>
+
+<p><code>age + 5</code> 做整数加法。<code>input + 5</code> 左边是字符串，<code>+</code> 把 5 的文本形式拼到末尾，得到 <code>&quot;185&quot;</code>。处理输入框数据时，先分清手上拿到的是一段文本，还是已经解析好的数值。</p>
+<table>
+<thead>
+<tr>
+<th>数据种类</th>
+<th>常见类型</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>有符号整数</td>
+<td><code>Byte</code>、<code>Short</code>、<code>Int</code>、<code>Long</code></td>
+<td>年龄、文件大小</td>
+</tr>
+<tr>
+<td>浮点数</td>
+<td><code>Float</code>、<code>Double</code></td>
+<td>坐标 <code>12.5f</code>、体温 <code>36.5</code></td>
+</tr>
+<tr>
+<td>布尔值</td>
+<td><code>Boolean</code></td>
+<td><code>age &gt;= 18</code> 的结果为 <code>true</code> 或 <code>false</code></td>
+</tr>
+<tr>
+<td>字符</td>
+<td><code>Char</code></td>
+<td>单引号里的 <code>&#39;A&#39;</code></td>
+</tr>
+<tr>
+<td>字符串</td>
+<td><code>String</code></td>
+<td>双引号里的 <code>&quot;A&quot;</code>、<code>&quot;18&quot;</code></td>
+</tr>
+</tbody></table>
+<h3 id="2-2-整数的取值范围"><a href="#2-2-整数的取值范围" class="headerlink" title="2.2 整数的取值范围"></a>2.2 整数的取值范围</h3><p>一个二进制位有 0 和 1 两种取值。8 位能组成 2⁸ 种组合，因此 <code>Byte</code> 能表示 256 个不同的整数。</p>
+<table>
+<thead>
+<tr>
+<th>有符号整数</th>
+<th align="right">位数</th>
+<th align="right">最小值</th>
+<th align="right">最大值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Byte</code></td>
+<td align="right">8</td>
+<td align="right">−128</td>
+<td align="right">127</td>
+</tr>
+<tr>
+<td><code>Short</code></td>
+<td align="right">16</td>
+<td align="right">−32,768</td>
+<td align="right">32,767</td>
+</tr>
+<tr>
+<td><code>Int</code></td>
+<td align="right">32</td>
+<td align="right">−2³¹</td>
+<td align="right">2³¹ − 1</td>
+</tr>
+<tr>
+<td><code>Long</code></td>
+<td align="right">64</td>
+<td align="right">−2⁶³</td>
+<td align="right">2⁶³ − 1</td>
+</tr>
+</tbody></table>
+<p>以 <code>Byte</code> 为例，最高位为 0 的 128 种组合表示 0 到 127，最高位为 1 的另外 128 种组合表示 −128 到 −1。零占了一个位置，正数就比负数少一个。同理，<code>Int</code> 的最大值是 2³¹ − 1，即 2,147,483,647。一个 3,000,000,000 字节的文件已经超过这个上限，记录它的大小可以选 <code>Long</code>。</p>
+<h3 id="2-3-浮点数的范围与精度"><a href="#2-3-浮点数的范围与精度" class="headerlink" title="2.3 浮点数的范围与精度"></a>2.3 浮点数的范围与精度</h3><p>整数类型的位数越多，能容纳的整数就越多。浮点数还要用一部分位记录小数点的位置。它可以表示很大的数，但在两个大小相近的数之间，未必能保留它们的差别。</p>
+<p><strong>范围</strong>决定一个类型能容纳多大的数，<strong>精度</strong>决定它能保留多少位有效数字。有效数字从第一个非零数字开始算。12345.6 和 0.00123456 都写出了 6 位有效数字，小数位数却不同。</p>
+<table>
+<thead>
+<tr>
+<th>浮点类型</th>
+<th align="right">总位数</th>
+<th align="right">最大有限值约为</th>
+<th align="right">十进制有效数字约为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Float</code></td>
+<td align="right">32</td>
+<td align="right">3.40 × 10³⁸</td>
+<td align="right">6～7 位</td>
+</tr>
+<tr>
+<td><code>Double</code></td>
+<td align="right">64</td>
+<td align="right">1.80 × 10³⁰⁸</td>
+<td align="right">15～16 位</td>
+</tr>
+</tbody></table>
+<p>一般的小数计算可以从 <code>Double</code> 开始。若接口要求使用 <code>Float</code>，或精度要求允许，再选 <code>Float</code>。第 7 节会用两个相邻的整数演示精度的边界。</p>
+<h3 id="2-4-类型关系与数值范围"><a href="#2-4-类型关系与数值范围" class="headerlink" title="2.4 类型关系与数值范围"></a>2.4 类型关系与数值范围</h3><p><code>Int</code> 能表示的整数，<code>Long</code> 全都能表示。那能把一个 <code>Int</code> 直接赋给 <code>Long</code> 变量吗？这里要先了解 Kotlin 的类型关系。</p>
+<p><img src="/images/kotlin-variables/types.svg" alt="非空类型关系节选。Any 是 Number、String、Char 和 Boolean 的共同上层类型。六种有符号整数和浮点类型都继承 Number。"></p>
+<p>沿着图中的 <code>Int</code> 向上能找到 <code>Number</code> 和 <code>Any</code>。<code>Int</code> 是 <code>Number</code> 的<strong>子类型</strong>，这意味着在要求 <code>Number</code> 的地方可以直接使用 <code>Int</code> 值。<code>Long</code> 也是 <code>Number</code> 的子类型，但 <code>Int</code> 和 <code>Long</code> 互相都不是对方的子类型。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> age: <span class="built_in">Int</span> = <span class="number">18</span></span><br><span class="line"><span class="keyword">val</span> number: Number = age    <span class="comment">// 可以，Int 是 Number 的子类型</span></span><br><span class="line"><span class="comment">// val years: Long = age    // 编译失败，Int 不是 Long 的子类型</span></span><br><span class="line"><span class="keyword">val</span> converted: <span class="built_in">Long</span> = age.toLong()</span><br></pre></td></tr></table></figure>
+
+<p><code>number</code> 接收的是原来的 <code>Int</code> 值。<code>age.toLong()</code> 则执行了一次数值转换，得到一个 <code>Long</code> 值。</p>
+<p><strong>能否直接赋值，看类型关系。转换后能否精确保留原值，还要看范围和精度。</strong> 例如，<code>Int</code> 转成 <code>Long</code> 可以精确保留每一个整数。转成 <code>Float</code> 时，即使数值没有超出范围，两个不同的整数也可能得到同一个结果。第 7 节会算出这条精度边界。</p>
+<h2 id="3-类型推断与转换"><a href="#3-类型推断与转换" class="headerlink" title="3. 类型推断与转换"></a>3. 类型推断与转换</h2><h3 id="3-1-省略类型，编译器还能检查赋值吗？"><a href="#3-1-省略类型，编译器还能检查赋值吗？" class="headerlink" title="3.1 省略类型，编译器还能检查赋值吗？"></a>3.1 省略类型，编译器还能检查赋值吗？</h3><p>Kotlin 是静态类型语言。编译器在程序运行前就会检查赋值是否合法。下面两种声明的区别只在于有没有写出 <code>: Int</code>。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> explicit: <span class="built_in">Int</span> = <span class="number">18</span></span><br><span class="line"><span class="keyword">var</span> inferred = <span class="number">18</span></span><br><span class="line"></span><br><span class="line">explicit = <span class="number">19</span></span><br><span class="line">inferred = <span class="number">19</span></span><br><span class="line"><span class="comment">// inferred = 19.5  // 编译失败，要求 Int，实际是 Double</span></span><br></pre></td></tr></table></figure>
+
+<p><code>var</code> 允许修改值，变量的类型却已经确定了。编译器根据初始表达式和上下文确定类型的过程叫作<strong>类型推断</strong>。可以把这里的 <code>var inferred = 18</code> 读成 <code>var inferred: Int = 18</code>。</p>
+<h3 id="3-2-字面量的默认类型"><a href="#3-2-字面量的默认类型" class="headerlink" title="3.2 字面量的默认类型"></a>3.2 字面量的默认类型</h3><p>直接写在代码里的 <code>18</code>、<code>18.0</code> 这样的值叫作<strong>字面量</strong>。没有给出类型标注时，数值的写法和大小都会影响推断结果。</p>
+<table>
+<thead>
+<tr>
+<th>声明</th>
+<th>推断类型</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>val count = 20</code></td>
+<td><code>Int</code></td>
+<td>无其他要求时，整数在 Int 范围内</td>
+</tr>
+<tr>
+<td><code>val bytes = 20L</code></td>
+<td><code>Long</code></td>
+<td>后缀 L 指定 Long</td>
+</tr>
+<tr>
+<td><code>val size = 3_000_000_000</code></td>
+<td><code>Long</code></td>
+<td>超过 Int 的最大值，仍在 Long 范围内</td>
+</tr>
+<tr>
+<td><code>val degrees = 20.0</code></td>
+<td><code>Double</code></td>
+<td>浮点字面量默认采用双精度</td>
+</tr>
+<tr>
+<td><code>val x = 20.0f</code></td>
+<td><code>Float</code></td>
+<td>后缀 f 指定单精度</td>
+</tr>
+</tbody></table>
+<p>数字中的下划线只方便阅读。<code>3_000</code> 和 <code>3000</code> 表示同一个数。</p>
+<p>记录已下载的字节数时，初始值常常是零。写成 <code>var downloaded = 0</code>，编译器只能看到这个零，无法预知将来要下载多大的文件。若可能超过 <code>Int</code> 的范围，声明时就可以写 <code>var downloaded = 0L</code>。</p>
+<h3 id="3-3-为什么-20-可以直接赋给-Long"><a href="#3-3-为什么-20-可以直接赋给-Long" class="headerlink" title="3.3 为什么 20 可以直接赋给 Long"></a>3.3 为什么 20 可以直接赋给 Long</h3><p>把同一个 <code>20</code> 分别放在不同的声明里。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> small: <span class="built_in">Byte</span> = <span class="number">20</span></span><br><span class="line"><span class="keyword">val</span> first: <span class="built_in">Long</span> = <span class="number">20</span></span><br><span class="line"><span class="keyword">val</span> reading = <span class="number">20</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// val invalid: Long = reading  // 编译失败，reading 已经是 Int</span></span><br><span class="line"><span class="keyword">val</span> second: <span class="built_in">Long</span> = reading.toLong()</span><br></pre></td></tr></table></figure>
+
+<p>左边的类型标注告诉编译器，右边需要提供什么类型的值。这叫作<strong>期望类型</strong>。没有后缀的整数字面量 <code>20</code> 既能用 <code>Byte</code> 表示，也能用 <code>Long</code> 表示。编译器可以根据期望类型直接确定它的类型。把第一行的 20 换成 128 就会失败，因为 <code>Byte</code> 最大只能表示 127。</p>
+<p>声明 <code>reading</code> 时没有提供期望类型，编译器选用了 <code>Int</code>。后面再读取 <code>reading</code>，得到的就是一个已经确定类型的值。调用 <code>toLong()</code> 会产生新的 <code>Long</code> 值，<code>reading</code> 自身仍是 <code>Int</code>。</p>
+<h3 id="3-4-从表达式推断结果类型"><a href="#3-4-从表达式推断结果类型" class="headerlink" title="3.4 从表达式推断结果类型"></a>3.4 从表达式推断结果类型</h3><p>当右侧是算式时，先确定每一步运算的结果类型，再看整个表达式的类型。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> count = <span class="number">10</span></span><br><span class="line"><span class="keyword">val</span> result = count + <span class="number">2.5</span></span><br><span class="line">println(result)  <span class="comment">// 12.5</span></span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/kotlin-variables/inference.svg" alt="表达式推断过程。count 是 Int，2.5 是 Double，二者相加得到 Double，因此 result 推断为 Double。"></p>
+<p><code>+</code> 两边的值叫作<strong>操作数</strong>。左边的 <code>count</code> 是 <code>Int</code>，右边的 <code>2.5</code> 是 <code>Double</code>。这次加法也可以写成 <code>count.plus(2.5)</code>。</p>
+<p>下文用 <code>Int.plus(Double)</code> 简记这次调用。点号前的 <code>Int</code> 是左操作数的类型，<code>plus</code> 是加法函数名，括号里的 <code>Double</code> 是它接收的参数类型。这个函数返回 <code>Double</code>，所以编译器把 <code>result</code> 也推断为 <code>Double</code>。</p>
+<p>现在固定左边的类型，只改等号右边的表达式。下面的两条反例可以分别取消注释验证。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> n = <span class="number">10</span></span><br><span class="line"><span class="comment">// val a: Double = n       // 编译失败</span></span><br><span class="line"><span class="keyword">val</span> b: <span class="built_in">Double</span> = n + <span class="number">0.5</span>    <span class="comment">// 10.5</span></span><br><span class="line"><span class="comment">// val c: Double = n / 3   // 编译失败</span></span><br><span class="line"><span class="keyword">val</span> d: <span class="built_in">Double</span> = n / <span class="number">3.0</span>    <span class="comment">// 3.3333333333333335</span></span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>表达式</th>
+<th>选中的操作</th>
+<th>结果类型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>n</code></td>
+<td>读取变量</td>
+<td><code>Int</code></td>
+</tr>
+<tr>
+<td><code>n + 0.5</code></td>
+<td><code>Int.plus(Double)</code></td>
+<td><code>Double</code></td>
+</tr>
+<tr>
+<td><code>n / 3</code></td>
+<td><code>Int.div(Int)</code></td>
+<td><code>Int</code></td>
+</tr>
+<tr>
+<td><code>n / 3.0</code></td>
+<td><code>Int.div(Double)</code></td>
+<td><code>Double</code></td>
+</tr>
+</tbody></table>
+<p><code>div</code> 表示除法。只有第二行和第四行的结果可以直接赋给 <code>Double</code> 变量。对照后两行，左边都要求 <code>Double</code>，真正改变除法的是右边的 <code>3.0</code>。第 5 节会拆开计算过程，解释两种除法怎样处理余数。</p>
+<p><strong>分析这类算式时，先确定操作数的类型，再找出运算返回的类型，最后检查能否赋给目标变量。</strong></p>
+<h3 id="3-5-显式转换会丢掉什么"><a href="#3-5-显式转换会丢掉什么" class="headerlink" title="3.5 显式转换会丢掉什么"></a>3.5 显式转换会丢掉什么</h3><figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">println(<span class="number">18.9</span>.toInt())    <span class="comment">// 18</span></span><br><span class="line">println((-<span class="number">18.9</span>).toInt()) <span class="comment">// -18</span></span><br><span class="line">println(<span class="number">130.</span>toByte())    <span class="comment">// -126</span></span><br></pre></td></tr></table></figure>
+
+<p>前两个数在 <code>Int</code> 的范围内，转成整数时直接舍弃小数部分。第三个数超出了 <code>Byte</code> 的范围，转换只保留低 8 位 <code>10000010</code>。按有符号整数的补码规则，最高位的权重是 −128，剩下的位表示 2，两者相加得到 −126。</p>
+<p>如果字段只接受 0 到 127，先检查原始值是否在范围内，再做转换。<code>toByte()</code> 本身不会替你验证输入是否合法。</p>
+<h2 id="4-只读变量、对象与常量"><a href="#4-只读变量、对象与常量" class="headerlink" title="4. 只读变量、对象与常量"></a>4. 只读变量、对象与常量</h2><h3 id="4-1-重新赋值与修改对象"><a href="#4-1-重新赋值与修改对象" class="headerlink" title="4.1 重新赋值与修改对象"></a>4.1 重新赋值与修改对象</h3><p>第 1 节里，给 <code>age</code> 重新赋值不会改变 <code>originalAge</code>。现在用同一份成绩列表做两个操作。先用 <code>add</code> 追加一项成绩，再给 <code>scores</code> 换一份列表。另一个变量 <code>sameScores</code> 会看到哪一次变化？</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> scores = mutableListOf(<span class="number">80</span>, <span class="number">90</span>)</span><br><span class="line"><span class="keyword">val</span> sameScores = scores</span><br><span class="line"></span><br><span class="line">scores.add(<span class="number">100</span>)</span><br><span class="line">println(scores)      <span class="comment">// [80, 90, 100]</span></span><br><span class="line">println(sameScores)  <span class="comment">// [80, 90, 100]</span></span><br><span class="line"></span><br><span class="line">scores = mutableListOf(<span class="number">60</span>)</span><br><span class="line">println(scores)      <span class="comment">// [60]</span></span><br><span class="line">println(sameScores)  <span class="comment">// [80, 90, 100]</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>第一次，修改列表的内容。</strong> <code>mutableListOf(80, 90)</code> 创建了一个可修改的列表对象。<code>val sameScores = scores</code> 复制了指向它的<strong>引用</strong>。两个变量都能访问同一个列表，所以通过 <code>scores</code> 追加 100 后，通过 <code>sameScores</code> 也能读到 100。</p>
+<p><img src="/images/kotlin-variables/references.svg" alt="scores 和 sameScores 指向同一份列表。追加 100 后两个变量都能读到它。"></p>
+<p><strong>第二次，给变量重新赋值。</strong> <code>mutableListOf(60)</code> 创建了另一个列表。赋值只改变了 <code>scores</code> 指向的对象，<code>sameScores</code> 仍然指向原来的列表。</p>
+<p><img src="/images/kotlin-variables/reassignment.svg" alt="重新赋值后，scores 指向只含 60 的新列表，sameScores 仍指向原来的 80、90、100。"></p>
+<p>把第一行的 <code>var</code> 改成 <code>val</code> 再编译。编译器允许 <code>scores.add(100)</code>，却会拒绝 <code>scores = mutableListOf(60)</code>。前者修改了原列表，后者要把新引用写回变量。</p>
+<h3 id="4-2-只读列表为什么也能看到新元素？"><a href="#4-2-只读列表为什么也能看到新元素？" class="headerlink" title="4.2 只读列表为什么也能看到新元素？"></a>4.2 只读列表为什么也能看到新元素？</h3><p>让两个变量继续指向同一个列表，把第二个变量的类型写成 <code>List&lt;Int&gt;</code>。尖括号里的 <code>Int</code> 表示列表元素的类型。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> scores: MutableList&lt;<span class="built_in">Int</span>&gt; = mutableListOf(<span class="number">80</span>, <span class="number">90</span>)</span><br><span class="line"><span class="keyword">val</span> readOnly: List&lt;<span class="built_in">Int</span>&gt; = scores</span><br><span class="line"></span><br><span class="line"><span class="comment">// readOnly.add(100)  // 编译失败，List 没有 add</span></span><br><span class="line">scores.add(<span class="number">100</span>)</span><br><span class="line">println(readOnly)     <span class="comment">// [80, 90, 100]</span></span><br></pre></td></tr></table></figure>
+
+<p><code>readOnly</code> 和 <code>scores</code> 的类型给出了两套可用操作。<code>List</code> 允许读取元素，<code>MutableList</code> 还提供了添加、删除和替换元素的操作。通过 <code>scores</code> 修改了原列表，<code>readOnly</code> 再读到的自然就是修改后的内容。</p>
+<p>假设下表中 <code>list</code> 的初始值都是 <code>mutableListOf(80, 90)</code>。两列操作要<strong>分别从声明后开始测试</strong>。测试 <code>add</code> 时，直接写 <code>list.add(100)</code>，前面没有重新赋值或类型检查。</p>
+<table>
+<thead>
+<tr>
+<th>声明</th>
+<th>重新赋值</th>
+<th>调用 <code>add</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>val list: List&lt;Int&gt;</code></td>
+<td>不允许</td>
+<td>不允许</td>
+</tr>
+<tr>
+<td><code>var list: List&lt;Int&gt;</code></td>
+<td>允许</td>
+<td>不允许</td>
+</tr>
+<tr>
+<td><code>val list: MutableList&lt;Int&gt;</code></td>
+<td>不允许</td>
+<td>允许</td>
+</tr>
+<tr>
+<td><code>var list: MutableList&lt;Int&gt;</code></td>
+<td>允许</td>
+<td>允许</td>
+</tr>
+</tbody></table>
+<p>能否重新赋值，看 <code>val</code> 和 <code>var</code>。能否调用 <code>add</code>，看编译器在<strong>调用处</strong>能确定的类型。有时前一行赋值会让编译器知道更多信息，第 10.1 节会用两行代码验证这一点。</p>
+<p>如果要保留追加前的成绩，把本节示例的第二行改为 <code>val readOnly: List&lt;Int&gt; = scores.toList()</code>。这次复制了当时的元素序列，最终打印的是 <code>[80, 90]</code>。仅仅把类型写成 <code>List&lt;Int&gt;</code> 不会产生这份副本。</p>
+<h3 id="4-3-只读变量与编译期常量"><a href="#4-3-只读变量与编译期常量" class="headerlink" title="4.3 只读变量与编译期常量"></a>4.3 只读变量与编译期常量</h3><p>普通 <code>val</code> 可以保存程序运行到某一行时才知道的值。<code>const val</code> 声明的是编译期常量，要求编译器能提前算出初始值。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> <span class="keyword">val</span> HOURS_PER_DAY = <span class="number">24</span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> hour = java.time.LocalTime.now().hour</span><br><span class="line">    println(hour)                  <span class="comment">// 当前小时，0 到 23</span></span><br><span class="line">    println(hour &lt; HOURS_PER_DAY)  <span class="comment">// true</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>HOURS_PER_DAY</code> 写在函数外，是文件的顶层属性。<code>hour</code> 是局部变量，执行到这一行才读取系统时间。过一小时再读同一个 <code>hour</code>，它依然保存着原来的读数。</p>
+<p>试着把 <code>HOURS_PER_DAY</code> 的初始值换成 <code>java.time.LocalTime.now().hour</code>。即使声明位置和类型都没变，编译也会失败，因为编译器无法预先知道运行时的小时数。</p>
+<blockquote>
+<p>本例把 <code>const val</code> 写在文件顶层，不能把它移进 <code>main</code>。对象声明和伴生对象中也能声明常量，后续讲类与对象时再展开。完整限制见 <a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/properties.html#compile-time-constants">Kotlin 编译期常量</a>。</p>
+</blockquote>
+<h2 id="5-数值运算与结果类型"><a href="#5-数值运算与结果类型" class="headerlink" title="5. 数值运算与结果类型"></a>5. 数值运算与结果类型</h2><p>第 3 节中，<code>Int</code> 和 <code>Double</code> 相加得到了 <code>Double</code>。对于除法，操作数的类型还会决定要不要舍弃小数。</p>
+<h3 id="5-1-整数的商和余数"><a href="#5-1-整数的商和余数" class="headerlink" title="5.1 整数的商和余数"></a>5.1 整数的商和余数</h3><p>Kotlin 用 <code>+</code>、<code>-</code>、<code>*</code>、<code>/</code> 表示加、减、乘、除。乘除优先于加减，同一级的乘除按从左到右的顺序结合。例如 <code>9 * 2 / 5</code> 按 <code>(9 * 2) / 5</code> 计算。先用 9 和 5 看看除法。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">println(<span class="number">9</span> / <span class="number">5</span>)    <span class="comment">// 1</span></span><br><span class="line">println(<span class="number">9</span> % <span class="number">5</span>)    <span class="comment">// 4</span></span><br><span class="line">println(-<span class="number">9</span> / <span class="number">5</span>)   <span class="comment">// -1</span></span><br><span class="line">println(-<span class="number">9</span> % <span class="number">5</span>)   <span class="comment">// -4</span></span><br></pre></td></tr></table></figure>
+
+<p>9 除以 5，商 1 余 4。用两个整数计算时，<code>/</code> 给出整数商，<code>%</code> 给出余数。只要除数非零且商没有溢出，就能用「商 × 除数 + 余数」还原被除数。</p>
+<ul>
+<li>正数满足 <code>9 = 1 × 5 + 4</code>。</li>
+<li>负数满足 <code>−9 = (−1) × 5 + (−4)</code>。</li>
+</ul>
+<p>负数尤其能说明规则。−1.8 向下取整会得到 −2，Kotlin 整数除法得到的却是 −1。这个动作叫作<strong>向零截断</strong>，也就是舍去小数部分。</p>
+<p>在 JVM 上，整数除以零会抛出 <code>ArithmeticException</code>。还有一个容易忽略的边界，<code>Int.MIN_VALUE / -1</code> 的数学结果是 2,147,483,648，比 <code>Int.MAX_VALUE</code> 大 1。JVM 的整数除法在这里返回 <code>Int.MIN_VALUE</code>，不会抛出溢出异常。</p>
+<h3 id="5-2-同一个除号，编译器怎样选择运算"><a href="#5-2-同一个除号，编译器怎样选择运算" class="headerlink" title="5.2 同一个除号，编译器怎样选择运算"></a>5.2 同一个除号，编译器怎样选择运算</h3><p>把 5 写成 <code>5L</code> 或 <code>5.0</code>，除号两边的类型就有了不同组合。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> n = <span class="number">9</span></span><br><span class="line"><span class="keyword">val</span> a = n / <span class="number">5</span></span><br><span class="line"><span class="keyword">val</span> b = n / <span class="number">5L</span></span><br><span class="line"><span class="keyword">val</span> c = n / <span class="number">5.0</span></span><br></pre></td></tr></table></figure>
+
+<p>Kotlin 对 <code>n / x</code> 的约定是按 <code>n.div(x)</code> 解析。<code>Int</code> 提供了多种同名的 <code>div</code>，它们接收的参数类型不同，这叫作<strong>重载</strong>。已知左边的 <code>n</code> 是 <code>Int</code>，再看右边的参数类型，就能确定选择哪一种除法。</p>
+<table>
+<thead>
+<tr>
+<th>表达式</th>
+<th>对应的运算</th>
+<th>结果类型</th>
+<th align="right">值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>n / 5</code></td>
+<td><code>Int.div(Int)</code></td>
+<td><code>Int</code></td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><code>n / 5L</code></td>
+<td><code>Int.div(Long)</code></td>
+<td><code>Long</code></td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><code>n / 5.0</code></td>
+<td><code>Int.div(Double)</code></td>
+<td><code>Double</code></td>
+<td align="right">1.8</td>
+</tr>
+</tbody></table>
+<p>把 <code>Int</code> 换成 <code>Long</code> 扩大了整数能表示的范围，除法仍然只取整数商。换成 <code>Double</code> 后才用浮点除法。</p>
+<p>第 3 节的 <code>10 / 3</code> 和这里的 <code>9 / 5</code> 都选中了 <code>Int.div(Int)</code>。如果要保留小数，应该在哪一步转换类型？</p>
+<h3 id="5-3-转换应该放在哪一步"><a href="#5-3-转换应该放在哪一步" class="headerlink" title="5.3 转换应该放在哪一步"></a>5.3 转换应该放在哪一步</h3><p>现在把整数摄氏度换算成华氏度。公式是 <code>F = C × 9 ÷ 5 + 32</code>。代入 21°C，数学上的结果为 69.8°F。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> c = <span class="number">21</span></span><br><span class="line"><span class="keyword">val</span> a = (c * <span class="number">9</span> / <span class="number">5</span>).toDouble() + <span class="number">32</span></span><br><span class="line"><span class="keyword">val</span> b = (c * <span class="number">9</span>).toDouble() / <span class="number">5</span> + <span class="number">32</span></span><br><span class="line"></span><br><span class="line">println(a)  <span class="comment">// 69.0</span></span><br><span class="line">println(b)  <span class="comment">// 69.8</span></span><br></pre></td></tr></table></figure>
+
+<p>两行只有 <code>toDouble()</code> 的位置不同。把等号右边拆开，按列向下读。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>先除再转换</th>
+<th>先转换再除</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>乘以 9</td>
+<td><code>Int</code> 189</td>
+<td><code>Int</code> 189</td>
+</tr>
+<tr>
+<td>第一次处理 189</td>
+<td><code>189 / 5</code> 得到 <code>Int</code> 37</td>
+<td><code>189.toDouble()</code> 得到 <code>Double</code> 189.0</td>
+</tr>
+<tr>
+<td>下一步</td>
+<td><code>37.toDouble()</code> 得到 <code>Double</code> 37.0</td>
+<td><code>189.0 / 5</code> 得到 <code>Double</code> 37.8</td>
+</tr>
+<tr>
+<td>加上 32</td>
+<td>69.0</td>
+<td>69.8</td>
+</tr>
+</tbody></table>
+<p>为什么先除再转换无法补回小数？把 185、186、187、188、189 分别除以 5，它们的整数商都是 37。<strong>五个不同的输入已经变成同一个结果</strong>，仅凭 37 就无法知道原来的余数是几。把 37 写成 37.0 也无济于事。</p>
+<p>第二种写法保住了小数，但 <code>c * 9</code> 仍然是整数乘法。若函数允许传入任意 <code>Int</code>，当 <code>c</code> 等于 238,609,295 时，乘积为 2,147,483,655，已经超过了 <code>Int</code> 上限。这个输入专门用来测试类型边界，日常温度远没有这么大。</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>乘法</th>
+<th>除法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>(c * 9 / 5).toDouble()</code></td>
+<td>可能溢出</td>
+<td>舍弃小数</td>
+</tr>
+<tr>
+<td><code>(c * 9).toDouble() / 5</code></td>
+<td>可能溢出</td>
+<td>保留小数</td>
+</tr>
+<tr>
+<td><code>c * 9.0 / 5</code></td>
+<td>使用 Double，避开 Int 溢出</td>
+<td>保留小数</td>
+</tr>
+</tbody></table>
+<p>所以在后面的转换函数里，我们采用 <code>c * 9.0 / 5 + 32</code>。<strong>在可能丢失信息的那一步之前，先把操作数转换到合适的类型。</strong></p>
+<p>第一次学习时，可以直接去做<a href="#8-Android-%E4%B8%8B%E8%BD%BD%E8%BF%9B%E5%BA%A6%E4%B8%8E%E6%95%B4%E6%95%B0%E6%BA%A2%E5%87%BA">下载进度计算</a>和<a href="#9-%E6%B8%A9%E5%BA%A6%E6%8D%A2%E7%AE%97%E4%B8%8E%E8%BE%B9%E7%95%8C%E6%B5%8B%E8%AF%95">温度换算练习</a>。第 6、7 节分别解释编译器生成了什么指令，以及浮点数为什么仍有舍入误差。</p>
+<h2 id="6-从-Kotlin-到-JVM-字节码"><a href="#6-从-Kotlin-到-JVM-字节码" class="headerlink" title="6. 从 Kotlin 到 JVM 字节码"></a>6. 从 Kotlin 到 JVM 字节码</h2><p>在 Kotlin&#x2F;JVM 工程里，编译器把 Kotlin 源码编译成 JVM 能执行的指令，这些指令叫作<strong>字节码</strong>。从字节码里可以看到整数在 JVM 上的表示方式，也可以检查编译器为除法选择了哪一条指令。</p>
+<p><img src="/images/kotlin-variables/jvm.svg" alt="Kotlin 源码编译为 class 字节码。桌面端可以交给 JVM 执行，Android 构建会通过 D8 或 R8 生成 DEX，由 ART 执行。"></p>
+<p>本节用 JDK 的 <code>javap</code> 查看图中的 <code>.class</code> 文件。Android 构建还要把字节码转换为 DEX，设备运行时的具体优化需要另行测量。</p>
+<h3 id="6-1-Int-在-JVM-上如何表示"><a href="#6-1-Int-在-JVM-上如何表示" class="headerlink" title="6.1 Int 在 JVM 上如何表示"></a>6.1 Int 在 JVM 上如何表示</h3><p>把下面的程序保存为 <code>Numbers.kt</code>。函数括号里的 <code>n: Int</code> 声明参数类型，括号后的类型标注说明返回值类型。等号右边是要返回的表达式。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">direct</span><span class="params">(n: <span class="type">Int</span>)</span></span>: <span class="built_in">Int</span> = n</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">asNumber</span><span class="params">(n: <span class="type">Int</span>)</span></span>: Number = n</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">readInt</span><span class="params">(n: <span class="type">Number</span>)</span></span>: <span class="built_in">Int</span> = n.toInt()</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> value = asNumber(<span class="number">18</span>)</span><br><span class="line">    println(readInt(value))  <span class="comment">// 18</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>安装 Kotlin 命令行编译器和 JDK 后，在文件所在目录执行以下命令。只用在线编辑器的读者也可以直接看表中的结果。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">kotlinc Numbers.kt -include-runtime -d numbers.jar</span><br><span class="line">java -jar numbers.jar</span><br><span class="line">javap -classpath numbers.jar -c NumbersKt</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>JVM 参数 → 返回值</th>
+<th>关键指令或调用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>direct</code></td>
+<td><code>int → int</code></td>
+<td><code>ireturn</code> 直接返回整数</td>
+</tr>
+<tr>
+<td><code>asNumber</code></td>
+<td><code>int → Number</code></td>
+<td><code>Integer.valueOf</code> 把整数装箱</td>
+</tr>
+<tr>
+<td><code>readInt</code></td>
+<td><code>Number → int</code></td>
+<td><code>Number.intValue</code> 取出整数</td>
+</tr>
+</tbody></table>
+<p>第 2 节讲过，<code>Int</code> 可以直接交给 <code>Number</code>。这里能看到编译器为此做的工作。JVM 的 <code>int</code> 是基本类型，返回 <code>Number</code> 需要对象引用，因此编译器调用 <code>Integer.valueOf</code> 取得包装对象，这一步叫作<strong>装箱</strong>。当示例把这个对象交给 <code>readInt</code> 时，调用 <code>intValue</code> 又取出了整数。这次取值就是<strong>拆箱</strong>。包装对象可能复用，看到装箱指令并不能推断每次都创建了新对象。</p>
+<p>数组也有同样的区别。JVM 上的 <code>IntArray</code> 对应 <code>int[]</code>，直接存整数。<code>Array&lt;Int&gt;</code> 对应 <code>Integer[]</code>，存的是引用。处理大量整数时，如果接口允许，<code>IntArray</code> 能省去元素装箱。</p>
+<h3 id="6-2-从两种除法看指令选择"><a href="#6-2-从两种除法看指令选择" class="headerlink" title="6.2 从两种除法看指令选择"></a>6.2 从两种除法看指令选择</h3><p>回到第 5 节，把乘法和加法去掉，只保留除法与转换。将下面的程序保存为 <code>Division.kt</code>。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">late</span><span class="params">(n: <span class="type">Int</span>)</span></span>: <span class="built_in">Double</span> = (n / <span class="number">5</span>).toDouble()</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">early</span><span class="params">(n: <span class="type">Int</span>)</span></span>: <span class="built_in">Double</span> = n.toDouble() / <span class="number">5</span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    println(late(<span class="number">189</span>))   <span class="comment">// 37.0</span></span><br><span class="line">    println(early(<span class="number">189</span>))  <span class="comment">// 37.8</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>用同样的方式查看两个函数的指令。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">kotlinc Division.kt -include-runtime -d division.jar</span><br><span class="line">java -jar division.jar</span><br><span class="line">javap -classpath division.jar -c DivisionKt</span><br></pre></td></tr></table></figure>
+
+<p>从 <code>javap</code> 的输出中摘出两个方法体。每行左边是指令在方法体中的字节偏移，右边是指令名。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">public static final double late(int);</span><br><span class="line">  Code:</span><br><span class="line">     0: iload_0</span><br><span class="line">     1: iconst_5</span><br><span class="line">     2: idiv</span><br><span class="line">     3: i2d</span><br><span class="line">     4: dreturn</span><br><span class="line"></span><br><span class="line">public static final double early(int);</span><br><span class="line">  Code:</span><br><span class="line">     0: iload_0</span><br><span class="line">     1: i2d</span><br><span class="line">     2: iconst_5</span><br><span class="line">     3: i2d</span><br><span class="line">     4: ddiv</span><br><span class="line">     5: dreturn</span><br></pre></td></tr></table></figure>
+
+<p>两个函数都接收 <code>int</code>、返回 <code>double</code>。仅凭签名看不出哪个函数会丢掉小数。找出每个方法体中的<strong>除法指令</strong>，再看类型转换发生在它的前面还是后面。</p>
+<table>
+<thead>
+<tr>
+<th>Kotlin 源码</th>
+<th>对应的关键指令</th>
+<th>除法拿到的值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>(n / 5).toDouble()</code></td>
+<td><code>idiv</code> → <code>i2d</code></td>
+<td>整数 189 和 5</td>
+</tr>
+<tr>
+<td><code>n.toDouble() / 5</code></td>
+<td><code>i2d</code> → <code>i2d</code> → <code>ddiv</code></td>
+<td>浮点数 189.0 和 5.0</td>
+</tr>
+</tbody></table>
+<h3 id="6-3-操作数栈的变化"><a href="#6-3-操作数栈的变化" class="headerlink" title="6.3 操作数栈的变化"></a>6.3 操作数栈的变化</h3><p>在 JVM 的执行模型里，方法用<strong>操作数栈</strong>暂存计算所需的值。可以把栈想成一摞盘子，最后放上去的值最先取出。下面按指令逐步执行 <code>late(189)</code>，每行最右边的值是栈顶。</p>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>动作</th>
+<th>栈中的值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>iload_0</code></td>
+<td>放入参数 n</td>
+<td><code>[189]</code></td>
+</tr>
+<tr>
+<td><code>iconst_5</code></td>
+<td>放入整数 5</td>
+<td><code>[189, 5]</code></td>
+</tr>
+<tr>
+<td><code>idiv</code></td>
+<td>取出两个整数相除，放回整数商</td>
+<td><code>[37]</code></td>
+</tr>
+<tr>
+<td><code>i2d</code></td>
+<td>把栈顶整数转成 Double</td>
+<td><code>[37.0]</code></td>
+</tr>
+<tr>
+<td><code>dreturn</code></td>
+<td>返回结果</td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table>
+<p>再看 <code>early</code>。源码里只写了一次 <code>toDouble()</code>，生成的指令里却有两次 <code>i2d</code>。</p>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>动作</th>
+<th>栈中的值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>iload_0</code></td>
+<td>放入参数 n</td>
+<td><code>[189]</code></td>
+</tr>
+<tr>
+<td><code>i2d</code></td>
+<td>把 n 转成 Double</td>
+<td><code>[189.0]</code></td>
+</tr>
+<tr>
+<td><code>iconst_5</code></td>
+<td>放入整数 5</td>
+<td><code>[189.0, 5]</code></td>
+</tr>
+<tr>
+<td><code>i2d</code></td>
+<td>把 5 也转成 Double</td>
+<td><code>[189.0, 5.0]</code></td>
+</tr>
+<tr>
+<td><code>ddiv</code></td>
+<td>取出两个 Double 相除，放回浮点商</td>
+<td><code>[37.8]</code></td>
+</tr>
+<tr>
+<td><code>dreturn</code></td>
+<td>返回结果</td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table>
+<p>第二次转换从哪里来？Kotlin 允许 <code>Double</code> 除以 <code>Int</code>，而 JVM 的 <code>ddiv</code> 需要两个 <code>double</code> 操作数。编译器为右边的整数 5 补上了一次转换。第 5 节的 <code>div</code> 约定用来解释源码如何选择运算，在这份字节码里，编译器直接生成了对应的除法指令。</p>
+<p>复现实验时保留参数 <code>n</code> 很重要。若直接写 <code>(189 / 5).toDouble()</code>，编译器可能在编译阶段就算出结果。这个优化叫作<strong>常量折叠</strong>。看到一条加载常量的指令时，单靠它已经看不出之前用过哪种除法了。</p>
+<h2 id="7-浮点数的表示与精度"><a href="#7-浮点数的表示与精度" class="headerlink" title="7. 浮点数的表示与精度"></a>7. 浮点数的表示与精度</h2><p>第 2 节提到，浮点数的范围和精度是两回事。先看它怎样保存小数，再看为什么连某些整数也保存不准。</p>
+<h3 id="7-1-二进制怎样表示小数"><a href="#7-1-二进制怎样表示小数" class="headerlink" title="7.1 二进制怎样表示小数"></a>7.1 二进制怎样表示小数</h3><p>十进制小数点后的各位依次代表十分之一、百分之一、千分之一。二进制小数点后的各位依次代表二分之一、四分之一、八分之一。</p>
+<p>例如，十进制的 1.75 可以写成 <code>1 + 1/2 + 1/4</code>，用二进制写就是 <code>1.11</code>。</p>
+<p><img src="/images/kotlin-variables/binary-fraction.svg" alt="二进制 1.11 从左到右的位权为 1、二分之一和四分之一，三项相加得到十进制 1.75。"></p>
+<p>如果二进制小数点后只有两位，把各项通分后，分母就是 4。推广到任意有限的 k 位，分母就可以写成 2 的 k 次方。</p>
+<p>0.1 写成分数是 1&#x2F;10，1.8 是 9&#x2F;5。两个最简分数的分母都有因数 5。无论取多少位，2 的幂都不能被 5 整除，因此有限位二进制小数无法精确表示它们。</p>
+<h3 id="7-2-IEEE-754-如何分配有限的位数"><a href="#7-2-IEEE-754-如何分配有限的位数" class="headerlink" title="7.2 IEEE 754 如何分配有限的位数"></a>7.2 IEEE 754 如何分配有限的位数</h3><p>十进制可以用科学记数法把 175 写成 1.75 × 10²。二进制也能把小数点移到第一个 1 后面。例如，二进制的 <code>111.0</code> 等于二进制的 <code>1.11</code> 乘以 2²，十进制的值是 7。</p>
+<p>在 IEEE 754 的二进制浮点格式中，这样的数由三个字段共同表示。</p>
+<p><img src="/images/kotlin-variables/ieee754.svg" alt="Float 用 1、8、23 位分别表示符号、指数和小数部分。Double 用 1、11、52 位。"></p>
+<ul>
+<li><strong>符号位</strong>区分正负。</li>
+<li><strong>指数字段</strong>记录经过编码的指数，决定数值的数量级。</li>
+<li><strong>小数字段</strong>保存小数点后面的二进制数字，决定同一数量级内能区分多近的两个数。</li>
+</ul>
+<p>以刚才的 7 为例，符号为正，实际指数为 2，二进制有效数字是 <code>1.11</code>。为什么只存小数点后的 <code>11</code> 就够了？</p>
+<p>把小数点移到第一个非零数字之后，二进制里这个数字只能是 1。对于能按这种方式编码的<strong>正规数</strong>，读取时就能补回开头的 1。于是 <code>Float</code> 用 23 位小数字段获得了 <strong>24 位二进制有效精度</strong>，<code>Double</code> 用 52 位获得了 53 位。零和非常接近零的次正规数有另外的编码规则。</p>
+<h3 id="7-3-相邻整数何时变得无法区分"><a href="#7-3-相邻整数何时变得无法区分" class="headerlink" title="7.3 相邻整数何时变得无法区分"></a>7.3 相邻整数何时变得无法区分</h3><p>下面两个整数都在 <code>Float</code> 可表示的范围内。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> a = <span class="number">16_777_216</span></span><br><span class="line"><span class="keyword">val</span> b = a + <span class="number">1</span></span><br><span class="line"></span><br><span class="line">println(a == b)                      <span class="comment">// false</span></span><br><span class="line">println(a.toFloat() == b.toFloat())  <span class="comment">// true</span></span><br><span class="line">println(b.toFloat().toInt())         <span class="comment">// 16777216</span></span><br><span class="line">println(b.toDouble().toInt())        <span class="comment">// 16777217</span></span><br></pre></td></tr></table></figure>
+
+<p>16,777,216 恰好等于 2²⁴。写成二进制，2²⁴ + 1 的最高位和最低位都是 1，要同时保留它们需要 25 位有效数字。<code>Float</code> 只有 24 位。</p>
+<p><img src="/images/kotlin-variables/float-spacing.svg" alt="从 16,777,216 开始，相邻 Float 相距 2。中间的整数 16,777,217 舍入到 16,777,216。"></p>
+<p>为什么间隔恰好是 2？把二进制小数点后最后一位加 1，相当于在有效数字上加 2⁻²³。在 2²⁴ 到 2²⁵ 之间，实际增量就是 2²⁴ × 2⁻²³ &#x3D; 2。前一个区间的指数少 1，间隔也就只有 1。</p>
+<p>16,777,217 到左右两个可表示的数距离相等。JVM 在这种情况下选择二进制有效数字末位为 0 的那个值，这次选中了左边的 16,777,216。再转回 <code>Int</code> 时，原值和舍入后的值已经无法区分。</p>
+<p><strong>选择类型时，除了看最大值，还要看业务需要区分的两个值相距多远。</strong> 如果用 <code>Float</code> 记录字节数，文件达到 16 MiB 后，再下载一个字节，计数就可能看起来没有变化。</p>
+<h3 id="7-4-为什么有些舍入误差看不出来"><a href="#7-4-为什么有些舍入误差看不出来" class="headerlink" title="7.4 为什么有些舍入误差看不出来"></a>7.4 为什么有些舍入误差看不出来</h3><p>和 0.1 一样，0.2 和 0.4 在 <code>Double</code> 中也只能近似表示。把它们分别加到 0.1 上，为什么一个结果带着明显的误差，另一个结果却恰好是 0.5？</p>
+<p>把下面的程序保存为 <code>Rounding.kt</code>。先对比两种写法算出的和，再看换一个加数会发生什么。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">folded</span><span class="params">()</span></span>: <span class="built_in">Double</span> = <span class="number">0.1</span> + <span class="number">0.2</span></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">add</span><span class="params">(a: <span class="type">Double</span>, b: <span class="type">Double</span>)</span></span>: <span class="built_in">Double</span> = a + b</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    println(folded())       <span class="comment">// 0.30000000000000004</span></span><br><span class="line">    println(add(<span class="number">0.1</span>, <span class="number">0.2</span>)) <span class="comment">// 0.30000000000000004</span></span><br><span class="line">    println(add(<span class="number">0.1</span>, <span class="number">0.4</span>)) <span class="comment">// 0.5</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>舍入分两个阶段。先把每个十进制字面量转换成最接近它的 <code>Double</code>，再把这两个近似值的和舍入到最接近的 <code>Double</code>。</p>
+<ul>
+<li><strong>0.1 加 0.2</strong>。两个近似值的和恰好落在两个相邻的 <code>Double</code> 正中间。一个打印为 <code>0.3</code>，另一个打印为 <code>0.30000000000000004</code>。距离相等时，选二进制有效数字末位为 0 的那个值，这次选中了较大的一个。</li>
+<li><strong>0.1 加 0.4</strong>。两个近似值的和略大于 0.5，但离 0.5 最近。0.5 恰好等于二分之一，能用二进制精确表示，所以舍入后正好得到它。</li>
+</ul>
+<p><strong>输入有误差，最后的结果仍可能精确。</strong> 要判断误差是否保留下来，还得看结果附近有哪些数可以表示。</p>
+<details>
+<summary>用字节码验证前两行的加法发生在什么时候</summary>
+
+<p>沿用第 6 节的工具，在文件所在目录执行下面两条命令。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">kotlinc Rounding.kt -d rounding.jar</span><br><span class="line">javap -classpath rounding.jar -c RoundingKt</span><br></pre></td></tr></table></figure>
+
+<p>在本文使用的 Kotlin&#x2F;JVM 2.2.20 下，<code>folded</code> 中的 <code>ldc2_w</code> 直接加载常量 <code>0.30000000000000004</code>。编译器提前算出了结果，这就是第 6.3 节的常量折叠。<code>add</code> 的两个参数要等调用时才能确定，方法体用 <code>dadd</code> 执行浮点加法。两行输出相同，生成的指令却不同。</p>
+</details>
+
+<h3 id="7-5-为什么括号会影响计算结果"><a href="#7-5-为什么括号会影响计算结果" class="headerlink" title="7.5 为什么括号会影响计算结果"></a>7.5 为什么括号会影响计算结果</h3><p>把换算比例 <code>9.0 / 5</code> 提前算好，在数学上和先乘再除等价。单独运行下面的完整程序，观察括号对结果的影响。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> kotlin.math.nextUp</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> c = <span class="number">21</span></span><br><span class="line">    <span class="keyword">val</span> a = c * <span class="number">9.0</span> / <span class="number">5</span></span><br><span class="line">    <span class="keyword">val</span> b = c * (<span class="number">9.0</span> / <span class="number">5</span>)</span><br><span class="line"></span><br><span class="line">    println(a)                <span class="comment">// 37.8</span></span><br><span class="line">    println(b)                <span class="comment">// 37.800000000000004</span></span><br><span class="line">    println(b - a)            <span class="comment">// 7.105427357601002E-15</span></span><br><span class="line">    println(a.nextUp() == b)  <span class="comment">// true</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>这里先省略了两边都要加的 32。<code>nextUp()</code> 返回比当前值大的下一个可表示的浮点数。最后一行得到 <code>true</code>，说明这两个结果在 <code>Double</code> 能表示的数中恰好相邻。</p>
+<ul>
+<li><code>c * 9.0 / 5</code> 先得到 189.0，这个整数可以精确表示。除以 5 时，才需要把数学上的 37.8 舍入到一个可表示的值。</li>
+<li><code>c * (9.0 / 5)</code> 先把 1.8 舍入成一个略大的近似值。接下来乘以 21，第一步的偏差也跟着放大，乘积再次舍入，落在了相邻的另一个值上。</li>
+</ul>
+<p>为什么第一行只打印了 <code>37.8</code>？通常打印一个 <code>Double</code>，只需给出足以让程序读回同一个浮点值的十进制数字。屏幕上显示一位小数，并不能证明它在内存里恰好等于 189&#x2F;5。</p>
+<p>第 5 节的整数截断丢掉了整整 0.8，这里的两个结果只相差约 0.0000000000000071。前者足以让温度显示错误，后者在保留一位小数的温度计上看不出来。这个量级差异会直接影响我们怎样写测试。</p>
+<h2 id="8-Android-下载进度与整数溢出"><a href="#8-Android-下载进度与整数溢出" class="headerlink" title="8. Android 下载进度与整数溢出"></a>8. Android 下载进度与整数溢出</h2><p>当页面只显示整数百分比时，舍去不足 1% 的部分可能恰好符合需求。这时就要换一个角度检查算式，看看每一步的整数能不能装得下。</p>
+<h3 id="8-1-为什么下载一半却显示-−31"><a href="#8-1-为什么下载一半却显示-−31" class="headerlink" title="8.1 为什么下载一半却显示 −31%"></a>8.1 为什么下载一半却显示 −31%</h3><p>假设总大小已知且大于零，已下载量在零和总大小之间。一个 50 MiB 的文件已经下载了 25 MiB，进度应该是 50%。每 MiB 包含 1,048,576 字节。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> downloaded = <span class="number">25</span> * <span class="number">1024</span> * <span class="number">1024</span></span><br><span class="line"><span class="keyword">val</span> total = <span class="number">50</span> * <span class="number">1024</span> * <span class="number">1024</span></span><br><span class="line"></span><br><span class="line">println(downloaded / total * <span class="number">100</span>)             <span class="comment">// 0</span></span><br><span class="line">println(downloaded * <span class="number">100</span> / total)             <span class="comment">// -31</span></span><br><span class="line">println((downloaded * <span class="number">100</span>).toLong() / total)  <span class="comment">// -31</span></span><br><span class="line">println(downloaded * <span class="number">100L</span> / total)            <span class="comment">// 50</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>先除再乘</strong>的问题已经见过。25 除以 50 的整数商是 0，乘以 100 后仍是 0。</p>
+<p><strong>先乘再除</strong>避免了过早截断，但乘积超出了 <code>Int</code> 范围。</p>
+<table>
+<thead>
+<tr>
+<th>计算的量</th>
+<th align="right">数学上的值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>已下载字节数</td>
+<td align="right">26,214,400</td>
+</tr>
+<tr>
+<td>Int 能表示的最大值</td>
+<td align="right">2,147,483,647</td>
+</tr>
+<tr>
+<td>已下载字节数乘以 100</td>
+<td align="right">2,621,440,000</td>
+</tr>
+</tbody></table>
+<p>JVM 的 32 位整数乘法只保留乘积的低 32 位。本例的乘积越过了有符号整数的上限，保留下来的位按有符号数解释，得到 <code>2,621,440,000 − 2³² = −1,673,527,296</code>。再除以总字节数 52,428,800，向零截断得到 −31。</p>
+<p><img src="/images/kotlin-variables/overflow.svg" alt="Int 最大值的位模式加一后，最高位从 0 变成 1，结果变为 Int 最小值。"></p>
+<p>第三个算式把已经溢出的负数转成了 <code>Long</code>。第四个算式只在 <code>100</code> 后加了一个 <code>L</code>，乘法就会产生 <code>Long</code> 结果。任意非负 <code>Int</code> 乘 100 都在 <code>Long</code> 范围内，所以在本例约定下可以安全计算。</p>
+<h3 id="8-2-推导第一个会溢出的输入"><a href="#8-2-推导第一个会溢出的输入" class="headerlink" title="8.2 推导第一个会溢出的输入"></a>8.2 推导第一个会溢出的输入</h3><p>假设线上只有大文件偶尔出现负进度，怎样找到最小复现条件？</p>
+<p>乘积必须满足 <code>downloaded × 100 ≤ 2,147,483,647</code>。两边除以 100，取整数部分，得出最后一个安全的字节数。现在只需测试相邻的两个值。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> limit = <span class="built_in">Int</span>.MAX_VALUE / <span class="number">100</span></span><br><span class="line">println(limit)              <span class="comment">// 21474836</span></span><br><span class="line">println(limit * <span class="number">100</span>)        <span class="comment">// 2147483600</span></span><br><span class="line">println((limit + <span class="number">1</span>) * <span class="number">100</span>)  <span class="comment">// -2147483596</span></span><br><span class="line">println((limit + <span class="number">1</span>) * <span class="number">100L</span>) <span class="comment">// 2147483700</span></span><br></pre></td></tr></table></figure>
+
+<p>只多下载一个字节，乘积就从正数变成了负数。这个边界由<strong>已下载字节数</strong>决定。即使下载的是同一个大文件，刚开始时进度也可能一直正常。</p>
+<p>实际接入 Android 的 <a target="_blank" rel="noopener" href="https://developer.android.com/reference/android/app/DownloadManager#COLUMN_TOTAL_SIZE_BYTES">DownloadManager</a> 时，总大小字段初始值为 <code>-1</code>。此时还算不出百分比。即使总大小已知，如果已下载量本身是 <code>Long</code>，乘以 100 之前仍要检查它是否超过 <code>Long.MAX_VALUE / 100</code>。</p>
+<h3 id="8-3-从-Int-输入过渡到-Long-输入"><a href="#8-3-从-Int-输入过渡到-Long-输入" class="headerlink" title="8.3 从 Int 输入过渡到 Long 输入"></a>8.3 从 Int 输入过渡到 Long 输入</h3><p>第 8.1 节的 <code>downloaded * 100L / total</code> 只把<strong>运算结果</strong>扩大到了 <code>Long</code>。<code>downloaded</code> 和 <code>total</code> 本身仍是 <code>Int</code>。要记录 3,000,000,000 字节的文件大小，必须更早做决定。</p>
+<p>先看已有的 <code>Int</code> 数据怎么传给接收 <code>Long</code> 的函数。下面这段程序只处理同一个 50 MiB 文件，假设总大小为正，乘积也在安全范围内。</p>
+<p><code>percentOf</code> 使用 Kotlin 的<strong>表达式函数体</strong>。括号里的两个参数都是 <code>Long</code>，括号后的 <code>: Long</code> 是返回值类型。等号右边的算式就是函数要返回的结果。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">percentOf</span><span class="params">(downloaded: <span class="type">Long</span>, total: <span class="type">Long</span>)</span></span>: <span class="built_in">Long</span> =</span><br><span class="line">    downloaded * <span class="number">100L</span> / total</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> downloaded = <span class="number">25</span> * <span class="number">1024</span> * <span class="number">1024</span></span><br><span class="line">    <span class="keyword">val</span> total = <span class="number">50</span> * <span class="number">1024</span> * <span class="number">1024</span></span><br><span class="line"></span><br><span class="line">    <span class="comment">// println(percentOf(downloaded, total))  // 编译失败，参数需要 Long</span></span><br><span class="line">    println(percentOf(downloaded.toLong(), total.toLong()))  <span class="comment">// 50</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>这里的 <code>toLong()</code> 能保留两个输入，因为这两个字节数原本就能用 <code>Int</code> 表示。对于更大的文件，如果读入时已经丢失了高位，事后再转换就晚了。拿到以 <code>Long</code> 表示的字节数时，直接保留这个类型。手动构造测试数据时，30 亿字节可以直接写成 <code>3_000_000_000L</code>。如果按 GiB 换算，就从第一个乘数开始用 <code>Long</code>，例如 3 GiB 写成 <code>3L * 1024 * 1024 * 1024</code>。</p>
+<h3 id="8-4-为什么-29-变成了-28-？"><a href="#8-4-为什么-29-变成了-28-？" class="headerlink" title="8.4 为什么 29% 变成了 28%？"></a>8.4 为什么 29% 变成了 28%？</h3><p>如果先转成 <code>Double</code> 算出比例，再乘以 100，就能绕开整数乘法溢出。试试一个正好下载了 29% 的文件。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> downloaded = <span class="number">29L</span></span><br><span class="line"><span class="keyword">val</span> total = <span class="number">100L</span></span><br><span class="line"><span class="keyword">val</span> ratio = downloaded.toDouble() / total</span><br><span class="line"><span class="keyword">val</span> percent = ratio * <span class="number">100</span></span><br><span class="line"></span><br><span class="line">println(percent)</span><br><span class="line">println(percent.toLong())</span><br><span class="line">println(downloaded * <span class="number">100L</span> / total)</span><br></pre></td></tr></table></figure>
+
+<p>三行依次输出浮点百分比、截断后的整数和全程使用整数运算的结果。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">28.999999999999996</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td></tr></table></figure>
+
+<p>数学上的比例是 0.29。和第 7 节的 0.1 一样，0.29 在二进制中只能近似表示。这里的近似值略小于 0.29，乘回 100 后仍略小于 29。接着 <code>toLong()</code> 向零截断，原本很小的误差就变成了整整一个百分点。</p>
+<p>能靠四舍五入解决吗？如果下载了 1,000 字节中的 999 字节，进度是 99.9%，四舍五入会提前显示 100%。这里的显示规则是<strong>只计入已经完成的整数百分比</strong>。因此在乘积安全的范围内，我们保留整数运算，最后一步才做除法。</p>
+<h3 id="8-5-处理未知大小与不合法的进度"><a href="#8-5-处理未知大小与不合法的进度" class="headerlink" title="8.5 处理未知大小与不合法的进度"></a>8.5 处理未知大小与不合法的进度</h3><p>现在把输入检查、计算和文字格式化放在同一个函数里。下面是独立的 <code>Progress.kt</code>，可以直接在 JVM 上运行。函数名后的两个参数分别接收已下载字节数和总字节数，括号后的 <code>: String</code> 表示返回一段文字。</p>
+<p>这个例子约定，总大小无效或计数不一致时显示「进度未知」。乘积可能溢出时，只显示已下载字节数。字符串里的 <code>$percent</code> 会替换成变量的文本表示，这种写法叫作<strong>字符串模板</strong>。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">progressText</span><span class="params">(downloaded: <span class="type">Long</span>, total: <span class="type">Long</span>)</span></span>: String &#123;</span><br><span class="line">    <span class="keyword">if</span> (total &lt;= <span class="number">0</span> || downloaded &lt; <span class="number">0</span> || downloaded &gt; total) &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;进度未知&quot;</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">if</span> (downloaded &gt; <span class="built_in">Long</span>.MAX_VALUE / <span class="number">100</span>) &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;已下载 <span class="variable">$downloaded</span> 字节&quot;</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">val</span> percent = downloaded * <span class="number">100L</span> / total</span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;<span class="variable">$percent</span>%&quot;</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    check(progressText(<span class="number">0L</span>, <span class="number">100L</span>) == <span class="string">&quot;0%&quot;</span>)</span><br><span class="line">    check(progressText(<span class="number">1L</span>, <span class="number">3L</span>) == <span class="string">&quot;33%&quot;</span>)</span><br><span class="line">    check(progressText(<span class="number">29L</span>, <span class="number">100L</span>) == <span class="string">&quot;29%&quot;</span>)</span><br><span class="line">    check(progressText(<span class="number">999L</span>, <span class="number">1_000L</span>) == <span class="string">&quot;99%&quot;</span>)</span><br><span class="line">    check(progressText(<span class="number">100L</span>, <span class="number">100L</span>) == <span class="string">&quot;100%&quot;</span>)</span><br><span class="line">    check(progressText(<span class="number">1_500_000_000L</span>, <span class="number">3_000_000_000L</span>) == <span class="string">&quot;50%&quot;</span>)</span><br><span class="line"></span><br><span class="line">    check(progressText(<span class="number">10L</span>, -<span class="number">1L</span>) == <span class="string">&quot;进度未知&quot;</span>)</span><br><span class="line">    check(progressText(<span class="number">10L</span>, <span class="number">0L</span>) == <span class="string">&quot;进度未知&quot;</span>)</span><br><span class="line">    check(progressText(-<span class="number">1L</span>, <span class="number">100L</span>) == <span class="string">&quot;进度未知&quot;</span>)</span><br><span class="line">    check(progressText(<span class="number">101L</span>, <span class="number">100L</span>) == <span class="string">&quot;进度未知&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">val</span> limit = <span class="built_in">Long</span>.MAX_VALUE / <span class="number">100</span></span><br><span class="line">    check(progressText(limit, limit) == <span class="string">&quot;100%&quot;</span>)</span><br><span class="line">    check(progressText(limit + <span class="number">1</span>, limit + <span class="number">1</span>) == <span class="string">&quot;已下载 <span class="subst">$&#123;limit + <span class="number">1</span>&#125;</span> 字节&quot;</span>)</span><br><span class="line">    println(<span class="string">&quot;12 组进度检查全部通过&quot;</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>||</code> 表示「或者」，任一条件成立就进入分支。<code>return</code> 会结束本次函数执行，因此总大小为零时不会执行到除法。<code>check</code> 用来验证条件，条件不成立就会报告错误。<code>${limit + 1}</code> 中的花括号让字符串模板可以容纳整个表达式。</p>
+<p>第一组的六个用例中，有三个专门用来区分容易混淆的计算方式。</p>
+<table>
+<thead>
+<tr>
+<th>已下载 &#x2F; 总大小</th>
+<th>能发现的错误</th>
+<th align="right">错误显示</th>
+<th align="right">预期</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 &#x2F; 3</td>
+<td>先做整数除法再乘 100</td>
+<td align="right">0%</td>
+<td align="right">33%</td>
+</tr>
+<tr>
+<td>29 &#x2F; 100</td>
+<td>用浮点数计算后直接截断</td>
+<td align="right">28%</td>
+<td align="right">29%</td>
+</tr>
+<tr>
+<td>999 &#x2F; 1,000</td>
+<td>把百分比四舍五入</td>
+<td align="right">100%</td>
+<td align="right">99%</td>
+</tr>
+</tbody></table>
+<p>第二组验证四种异常输入。第三组把已下载量和总大小同时设为临界值，再各加一个字节。两次都已经下载完毕，只有第二次会触发乘法保护。</p>
+<h3 id="8-6-在-TextView-中显示进度"><a href="#8-6-在-TextView-中显示进度" class="headerlink" title="8.6 在 TextView 中显示进度"></a>8.6 在 TextView 中显示进度</h3><p>在 Android 工程中保留 <code>Progress.kt</code> 中的 <code>progressText</code>，把 <code>main</code> 换成下面的函数。在界面线程上调用它，传入页面中的 <code>TextView</code> 和两项字节数。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">showProgress</span><span class="params">(view: <span class="type">android</span>.<span class="type">widget</span>.<span class="type">TextView</span>, downloaded: <span class="type">Long</span>, total: <span class="type">Long</span>)</span></span> &#123;</span><br><span class="line">    view.text = progressText(downloaded, total)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>为什么要先生成文字？再看一个可以单独放入 Android 工程的对照实验。这里在函数内定义 <code>percent</code>，三种写法都能读取它。对照编译时每次只保留一条设置文字的语句。第二条会查找资源，运行前请先看下方的说明。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">showSample</span><span class="params">(view: <span class="type">android</span>.<span class="type">widget</span>.<span class="type">TextView</span>)</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> percent = <span class="number">50L</span></span><br><span class="line">    <span class="comment">// view.setText(percent)          // 编译失败</span></span><br><span class="line">    <span class="comment">// view.setText(percent.toInt())  // 按资源 ID 查找文字</span></span><br><span class="line">    view.text = <span class="string">&quot;<span class="variable">$percent</span>%&quot;</span>           <span class="comment">// 显示 50%</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><a target="_blank" rel="noopener" href="https://developer.android.com/reference/android/widget/TextView#setText(int)">TextView 的 setText 重载</a> 和第 5 节的 <code>div</code> 一样，会根据参数类型选择不同的操作。</p>
+<table>
+<thead>
+<tr>
+<th>传入的值</th>
+<th>类型</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>percent</code></td>
+<td><code>Long</code></td>
+<td>没有匹配的重载，编译失败</td>
+</tr>
+<tr>
+<td><code>percent.toInt()</code></td>
+<td><code>Int</code></td>
+<td>查找编号为 50 的字符串资源，找不到时会抛出异常</td>
+</tr>
+<tr>
+<td><code>&quot;$percent%&quot;</code></td>
+<td><code>String</code></td>
+<td>调用接收 <code>CharSequence</code> 的重载，显示 <code>50%</code></td>
+</tr>
+</tbody></table>
+<p>这里把 <code>Long</code> 转成 <code>Int</code> 虽然通过了类型检查，却改变了参数的含义。选择转换方法之前，先确认接口需要的是数值、资源编号，还是要显示的文字。</p>
+<h2 id="9-温度换算与边界测试"><a href="#9-温度换算与边界测试" class="headerlink" title="9. 温度换算与边界测试"></a>9. 温度换算与边界测试</h2><p>第 5 节发现了两种独立的错误。整数除法会截掉小数，整数乘法可能溢出。要分别设计什么样的输入，才能把它们找出来？</p>
+<h3 id="9-1-用有余数的输入检查除法"><a href="#9-1-用有余数的输入检查除法" class="headerlink" title="9.1 用有余数的输入检查除法"></a>9.1 用有余数的输入检查除法</h3><p>先比较下面两个函数。它们都能通过 −40°C、0°C 和 100°C 三组测试。这里先读公式，第 9.3 节提供完整的测试程序。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">truncated</span><span class="params">(c: <span class="type">Int</span>)</span></span>: <span class="built_in">Double</span> = (c * <span class="number">9</span> / <span class="number">5</span>).toDouble() + <span class="number">32</span></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">fahrenheit</span><span class="params">(c: <span class="type">Int</span>)</span></span>: <span class="built_in">Double</span> = c * <span class="number">9.0</span> / <span class="number">5</span> + <span class="number">32</span></span><br></pre></td></tr></table></figure>
+
+<p>只要 <code>c * 9</code> 能被 5 整除，整数除法就不会丢掉小数。9 和 5 没有大于 1 的公因数，所以在乘法没有溢出的前提下，只需检查 <code>c</code> 是不是 5 的倍数。</p>
+<p>−40、0、100 恰好都是 5 的倍数。它们虽然覆盖了负数、零和正数，却都走到了整除的情形。补上 1 和 −1 就能同时检查有余数的正数与负数。</p>
+<table>
+<thead>
+<tr>
+<th align="right">输入 °C</th>
+<th align="right">truncated 返回值 °F</th>
+<th align="right">预期 °F</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">−40</td>
+<td align="right">−40.0</td>
+<td align="right">−40.0</td>
+</tr>
+<tr>
+<td align="right">0</td>
+<td align="right">32.0</td>
+<td align="right">32.0</td>
+</tr>
+<tr>
+<td align="right">100</td>
+<td align="right">212.0</td>
+<td align="right">212.0</td>
+</tr>
+<tr>
+<td align="right">1</td>
+<td align="right">33.0</td>
+<td align="right">33.8</td>
+</tr>
+<tr>
+<td align="right">−1</td>
+<td align="right">31.0</td>
+<td align="right">30.2</td>
+</tr>
+</tbody></table>
+<h3 id="9-2-用相邻的输入检查乘法"><a href="#9-2-用相邻的输入检查乘法" class="headerlink" title="9.2 用相邻的输入检查乘法"></a>9.2 用相邻的输入检查乘法</h3><p>如果把公式改成 <code>(c * 9).toDouble() / 5 + 32</code>，上面五组测试都会通过。除法已经改对了，乘法仍然使用 <code>Int</code>。</p>
+<p>沿用下载进度的推导方法，最后一个不会让乘积溢出的正整数是 <code>Int.MAX_VALUE / 9</code>，即 238,609,294。再加 1，乘积就越过上限。这两个输入用来检查函数支持的 <code>Int</code> 范围，远远超出了真实气温。</p>
+<table>
+<thead>
+<tr>
+<th align="right">输入</th>
+<th align="right">先做整数乘法</th>
+<th align="right">预期结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">238,609,294</td>
+<td align="right">429,496,761.2</td>
+<td align="right">429,496,761.2</td>
+</tr>
+<tr>
+<td align="right">238,609,295</td>
+<td align="right">−429,496,696.2</td>
+<td align="right">429,496,763.0</td>
+</tr>
+</tbody></table>
+<p>第二行的预期值可以直接手算。238,609,295 能被 5 整除，先除以 5 得到 47,721,859，再乘以 9 加上 32，结果为 429,496,763。这个顺序只用来核对这组数据，换成不能整除的输入就会遇到第一个问题。</p>
+<h3 id="9-3-让测试指出错误发生在哪一步"><a href="#9-3-让测试指出错误发生在哪一步" class="headerlink" title="9.3 让测试指出错误发生在哪一步"></a>9.3 让测试指出错误发生在哪一步</h3><p>下面是独立运行的 <code>Temperature.kt</code>。请用它替换整个文件，避免重复声明上面的函数。<code>abs</code> 计算绝对值，<code>check</code> 在条件不成立时报告错误。这里允许的绝对误差是百万分之一华氏度，足以容纳这七个样例的浮点舍入差异，也能发现丢掉的 0.8°F。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> kotlin.math.abs</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">fahrenheit</span><span class="params">(c: <span class="type">Int</span>)</span></span>: <span class="built_in">Double</span> = c * <span class="number">9.0</span> / <span class="number">5</span> + <span class="number">32</span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">checkReading</span><span class="params">(c: <span class="type">Int</span>, expected: <span class="type">Double</span>)</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> <span class="keyword">actual</span> = fahrenheit(c)</span><br><span class="line">    check(abs(<span class="keyword">actual</span> - expected) &lt; <span class="number">0.000001</span>) &#123;</span><br><span class="line">        <span class="string">&quot;输入 <span class="variable">$c</span>°C，预期 <span class="variable">$expected</span>°F，实际 <span class="variable">$actual</span>°F&quot;</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    checkReading(-<span class="number">40</span>, -<span class="number">40.0</span>)</span><br><span class="line">    checkReading(<span class="number">0</span>, <span class="number">32.0</span>)</span><br><span class="line">    checkReading(<span class="number">100</span>, <span class="number">212.0</span>)</span><br><span class="line">    checkReading(<span class="number">1</span>, <span class="number">33.8</span>)</span><br><span class="line">    checkReading(-<span class="number">1</span>, <span class="number">30.2</span>)</span><br><span class="line">    checkReading(<span class="number">238_609_294</span>, <span class="number">429_496_761.2</span>)</span><br><span class="line">    checkReading(<span class="number">238_609_295</span>, <span class="number">429_496_763.0</span>)</span><br><span class="line">    println(<span class="string">&quot;7 组温度检查全部通过&quot;</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>每次只替换 <code>fahrenheit</code> 等号右边的表达式，观察第一个失败的输入。</p>
+<ul>
+<li>换成 <code>(c * 9 / 5).toDouble() + 32</code>，第 4 组失败。输入 1°C，预期 33.8°F，实际 33.0°F。检查除法前的类型。</li>
+<li>换成 <code>(c * 9).toDouble() / 5 + 32</code>，前 6 组通过，第 7 组失败。正数变成了负数，检查乘法前的类型。</li>
+<li>换回 <code>c * 9.0 / 5 + 32</code>，7 组全部通过。</li>
+</ul>
+<h2 id="10-知识回顾与自测"><a href="#10-知识回顾与自测" class="headerlink" title="10. 知识回顾与自测"></a>10. 知识回顾与自测</h2><p>读一段计算代码时，可以按下面的顺序检查。</p>
+<ol>
+<li><strong>能读到这个变量吗？</strong> 检查变量的作用域，以及每条能执行到这里的路径是否都已完成初始化。</li>
+<li><strong>改的是变量还是对象？</strong> 给变量换一份列表需要 <code>var</code>。向原列表添加元素时，要看编译器在调用处能否确定它是可变列表。</li>
+<li><strong>变量是什么类型？</strong> 先看类型标注。省略标注时，编译器会结合初始表达式和上下文推断类型。</li>
+<li><strong>需要转换吗？</strong> <code>Int</code> 值可直接赋给 <code>Number</code> 变量。要把这个值转成 <code>Long</code>，可以调用 <code>toLong()</code>。</li>
+<li><strong>哪一步可能丢失信息？</strong> 先检查乘积是否溢出，再看除法两边的类型。整数除法向零截断，事后转成 <code>Double</code> 也找不回小数部分。用浮点数计算时，还要考虑舍入误差。</li>
+</ol>
+<h3 id="10-1-哪一行需要-var？"><a href="#10-1-哪一行需要-var？" class="headerlink" title="10.1 哪一行需要 var？"></a>10.1 哪一行需要 var？</h3><p>先分别取消第 2 行和第 3 行的注释，每次只试一行。然后把第 1 行的 <code>val</code> 改成 <code>var</code>，再试一次。哪一行现在可以编译？</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> scores: List&lt;<span class="built_in">Int</span>&gt; = mutableListOf(<span class="number">80</span>, <span class="number">90</span>)</span><br><span class="line"><span class="comment">// scores = listOf(60)</span></span><br><span class="line"><span class="comment">// scores.add(100)</span></span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>核对变量与列表类型</summary>
+
+<p>用 <code>val</code> 时两行都不能编译，原因不同。第 2 行要重新赋值，第 3 行要通过 <code>List&lt;Int&gt;</code> 调用它没有提供的 <code>add</code>。</p>
+<p>改成 <code>var</code> 后，第 2 行可以编译。即使同时取消两行注释，第 3 行仍然会报错，因为 <code>listOf(60)</code> 的返回类型是只读的 <code>List&lt;Int&gt;</code>。如果只想向最初的列表追加元素，可以保留 <code>val</code>，把第一行改为 <code>val scores = mutableListOf(80, 90)</code>，只取消第 3 行的注释。</p>
+</details>
+
+<p><strong>再改一个条件。</strong> 这次保留 <code>var</code>，把第 2 行的 <code>listOf</code> 换成 <code>mutableListOf</code>，按顺序运行下面的代码。第 3 行能通过编译吗？</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> scores: List&lt;<span class="built_in">Int</span>&gt; = mutableListOf(<span class="number">80</span>, <span class="number">90</span>)</span><br><span class="line">scores = mutableListOf(<span class="number">60</span>)</span><br><span class="line">scores.add(<span class="number">100</span>)</span><br><span class="line">println(scores)</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>为什么前一行赋值会影响下一行？</summary>
+
+<p>在本文使用的 Kotlin 2.2.20 中，程序输出 <code>[60, 100]</code>。<code>scores</code> 的声明类型仍是 <code>List&lt;Int&gt;</code>。第 2 行把一个 <code>MutableList&lt;Int&gt;</code> 赋给了它，到第 3 行之前没有其他赋值。编译器能确定此处的 <code>scores</code> 指向可变列表，因此允许调用 <code>add</code>。这种根据当前代码路径推断出更具体类型的机制叫作<strong>智能转换</strong>（smart cast）。</p>
+<p>把 <code>scores.add(100)</code> 移到第 2 行赋值之前再编译，就会看到错误。这也是第 4.2 节要求分别验证两列操作的原因。实际写代码时，如果变量始终需要支持添加元素，可以直接声明为 <code>MutableList&lt;Int&gt;</code>。</p>
+</details>
+
+<h3 id="10-2-同为-Double，结果为什么不同？"><a href="#10-2-同为-Double，结果为什么不同？" class="headerlink" title="10.2 同为 Double，结果为什么不同？"></a>10.2 同为 Double，结果为什么不同？</h3><p>先写出两行算式的中间结果和最终结果，再运行代码验证。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> n = <span class="number">9</span></span><br><span class="line">println(n / <span class="number">5</span> * <span class="number">1.0</span>)</span><br><span class="line">println(n * <span class="number">1.0</span> / <span class="number">5</span>)</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>核对每一步的类型和值</summary>
+
+<p>第一行先算 <code>9 / 5</code>，得到 <code>Int</code> 的 1，再乘以 1.0 得到 <code>Double</code> 的 1.0。第二行先得到 <code>Double</code> 的 9.0，除以 5 得到 1.8。即使最终类型相同，第一行在整数除法时已经丢掉了余数。</p>
+</details>
+
+<h3 id="10-3-什么时候才能显示-100-？"><a href="#10-3-什么时候才能显示-100-？" class="headerlink" title="10.3 什么时候才能显示 100%？"></a>10.3 什么时候才能显示 100%？</h3><p>一个文件共 3,000,000,000 字节。要求显示整数百分比，只有全部下载完毕才能显示 100%。当已下载量为总量的一半、还差一个字节、刚好完成时，分别应该显示什么？如果总大小变成 −1 呢？</p>
+<details>
+<summary>核对结果与测试代码</summary>
+
+<p>预期依次是 50%、99%、100% 和「进度未知」。还差一个字节时，四舍五入会让页面提前显示 100%。先乘后做整数除法可以保留这个区别。保留第 8.5 节 <code>Progress.kt</code> 中的 <code>progressText</code>，用下面的语句替换 <code>main</code> 的内容。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> total = <span class="number">3_000_000_000L</span></span><br><span class="line">check(progressText(total / <span class="number">2</span>, total) == <span class="string">&quot;50%&quot;</span>)</span><br><span class="line">check(progressText(total - <span class="number">1</span>, total) == <span class="string">&quot;99%&quot;</span>)</span><br><span class="line">check(progressText(total, total) == <span class="string">&quot;100%&quot;</span>)</span><br><span class="line">check(progressText(total / <span class="number">2</span>, -<span class="number">1L</span>) == <span class="string">&quot;进度未知&quot;</span>)</span><br><span class="line">println(<span class="string">&quot;4 组自测全部通过&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p>下一篇《Kotlin 空安全与可空类型》会把输入换成字符串。输入 <code>&quot;0&quot;</code> 可以换算出 32°F，输入 <code>&quot;&quot;</code> 和 <code>&quot;abc&quot;</code> 时，怎样保留解析失败的信息？</p>
+<p><a href="/android/#language">返回 Android 技术地图</a></p>
+<h3 id="参考与复现"><a href="#参考与复现" class="headerlink" title="参考与复现"></a>参考与复现</h3><ul>
+<li><a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/basic-syntax.html#variables">Kotlin 变量声明</a>、<a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/collections-overview.html">集合的可变性</a>、<a target="_blank" rel="noopener" href="https://kotlinlang.org/spec/type-inference.html#smart-casts">智能转换与赋值</a>、<a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/functions.html#single-expression-functions">表达式函数体</a>、<a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/strings.html#string-concatenation">字符串拼接</a>。</li>
+<li><a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/numbers.html">数值类型与类型转换</a>、<a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/operator-overloading.html#arithmetic-operators">运算符约定</a>、 <a target="_blank" rel="noopener" href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/plus.html">Int.plus 的重载</a>、<a target="_blank" rel="noopener" href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/div.html">Int.div 的重载</a>。</li>
+<li><a target="_blank" rel="noopener" href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-number/">Kotlin Number</a>、<a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/numbers.html">JVM 数值装箱</a>、<a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/arrays.html#primitive-type-arrays">基本类型数组</a>与 <a target="_blank" rel="noopener" href="https://developer.android.com/tools/d8">Android D8</a>。</li>
+<li><a target="_blank" rel="noopener" href="https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.8">JVM 浮点运算与舍入</a>与 <a target="_blank" rel="noopener" href="https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-6.html#jvms-6.5.ddiv">JVM 指令集</a>。</li>
+<li>示例于 2026-12-14 在 Kotlin&#x2F;JVM 2.2.20、JDK 21.0.11 下验证。<code>TextView</code> 示例用 Android SDK 36 编译，并通过 <code>javap</code> 核对了调用的重载。下载示例采用模拟字节数，未在 Android 设备上实测下载和界面显示。</li>
+</ul>
+
+                            </div>
+
+                            
+                                <section class="post-copyright">
+                                    
+                                        <p class="copyright-item">
+                                            <span>Author:</span>
+                                            <span>yyhappynice</span>
+                                        </p>
+                                        
+                                            
+                                                <p class="copyright-item">
+                                                    <span>Permalink:</span>
+                                                    <span><a href="https://yyhappynice.github.io/2026/12/14/kotlin-variables-and-numbers/">https://yyhappynice.github.io/2026/12/14/kotlin-variables-and-numbers/</a></span>
+                                                </p>
+                                                
+                                                    
+                                                        <p class="copyright-item">
+                                                            <span>License:</span>
+                                                            <span>Copyright (c) 2019 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> LICENSE</span>
+                                                        </p>
+                                                        
+                                                            
+                                                                <p class="copyright-item">
+                                                                    <span>Slogan:</span>
+                                                                    <span>Do you believe in <strong>DESTINY</strong>?</span>
+                                                                </p>
+                                                                
+
+                                </section>
+                                
+                                    <section class="post-tags">
+                                        <div>
+                                            <span>Tag(s):</span>
+                                            <span class="tag">
+                                                
+                                                    
+                                                        <a href="/tags/Kotlin/"># Kotlin</a>
+                                                        
+                                                        <a href="/tags/%E7%B1%BB%E5%9E%8B%E6%8E%A8%E6%96%AD/"># 类型推断</a>
+                                                        
+                                                        <a href="/tags/%E6%95%B0%E5%80%BC%E8%BF%90%E7%AE%97/"># 数值运算</a>
+                                                        
+                                                            
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <a href="javascript:window.history.back();">back</a>
+                                            <span>· </span>
+                                            <a href="/">home</a>
+                                        </div>
+                                    </section>
+                                    <section class="post-nav">
+                                        
+                                                
+                                                    <a class="next" rel="next" href="/2025/12/09/midscenejs/">Midscene.js 实战与剖析</a>
+                                                    
+                                    </section>
+
+                                    <script src="https://giscus.app/client.js" data-repo="yyhappynice/yyhappynice.github.io"
+  data-repo-id="MDEwOlJlcG9zaXRvcnkxNTk5NTcwNzA=" data-category="Announcements" data-category-id="DIC_kwDOCYjATs4Cwd0z"
+  data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom"
+  data-theme="preferred_color_scheme" data-lang="zh-CN" crossorigin="anonymous" async>
+  </script>
+
+                        </article>
+</div>
+            </div>
+            <footer id="footer" class="footer">
+    <div class="copyright">
+        <span>© yyhappynice | Powered by <a href="https://hexo.io" target="_blank">Hexo</a> & <a href="https://github.com/Siricee/hexo-theme-Chic" target="_blank">Chic</a></span>
+    </div>
+</footer>
+
+    </div>
+</body>
+
+</html>

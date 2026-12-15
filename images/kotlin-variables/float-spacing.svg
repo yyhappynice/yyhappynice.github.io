@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="203" viewBox="0 0 540 203" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif" fill="#142947" text-anchor="middle">
+  <title id="title">Float 在 2 的 24 次方处的间隔</title>
+  <desc id="desc">16,777,216 和 16,777,218 是相邻的 Float。正中间的整数 16,777,217 舍入为左端点。</desc>
+  <rect width="540" height="203" rx="12" fill="#f3f7ff"/>
+  <g font-size="18" font-weight="600">
+    <text x="90" y="38" fill="#0052ff">可精确表示</text>
+    <text x="270" y="38" fill="#af3c17">恰好在中点</text>
+    <text x="450" y="38" fill="#0052ff">可精确表示</text>
+  </g>
+  <path d="M25 70H515" stroke="#8da8d2" stroke-width="2"/>
+  <circle cx="90" cy="70" r="8" fill="#0052ff"/>
+  <circle cx="450" cy="70" r="8" fill="#0052ff"/>
+  <circle cx="270" cy="70" r="8" stroke="#d7542a" stroke-width="3" fill="white"/>
+  <g font-size="19" font-family="Menlo,Consolas,monospace">
+    <text x="90" y="109">16,777,216</text>
+    <text x="270" y="109">16,777,217</text>
+    <text x="450" y="109">16,777,218</text>
+  </g>
+  <path d="M270 123Q180 177 90 123M93 136L90 123L104 121" fill="none" stroke="#0052ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="270" y="183" font-size="18" fill="#465e7b">距离相等，选有效数字末位为 0 的一侧</text>
+</svg>

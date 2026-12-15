@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <meta name="author" content="yyhappynice">
+
+
+
+
+
+<title>Android 技术地图 | Hexo</title>
+
+
+
+    <link rel="icon" href="/favicon.png">
+
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/script.js"></script>
+    
+    <script src="/js/tocbot.min.js"></script>
+    
+
+
+
+    
+    
+        
+    
+
+
+
+        <!-- 背景图片自动替换样式 -->
+        <style type="text/css">
+            .back {
+                position: fixed;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                background-position: center center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                z-index: -1;
+                transition: background-image 0.5s ease-in-out;
+            }
+        </style>
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+<body>
+    <!-- 背景图片容器 -->
+    <div class="back"></div>
+
+    <script>
+        // this function is used to check current theme before page loaded.
+        (() => {
+            const pagebody = document.getElementsByTagName('body')[0]
+
+            function setTheme(status) {
+
+                if (status === 'dark') {
+                    window.sessionStorage.theme = 'dark'
+                    pagebody.classList.add('dark-theme');
+
+                } else if (status === 'light') {
+                    window.sessionStorage.theme = 'light'
+                    pagebody.classList.remove('dark-theme');
+                }
+            };
+
+            setTheme(window.sessionStorage.theme)
+        })();
+
+        // 背景图片自动替换功能
+        (function () {
+            // 获取当前时间并计算图片索引（每2分钟更换一次）
+            function getImageIndex() {
+                const minutes = new Date().getMinutes();
+                return Math.floor((minutes + 1) / 2);
+            }
+
+            // 设置背景图片
+            function setBackgroundImage() {
+                const imageIndex = getImageIndex();
+                const imageUrl = `/bgimg/${imageIndex}.jpg`;
+                const backElement = document.querySelector('.back');
+
+                if (backElement) {
+                    backElement.style.backgroundImage = `url(${imageUrl})`;
+                }
+            }
+
+            // 页面加载完成后设置背景图片
+            // if (document.readyState === 'loading') {
+            //     document.addEventListener('DOMContentLoaded', setBackgroundImage);
+            // } else {
+            //     setBackgroundImage();
+            // }
+        })();
+    </script>
+
+    <div class="wrapper">
+        <header>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-header header-logo"><a href="/">YuYi&#39;s Blog</a></div>
+            <div class="menu navbar-right">
+                
+                <a class="menu-item" href="/archives/">Posts</a>
+                
+                <a class="menu-item" href="/android/">Android</a>
+                
+                <a class="menu-item" href="/ios/">iOS</a>
+                
+                <a class="menu-item" href="/ai/">AI</a>
+                
+                <a class="menu-item" href="/about/">About</a>
+                
+                
+                <input id="switch_default" type="checkbox" class="switch_default">
+                <label for="switch_default" class="toggleBtn"></label>
+            </div>
+        </div>
+    </nav>
+
+    
+    <nav class="navbar-mobile" id="nav-mobile">
+        <div class="container">
+            <div class="navbar-header">
+                <div>
+                    <a href="/">YuYi&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                </div>
+                <div class="menu-toggle" onclick="mobileBtn()">
+                    <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 17.27q-.213 0-.356-.145T4 16.768t.144-.356t.356-.143h15q.213 0 .356.144q.144.144.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.144T4 11.999t.144-.356t.356-.143h15q.213 0 .356.144t.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.143Q4 7.443 4 7.23t.144-.356t.356-.143h15q.213 0 .356.144T20 7.23t-.144.356t-.356.144z"/></svg>
+                    <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Material Symbols Light by Google - https://github.com/google/material-design-icons/blob/master/LICENSE --><path fill="currentColor" d="m12 12.708l-5.246 5.246q-.14.14-.344.15t-.364-.15t-.16-.354t.16-.354L11.292 12L6.046 6.754q-.14-.14-.15-.344t.15-.364t.354-.16t.354.16L12 11.292l5.246-5.246q.14-.14.345-.15q.203-.01.363.15t.16.354t-.16.354L12.708 12l5.246 5.246q.14.14.15.345q.01.203-.15.363t-.354.16t-.354-.16z"/></svg>
+                </div>
+            </div>
+            <div class="menu" id="mobile-menu">
+                
+                <a class="menu-item" href="/archives/">Posts</a>
+                
+                <a class="menu-item" href="/android/">Android</a>
+                
+                <a class="menu-item" href="/ios/">iOS</a>
+                
+                <a class="menu-item" href="/ai/">AI</a>
+                
+                <a class="menu-item" href="/about/">About</a>
+                
+            </div>
+        </div>
+    </nav>
+
+</header>
+<script>
+    var mobileBtn = function f() {
+        var toggleMenu = document.getElementsByClassName("menu-toggle")[0];
+        var mobileMenu = document.getElementById("mobile-menu");
+        if (toggleMenu.classList.contains("active")) {
+            toggleMenu.classList.remove("active")
+            mobileMenu.classList.remove("active")
+        } else {
+            toggleMenu.classList.add("active")
+            mobileMenu.classList.add("active")
+        }
+    }
+</script>
+            <div class="main">
+                <div class="container">
+    <article class="post-wrap page">
+        
+        <h2 class="post-title">Android 技术地图</h2>
+        
+        <section class="post-content">
+            <h2 class="study-stage" id="language">01 Kotlin 语言基础</h2>
+
+<ul>
+<li><a href="/2026/12/14/kotlin-variables-and-numbers/" title="Kotlin 变量、类型推断与数值运算">Kotlin 变量、类型推断与数值运算</a></li>
+<li>Kotlin 空安全与可空类型</li>
+<li>函数、Lambda 与高阶函数</li>
+<li>集合操作与函数式编程</li>
+<li>类、数据类与单例对象</li>
+<li>接口与抽象类</li>
+<li>泛型与型变</li>
+<li>扩展函数与作用域函数</li>
+<li>类委托、属性委托与延迟初始化</li>
+<li>Kotlin DSL 与带接收者的 Lambda</li>
+</ul>
+<h2 class="study-stage" id="platform">02 Android 平台基础</h2>
+
+<ul>
+<li>Android Studio 工程结构与 Gradle 配置</li>
+<li>AndroidManifest 与应用入口</li>
+<li>Activity 生命周期</li>
+<li>Fragment 与视图生命周期</li>
+<li>Activity Context 与 Application Context</li>
+<li>Intent 传参与结果回传</li>
+<li>任务栈、返回栈与启动模式</li>
+<li>从 Application 到首个 Activity</li>
+</ul>
+<h2 class="study-stage" id="ui">03 界面开发</h2>
+
+<ul>
+<li>View 与 ViewGroup</li>
+<li>XML 布局与 ConstraintLayout</li>
+<li>RecyclerView 复用与局部刷新</li>
+<li>触摸事件分发与拦截</li>
+<li>Canvas 自定义绘制</li>
+<li>Jetpack Compose 与 Modifier</li>
+<li>Compose 状态管理与状态提升</li>
+<li>重组、元素身份与状态恢复</li>
+<li>Compose 动画</li>
+</ul>
+<h2 class="study-stage" id="internals">04 Android Framework 与运行机制</h2>
+
+<ul>
+<li>Android 冷启动与首帧渲染</li>
+<li>Handler、Looper 与 MessageQueue</li>
+<li>View 的测量、布局与绘制</li>
+<li>滑动冲突与事件处理</li>
+<li>JVM、ART 与垃圾回收</li>
+<li>Binder 跨进程通信</li>
+<li>Choreographer 与渲染线程</li>
+<li>Kotlin 协程的挂起与恢复原理</li>
+</ul>
+<h2 class="study-stage" id="data">05 并发、网络与数据管理</h2>
+
+<ul>
+<li>Thread、Executor 与协程调度器</li>
+<li>挂起函数与结构化并发</li>
+<li>CoroutineScope、Job 与任务取消</li>
+<li>Mutex 与共享状态保护</li>
+<li>Flow、StateFlow 与生命周期</li>
+<li>OkHttp 与 Retrofit 网络请求</li>
+<li>kotlinx.serialization 与 JSON 解析</li>
+<li>DataStore 偏好设置</li>
+<li>Room、DAO 与数据库事务</li>
+<li>JUnit 与协程测试</li>
+</ul>
+<h2 class="study-stage" id="architecture">06 Android 架构设计</h2>
+
+<ul>
+<li>密封类型与秒表状态机</li>
+<li>时间源抽象与计时逻辑测试</li>
+<li>从 MVC、MVP 到 MVVM</li>
+<li>Compose、ViewModel 与 MVI 单向数据流</li>
+<li>Repository 模式与 Hilt 依赖注入</li>
+<li>Clean Architecture 与 Gradle 模块化</li>
+</ul>
+<h2 class="study-stage" id="engineering">07 工程化与性能优化</h2>
+
+<ul>
+<li>Gradle 构建流程与构建变体</li>
+<li>Gradle 插件开发</li>
+<li>模块依赖与增量编译</li>
+<li>构建缓存与编译速度优化</li>
+<li>APK 体积优化与 R8</li>
+<li>Macrobenchmark 与启动性能分析</li>
+<li>Memory Profiler 与内存泄漏排查</li>
+<li>系统轨迹与慢帧分析</li>
+<li>单元测试、设备测试与界面回归</li>
+<li>Android CI&#x2F;CD 与构建产物管理</li>
+</ul>
+
+        </section>
+    </article>
+</div>
+
+            </div>
+            <footer id="footer" class="footer">
+    <div class="copyright">
+        <span>© yyhappynice | Powered by <a href="https://hexo.io" target="_blank">Hexo</a> & <a href="https://github.com/Siricee/hexo-theme-Chic" target="_blank">Chic</a></span>
+    </div>
+</footer>
+
+    </div>
+</body>
+
+</html>

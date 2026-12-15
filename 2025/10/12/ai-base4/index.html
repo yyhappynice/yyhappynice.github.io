@@ -99,7 +99,7 @@
                 transition: background-image 0.5s ease-in-out;
             }
         </style>
-<meta name="generator" content="Hexo 8.0.0"></head>
+<meta name="generator" content="Hexo 8.1.1"></head>
 
 <body>
     <!-- 背景图片容器 -->
@@ -160,13 +160,15 @@
             <div class="navbar-header header-logo"><a href="/">YuYi&#39;s Blog</a></div>
             <div class="menu navbar-right">
                 
-                <a class="menu-item" href="/archives">Posts</a>
+                <a class="menu-item" href="/archives/">Posts</a>
                 
-                <a class="menu-item" href="/category">Categories</a>
+                <a class="menu-item" href="/android/">Android</a>
                 
-                <a class="menu-item" href="/tag">Tags</a>
+                <a class="menu-item" href="/ios/">iOS</a>
                 
-                <a class="menu-item" href="/about">About</a>
+                <a class="menu-item" href="/ai/">AI</a>
+                
+                <a class="menu-item" href="/about/">About</a>
                 
                 
                 <input id="switch_default" type="checkbox" class="switch_default">
@@ -189,13 +191,15 @@
             </div>
             <div class="menu" id="mobile-menu">
                 
-                <a class="menu-item" href="/archives">Posts</a>
+                <a class="menu-item" href="/archives/">Posts</a>
                 
-                <a class="menu-item" href="/category">Categories</a>
+                <a class="menu-item" href="/android/">Android</a>
                 
-                <a class="menu-item" href="/tag">Tags</a>
+                <a class="menu-item" href="/ios/">iOS</a>
                 
-                <a class="menu-item" href="/about">About</a>
+                <a class="menu-item" href="/ai/">AI</a>
+                
+                <a class="menu-item" href="/about/">About</a>
                 
             </div>
         </div>
@@ -230,25 +234,16 @@
 </div>
 
 <script>
-    var tocbot_timer;
     var DEPTH_MAX = 6; // 为 6 时展开所有
     var tocbot_default_config = {
         tocSelector: '.tocbot-list',
         contentSelector: '.post-content',
         headingSelector: 'h1, h2, h3, h4, h5',
         orderedList: false,
-        scrollSmooth: true,
-        onClick: extend_click,
+        // 浏览器负责锚点滚动，Tocbot 跟随滚动更新高亮与折叠状态。
+        scrollSmooth: false,
+        hasInnerContainers: true,
     };
-
-    function extend_click() {
-        clearTimeout(tocbot_timer);
-        tocbot_timer = setTimeout(function () {
-            tocbot.refresh(obj_merge(tocbot_default_config, {
-                hasInnerContainers: true
-            }));
-        }, 420); // 这个值是由 tocbot 源码里定义的 scrollSmoothDuration 得来的
-    }
 
     document.ready(function () {
         console.log('TOC: Document ready, initializing tocbot...');
@@ -303,6 +298,7 @@
         return target;
     }
 </script>
+
                 
 
                     
