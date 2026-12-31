@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="540" height="226" viewBox="0 0 540 226" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif" text-anchor="middle" fill="#142947">
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="226" viewBox="0 0 540 226" role="img" aria-labelledby="title desc" font-family="Monaco, 'PingFang SC', Menlo, Consolas, monospace" text-anchor="middle" fill="#142947">
   <title id="title">二进制小数 1.11 的位权</title>
   <desc id="desc">小数点从左到右的三位分别贡献 1、0.5 和 0.25，相加为 1.75。</desc>
   <rect width="540" height="226" rx="12" fill="#f3f7ff"/>

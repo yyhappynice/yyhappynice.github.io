@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="540" height="154" viewBox="0 0 540 154" role="img" aria-labelledby="title desc" font-family="Menlo,Consolas,monospace" text-anchor="middle">
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="154" viewBox="0 0 540 154" role="img" aria-labelledby="title desc" font-family="Monaco, 'PingFang SC', Menlo, Consolas, monospace" text-anchor="middle">
   <title id="title">重新赋值后，两个变量分别指向不同的列表</title>
   <desc id="desc">scores 指向新列表 [60]，sameScores 保留了对原列表 [80, 90, 100] 的引用。</desc>
   <defs>

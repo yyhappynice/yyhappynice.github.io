@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="180" viewBox="0 0 520 180" role="img" aria-labelledby="title desc" font-family="Monaco, 'PingFang SC', Menlo, Consolas, monospace" text-anchor="middle">
+  <title id="title">读懂函数声明 fun next(count: Int): Int</title>
+  <desc id="desc">fun 引出函数声明，next 是函数名。括号里的 count 是参数名，第一个 Int 是参数类型，括号外的 Int 是返回类型。</desc>
+  <rect width="520" height="180" rx="14" fill="#f3f7ff"/>
+  <rect x="26" y="62" width="468" height="56" rx="9" fill="white" stroke="#d0dff8"/>
+  <g font-size="19" font-weight="600" fill="#24446c">
+    <text x="84" y="33">声明函数</text>
+    <text x="244" y="33">参数名</text>
+    <text x="436" y="33" fill="#994120">返回类型</text>
+    <text x="156" y="161">函数名</text>
+    <text x="340" y="161">参数类型</text>
+  </g>
+  <path d="M84 43v26 M244 43v26 M156 111v26 M340 111v26" fill="none" stroke="#7398d8" stroke-width="2"/>
+  <path d="M436 43v26" stroke="#db956e" stroke-width="2"/>
+  <g font-size="26" font-weight="600" fill="#142947">
+    <text x="84" y="99" fill="#0052ff">fun</text>
+    <text x="156" y="99">next</text>
+    <text x="196" y="99">(</text>
+    <text x="244" y="99">count</text>
+    <text x="292" y="99">:</text>
+    <text x="340" y="99" fill="#0052ff">Int</text>
+    <text x="380" y="99">)</text>
+    <text x="396" y="99">:</text>
+    <text x="436" y="99" fill="#a43d15">Int</text>
+  </g>
+</svg>

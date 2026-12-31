@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536" height="244" viewBox="0 0 536 244" role="img" aria-labelledby="title desc" text-anchor="middle" font-family="Monaco, 'PingFang SC', Menlo, Consolas, monospace">
+  <title id="title">twice 如何把第一次调用的结果交给第二次调用</title>
+  <desc id="desc">两行都从 3 开始。第一行使用 next，两次加一，先到 4 再到 5。第二行使用 double，两次翻倍，先到 6 再到 12。</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#6388c6"/>
+    </marker>
+  </defs>
+  <rect width="536" height="244" rx="14" fill="#f3f7ff"/>
+  <g fill="#395372" font-size="19" font-weight="600">
+    <text x="62" y="35">起点</text>
+    <text x="268" y="35">第一次的结果</text>
+    <text x="474" y="35">返回值</text>
+  </g>
+  <path d="M30 139H506" stroke="#ceddf4" stroke-dasharray="5 5"/>
+  <g fill="white" stroke="#a6c1ee" stroke-width="1.7">
+    <circle cx="62" cy="90" r="27"/>
+    <circle cx="62" cy="189" r="27"/>
+    <circle cx="268" cy="90" r="27"/>
+    <circle cx="268" cy="189" r="27"/>
+  </g>
+  <g fill="#0052ff">
+    <circle cx="474" cy="90" r="28"/>
+    <circle cx="474" cy="189" r="28"/>
+  </g>
+  <g stroke="#6388c6" stroke-width="2.2" marker-end="url(#tip)">
+    <path d="M99 90H230"/>
+    <path d="M305 90H436"/>
+    <path d="M99 189H230"/>
+    <path d="M305 189H436"/>
+  </g>
+  <g font-size="25" font-weight="600" fill="#142947">
+    <text x="62" y="99">3</text>
+    <text x="62" y="198">3</text>
+    <text x="268" y="99">4</text>
+    <text x="268" y="198">6</text>
+    <text x="474" y="99" fill="white">5</text>
+    <text x="474" y="198" fill="white">12</text>
+    <g font-size="20" fill="#0052dd">
+      <text x="165" y="79">next</text>
+      <text x="371" y="79">next</text>
+      <text x="165" y="178">double</text>
+      <text x="371" y="178">double</text>
+    </g>
+    <g font-size="18" fill="#485e7a" font-weight="500">
+      <text x="165" y="116">+ 1</text>
+      <text x="371" y="116">+ 1</text>
+      <text x="165" y="215">× 2</text>
+      <text x="371" y="215">× 2</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <meta name="author" content="yyhappynice">
+
+
+
+
+
+<title>Kotlin 函数、Lambda 与高阶函数 | Hexo</title>
+
+
+
+    <link rel="icon" href="/favicon.png">
+
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/script.js"></script>
+    
+    <script src="/js/tocbot.min.js"></script>
+    
+
+
+
+    
+    
+        
+    
+
+
+
+        <!-- 背景图片自动替换样式 -->
+        <style type="text/css">
+            .back {
+                position: fixed;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                background-position: center center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                z-index: -1;
+                transition: background-image 0.5s ease-in-out;
+            }
+        </style>
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+<body>
+    <!-- 背景图片容器 -->
+    <div class="back"></div>
+
+    <script>
+        // this function is used to check current theme before page loaded.
+        (() => {
+            const pagebody = document.getElementsByTagName('body')[0]
+
+            function setTheme(status) {
+
+                if (status === 'dark') {
+                    window.sessionStorage.theme = 'dark'
+                    pagebody.classList.add('dark-theme');
+
+                } else if (status === 'light') {
+                    window.sessionStorage.theme = 'light'
+                    pagebody.classList.remove('dark-theme');
+                }
+            };
+
+            setTheme(window.sessionStorage.theme)
+        })();
+
+        // 背景图片自动替换功能
+        (function () {
+            // 获取当前时间并计算图片索引（每2分钟更换一次）
+            function getImageIndex() {
+                const minutes = new Date().getMinutes();
+                return Math.floor((minutes + 1) / 2);
+            }
+
+            // 设置背景图片
+            function setBackgroundImage() {
+                const imageIndex = getImageIndex();
+                const imageUrl = `/bgimg/${imageIndex}.jpg`;
+                const backElement = document.querySelector('.back');
+
+                if (backElement) {
+                    backElement.style.backgroundImage = `url(${imageUrl})`;
+                }
+            }
+
+            // 页面加载完成后设置背景图片
+            // if (document.readyState === 'loading') {
+            //     document.addEventListener('DOMContentLoaded', setBackgroundImage);
+            // } else {
+            //     setBackgroundImage();
+            // }
+        })();
+    </script>
+
+    <div class="wrapper">
+        <header>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-header header-logo"><a href="/">YuYi&#39;s Blog</a></div>
+            <div class="menu navbar-right">
+                
+                <a class="menu-item" href="/archives/">Posts</a>
+                
+                <a class="menu-item" href="/android/">Android</a>
+                
+                <a class="menu-item" href="/ios/">iOS</a>
+                
+                <a class="menu-item" href="/ai/">AI</a>
+                
+                <a class="menu-item" href="/about/">About</a>
+                
+                
+                <input id="switch_default" type="checkbox" class="switch_default">
+                <label for="switch_default" class="toggleBtn"></label>
+            </div>
+        </div>
+    </nav>
+
+    
+    <nav class="navbar-mobile" id="nav-mobile">
+        <div class="container">
+            <div class="navbar-header">
+                <div>
+                    <a href="/">YuYi&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                </div>
+                <div class="menu-toggle" onclick="mobileBtn()">
+                    <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 17.27q-.213 0-.356-.145T4 16.768t.144-.356t.356-.143h15q.213 0 .356.144q.144.144.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.144T4 11.999t.144-.356t.356-.143h15q.213 0 .356.144t.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.143Q4 7.443 4 7.23t.144-.356t.356-.143h15q.213 0 .356.144T20 7.23t-.144.356t-.356.144z"/></svg>
+                    <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Material Symbols Light by Google - https://github.com/google/material-design-icons/blob/master/LICENSE --><path fill="currentColor" d="m12 12.708l-5.246 5.246q-.14.14-.344.15t-.364-.15t-.16-.354t.16-.354L11.292 12L6.046 6.754q-.14-.14-.15-.344t.15-.364t.354-.16t.354.16L12 11.292l5.246-5.246q.14-.14.345-.15q.203-.01.363.15t.16.354t-.16.354L12.708 12l5.246 5.246q.14.14.15.345q.01.203-.15.363t-.354.16t-.354-.16z"/></svg>
+                </div>
+            </div>
+            <div class="menu" id="mobile-menu">
+                
+                <a class="menu-item" href="/archives/">Posts</a>
+                
+                <a class="menu-item" href="/android/">Android</a>
+                
+                <a class="menu-item" href="/ios/">iOS</a>
+                
+                <a class="menu-item" href="/ai/">AI</a>
+                
+                <a class="menu-item" href="/about/">About</a>
+                
+            </div>
+        </div>
+    </nav>
+
+</header>
+<script>
+    var mobileBtn = function f() {
+        var toggleMenu = document.getElementsByClassName("menu-toggle")[0];
+        var mobileMenu = document.getElementById("mobile-menu");
+        if (toggleMenu.classList.contains("active")) {
+            toggleMenu.classList.remove("active")
+            mobileMenu.classList.remove("active")
+        } else {
+            toggleMenu.classList.add("active")
+            mobileMenu.classList.add("active")
+        }
+    }
+</script>
+            <div class="main">
+                <div class="container">
+    
+        
+            <div class="post-toc">
+    <div class="tocbot-list">
+    </div>
+    <div class="tocbot-list-menu">
+        <a class="tocbot-toc-expand" onclick="expand_toc()">Expand all</a>
+        <a onclick="go_top()">Back to top</a>
+        <a onclick="go_bottom()">Go to bottom</a>
+    </div>
+</div>
+
+<script>
+    var DEPTH_MAX = 6; // 为 6 时展开所有
+    var tocbot_default_config = {
+        tocSelector: '.tocbot-list',
+        contentSelector: '.post-content',
+        headingSelector: 'h1, h2, h3, h4, h5',
+        orderedList: false,
+        // 浏览器负责锚点滚动，Tocbot 跟随滚动更新高亮与折叠状态。
+        scrollSmooth: false,
+        hasInnerContainers: true,
+    };
+
+    document.ready(function () {
+        console.log('TOC: Document ready, initializing tocbot...');
+        console.log('TOC: Content selector:', tocbot_default_config.contentSelector);
+        console.log('TOC: Heading selector:', tocbot_default_config.headingSelector);
+
+        // 检查内容容器是否存在
+        var contentElement = document.querySelector(tocbot_default_config.contentSelector);
+        console.log('TOC: Content element found:', contentElement);
+
+        if (contentElement) {
+            var headings = contentElement.querySelectorAll(tocbot_default_config.headingSelector);
+            console.log('TOC: Found headings:', headings.length);
+
+            try {
+                tocbot.init(obj_merge(tocbot_default_config, {
+                    collapseDepth: 1
+                }));
+                console.log('TOC: tocbot initialized successfully');
+            } catch (error) {
+                console.error('TOC: tocbot initialization failed:', error);
+            }
+        } else {
+            console.error('TOC: Content element not found:', tocbot_default_config.contentSelector);
+        }
+    });
+
+    function expand_toc() {
+        var b = document.querySelector('.tocbot-toc-expand');
+        var expanded = b.getAttribute('data-expanded');
+        expanded ? b.removeAttribute('data-expanded') : b.setAttribute('data-expanded', true);
+        tocbot.refresh(obj_merge(tocbot_default_config, {
+            collapseDepth: expanded ? 1 : DEPTH_MAX
+        }));
+        b.innerText = expanded ? 'Expand all' : 'Collapse all';
+    }
+
+    function go_top() {
+        window.scrollTo(0, 0);
+    }
+
+    function go_bottom() {
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function obj_merge(target, source) {
+        for (var item in source) {
+            if (source.hasOwnProperty(item)) {
+                target[item] = source[item];
+            }
+        }
+        return target;
+    }
+</script>
+
+                
+
+                    
+                        <article class="post-wrap">
+                            <header class="post-header">
+                                <h1 class="post-title">
+                                    Kotlin 函数、Lambda 与高阶函数
+                                </h1>
+                                
+                                    <div class="post-meta">
+                                        
+                                            Author: <a itemprop="author" rel="author" href="/">yyhappynice</a>
+                                            
+
+                                                
+                                                    <span class="post-time">
+                                                        Date: <a href="#">十二月 31, 2026&nbsp;&nbsp;20:52:27</a>
+                                                    </span>
+                                                    
+                                                        
+                                                            <span class="post-category">
+                                                                Category:
+                                                                
+                                                                    <a href="/categories/%E7%A7%BB%E5%8A%A8%E5%BC%80%E5%8F%91/">移动开发</a>
+                                                                    
+                                                                    <a href="/categories/%E7%A7%BB%E5%8A%A8%E5%BC%80%E5%8F%91/Android/">Android</a>
+                                                                    
+                                                            </span>
+                                                            
+                                    </div>
+                                    
+                            </header>
+
+                            <div class="post-content">
+                                <h2 id="1-函数的声明与调用"><a href="#1-函数的声明与调用" class="headerlink" title="1. 函数的声明与调用"></a>1. 函数的声明与调用</h2><h3 id="1-1-什么是函数？"><a href="#1-1-什么是函数？" class="headerlink" title="1.1 什么是函数？"></a>1.1 什么是函数？</h3><p><strong>函数是一段可以反复调用的代码。</strong> 声明函数时，写清楚它接收什么、做什么、返回什么。调用函数时，程序才执行这段代码。</p>
+<p>计数器从 3 变成 4，只需给读数加 1。把这个操作写成函数 <code>next</code>，调用 <code>next(3)</code> 就能得到 4。</p>
+<p><img src="/images/kotlin-functions/declaration.svg" alt="fun 声明函数，next 是函数名，count 是参数名，两个 Int 分别表示参数类型和返回类型。"></p>
+<span id="more"></span>
+
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">next</span><span class="params">(count: <span class="type">Int</span>)</span></span>: <span class="built_in">Int</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> count + <span class="number">1</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> current = <span class="number">3</span></span><br><span class="line">    <span class="keyword">val</span> result = next(current)</span><br><span class="line">    println(result)   <span class="comment">// 4</span></span><br><span class="line">    println(current)  <span class="comment">// 3</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>fun</code> 用来声明函数，花括号里的代码叫作<strong>函数体</strong>。这段程序从入口函数 <code>main</code> 开始执行。<code>main()</code> 的空括号表示这个入口不接收参数。</p>
+<ol>
+<li><code>val current = 3</code> 声明变量 <code>current</code>，保存整数 3。编译器从 3 推断出它的类型是 <code>Int</code>。<code>val</code> 表示初始化后不能重新赋值。</li>
+<li>计算 <code>next(current)</code> 时，程序读出 3，进入 <code>next</code>。这次调用中，<code>count</code> 的值就是 3。</li>
+<li><code>return count + 1</code> 算出 4，结束这次调用，把 4 交回 <code>main</code>。这时 <code>result</code> 才得到值。</li>
+<li><code>println</code> 打印括号里的值。新读数是 4，原来的 <code>current</code> 仍然是 3。</li>
+</ol>
+<p>把完整程序复制到 <a target="_blank" rel="noopener" href="https://play.kotlinlang.org/">Kotlin Playground</a>，选择 JVM 即可运行。<code>//</code> 后面是注释。每次运行一个示例，遇到短片段时，按提示保留相应的函数。</p>
+<h3 id="1-2-参数、实参与返回值"><a href="#1-2-参数、实参与返回值" class="headerlink" title="1.2 参数、实参与返回值"></a>1.2 参数、实参与返回值</h3><p>声明里的 <code>count: Int</code> 叫作<strong>形参</strong>，通常简称参数。<code>count</code> 是名字，<code>Int</code> 表示整数类型。调用时写在括号里的 <code>current</code> 叫作<strong>实参</strong>，它提供这一次的输入。右括号后的 <code>: Int</code> 规定函数要交回一个整数，这次的<strong>返回值</strong>是 4。</p>
+<p>连续调用两次 <code>next</code>，读数会变成 5 吗？保留 <code>next</code>，把 <code>main</code> 里的内容换成下面几行。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> current = <span class="number">3</span></span><br><span class="line"><span class="keyword">val</span> first = next(current)</span><br><span class="line">println(first)          <span class="comment">// 4</span></span><br><span class="line">println(next(current))  <span class="comment">// 4</span></span><br><span class="line">println(next(first))    <span class="comment">// 5</span></span><br></pre></td></tr></table></figure>
+
+<p>前两次都传入 <code>current</code>，所以都从 3 开始算。第三次传入第一次的结果 <code>first</code>，才从 4 开始算。把第一次和第三次调用合起来，就是 <code>next(next(3))</code>。先算内层得到 4，再算 <code>next(4)</code> 得到 5。</p>
+<h3 id="1-3-Unit-与单表达式函数"><a href="#1-3-Unit-与单表达式函数" class="headerlink" title="1.3 Unit 与单表达式函数"></a>1.3 Unit 与单表达式函数</h3><p><code>count + 1</code> 这样能算出一个值的代码叫作<strong>表达式</strong>。如果一个表达式就能给出结果，可以用等号把它写在声明后面，称为<strong>单表达式函数</strong>。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">next</span><span class="params">(count: <span class="type">Int</span>)</span></span>: <span class="built_in">Int</span> = count + <span class="number">1</span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">show</span><span class="params">(count: <span class="type">Int</span>)</span></span> &#123;</span><br><span class="line">    println(count)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> number = next(<span class="number">3</span>)</span><br><span class="line">    <span class="keyword">val</span> done: <span class="built_in">Unit</span> = show(number)</span><br><span class="line">    println(done)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>next(3)</code> 返回 4，此时屏幕上还没有输出。<code>show(number)</code> 打印 4，返回 <code>Unit</code>，所以 <code>println(done)</code> 打印 <code>kotlin.Unit</code>。<code>Unit</code> 类型只有一个值，也叫 <code>Unit</code>。如果调用方只需要函数完成一个操作，比如显示文字，就适合用它。</p>
+<p><code>fun next(count: Int) = count + 1</code> 可以从等号右边推断出返回类型 <code>Int</code>。像 <code>show</code> 这样用花括号写<strong>块体</strong>，省略返回类型就表示返回 <code>Unit</code>。若声明了 <code>: Int</code>，只写 <code>count + 1</code> 会编译失败，必须像第一个例子那样用 <code>return</code> 交回结果。</p>
+<h3 id="1-4-默认参数与具名参数"><a href="#1-4-默认参数与具名参数" class="headerlink" title="1.4 默认参数与具名参数"></a>1.4 默认参数与具名参数</h3><p>计数器每次增加的量叫作步长。给函数加上第二个参数 <code>step: Int = 1</code>，就把步长的<strong>默认值</strong>设为 1。调用时可以省略步长，也可以传入别的整数。</p>
+<p>从 3 开始加 2，和从 2 开始加 3，结果都是 5。怎么知道函数收到的起始读数是哪一个？让 <code>advance</code> 先打印两个参数，再返回它们的和。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">advance</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    count: <span class="type">Int</span>, step: <span class="type">Int</span> = <span class="number">1</span></span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span>: <span class="built_in">Int</span> &#123;</span><br><span class="line">    println(<span class="string">&quot;count=<span class="variable">$count</span>, step=<span class="variable">$step</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> count + step</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    println(advance(<span class="number">3</span>))</span><br><span class="line">    println(advance(<span class="number">3</span>, <span class="number">2</span>))</span><br><span class="line">    println(advance(<span class="number">2</span>, <span class="number">3</span>))</span><br><span class="line">    <span class="keyword">val</span> n = advance(step = <span class="number">2</span>, count = <span class="number">3</span>)</span><br><span class="line">    println(n)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>双引号里的文字叫作<strong>字符串</strong>。其中的 <code>$count</code> 和 <code>$step</code> 会替换成这次调用的参数值。例如，第一次调用时，<code>advance</code> 打印 <code>count=3, step=1</code>，随后 <code>main</code> 打印返回值 4。</p>
+<table>
+<thead>
+<tr>
+<th>实参</th>
+<th>count</th>
+<th>step</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>3</code></td>
+<td>3</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>3, 2</code></td>
+<td>3</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>2, 3</code></td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>step=2, count=3</code></td>
+<td>3</td>
+<td>2</td>
+<td>5</td>
+</tr>
+</tbody></table>
+<p>最后两行都先写 2，再写 3。<code>advance(2, 3)</code> <strong>按位置</strong>传值，2 交给第一个参数 <code>count</code>。最后一行用<strong>具名实参</strong> <code>step = 2</code>，明确把 2 交给了 <code>step</code>。</p>
+<details>
+<summary>用名字指定了参数，实参按什么顺序计算？</summary>
+
+<p>这次用 <code>read</code> 先打印数字再返回它。把默认步长也写成一次调用 <code>read(2)</code>，就能观察默认值何时计算。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">read</span><span class="params">(n: <span class="type">Int</span>)</span></span>: <span class="built_in">Int</span> &#123;</span><br><span class="line">    println(n)</span><br><span class="line">    <span class="keyword">return</span> n</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">advance</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    count: <span class="type">Int</span>, step: <span class="type">Int</span> = read(<span class="number">2</span>)</span></span></span><br><span class="line">) = count + step</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> n = advance(</span><br><span class="line">        step = read(<span class="number">2</span>), count = read(<span class="number">3</span>)</span><br><span class="line">    )</span><br><span class="line">    println(n)</span><br><span class="line">    println(advance(read(<span class="number">3</span>)))</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>第一次打印 2、3、5。调用处先写了 <code>step = read(2)</code>，所以先算 2，再算 3。</li>
+<li>第二次打印 3、2、5。先算显式传入的 <code>read(3)</code>，再计算省略的步长 <code>read(2)</code>。</li>
+</ul>
+<p>具名实参决定值交给谁。显式实参按调用处的书写顺序计算，随后才按参数声明顺序计算需要的默认值。</p>
+</details>
+
+<details>
+<summary>每次累加的步长个数不固定，怎么用 vararg？</summary>
+
+<p><code>vararg</code> 允许调用方传入零个或多个步长。这个版本把单个 <code>step</code> 换成了 <code>steps</code>，请连同 <code>main</code> 一起替换，单独运行下面的程序。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">advance</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    count: <span class="type">Int</span>, <span class="keyword">vararg</span> steps: <span class="type">Int</span></span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span> = count + steps.sum()</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    println(advance(<span class="number">3</span>))        <span class="comment">// 3</span></span><br><span class="line">    println(advance(<span class="number">3</span>, <span class="number">2</span>))     <span class="comment">// 5</span></span><br><span class="line">    println(advance(<span class="number">3</span>, <span class="number">1</span>, <span class="number">2</span>))  <span class="comment">// 6</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>函数里的 <code>steps</code> 是整数数组，<code>sum()</code> 把其中的步长加起来。最后一次调用算的是 <code>3 + (1 + 2)</code>。如果只写 <code>advance(3)</code>，数组为空，步长之和是 0，读数仍为 3。对照前面的例子，默认步长为 1 时，同样的调用会得到 4。</p>
+</details>
+
+<h2 id="2-函数类型与函数引用"><a href="#2-函数类型与函数引用" class="headerlink" title="2. 函数类型与函数引用"></a>2. 函数类型与函数引用</h2><h3 id="2-1-函数也可以作为值"><a href="#2-1-函数也可以作为值" class="headerlink" title="2.1 函数也可以作为值"></a>2.1 函数也可以作为值</h3><p>假设用户先选好「加 1」这条规则，稍后才输入读数。这时还没有数字可以拿来计算，能不能先把规则保存起来？</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">next</span><span class="params">(count: <span class="type">Int</span>)</span></span>: <span class="built_in">Int</span> &#123;</span><br><span class="line">    println(<span class="string">&quot;进入 next&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> count + <span class="number">1</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> result = next(<span class="number">3</span>)</span><br><span class="line">    println(result)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">val</span> rule = ::next</span><br><span class="line">    println(<span class="string">&quot;已选好规则&quot;</span>)</span><br><span class="line">    println(rule(<span class="number">3</span>))</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>next(3)</code> 立即打印「进入 next」，<code>result</code> 保存返回值 4，下一行打印 4。</li>
+<li><code>::next</code> 是<strong>函数引用</strong>，它把已声明的函数作为值交给 <code>rule</code>。程序先打印「已选好规则」，执行 <code>rule(3)</code> 时才再次打印「进入 next」，最后打印 4。</li>
+</ul>
+<h3 id="2-2-如何读懂-Int-Int？"><a href="#2-2-如何读懂-Int-Int？" class="headerlink" title="2.2 如何读懂 (Int) -&gt; Int？"></a>2.2 如何读懂 (Int) -&gt; Int？</h3><p><strong>函数类型约定调用时的输入和输出。</strong> 把 <code>val rule = ::next</code> 写成 <code>val rule: (Int) -&gt; Int = ::next</code>，就能看清这个约定。箭头左边列出参数类型，右边是返回类型。</p>
+<table>
+<thead>
+<tr>
+<th>函数类型</th>
+<th>调用示例</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>(Int) -&gt; Int</code></td>
+<td><code>rule(3)</code></td>
+<td>给一个整数，得到一个整数</td>
+</tr>
+<tr>
+<td><code>(Int, Int) -&gt; Int</code></td>
+<td><code>add(3, 2)</code></td>
+<td>给两个整数，得到一个整数</td>
+</tr>
+<tr>
+<td><code>() -&gt; Int</code></td>
+<td><code>read()</code></td>
+<td>不传参数，得到一个整数</td>
+</tr>
+<tr>
+<td><code>(Int) -&gt; Unit</code></td>
+<td><code>show(4)</code></td>
+<td>给一个整数，执行一次操作</td>
+</tr>
+<tr>
+<td><code>() -&gt; Unit</code></td>
+<td><code>click()</code></td>
+<td>不传参数，执行一次操作</td>
+</tr>
+</tbody></table>
+<p>加 1 和翻倍都可以用 <code>(Int) -&gt; Int</code> 描述。只看类型能知道怎样调用，具体做什么要看函数体。</p>
+<h3 id="2-3-函数调用与函数引用的区别"><a href="#2-3-函数调用与函数引用的区别" class="headerlink" title="2.3 函数调用与函数引用的区别"></a>2.3 函数调用与函数引用的区别</h3><p>把第 2.1 节的声明改成 <code>val rule: (Int) -&gt; Int = next(3)</code>，程序会打印几次「进入 next」？</p>
+<p>编译时就会报错。左边需要能调用的函数，右边 <code>next(3)</code> 的类型却是 <code>Int</code>。改回 <code>::next</code> 后，就可以用 <code>rule(3)</code> 调用它。把最后一行换成 <code>println(rule.invoke(3))</code>，输出不变，<code>rule(3)</code> 正是 <code>rule.invoke(3)</code> 的简写。</p>
+<details>
+<summary>有同名函数或默认参数时，函数引用怎么选？</summary>
+
+<p>同名函数可以有不同的参数列表，这叫作<strong>重载</strong>。例如，同时声明 <code>fun next(n: Int) = n + 1</code> 和 <code>fun next(n: Double) = n + 1.0</code>，后者接收浮点数。这时单写 <code>val rule = ::next</code> 有歧义。写出 <code>val rule: (Int) -&gt; Int = ::next</code>，编译器就能根据<strong>期望类型</strong>选中整数版本。</p>
+<p>最后一个参数有默认值时，<code>::advance</code> 可以用哪种函数类型接收？先比较 <code>one</code> 和 <code>two</code> 的声明，再看调用时各传了几个整数。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">advance</span><span class="params">(count: <span class="type">Int</span>, step: <span class="type">Int</span> = <span class="number">1</span>)</span></span> =</span><br><span class="line">    count + step</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> one: (<span class="built_in">Int</span>) -&gt; <span class="built_in">Int</span> = ::advance</span><br><span class="line">    <span class="keyword">val</span> two: (<span class="built_in">Int</span>, <span class="built_in">Int</span>) -&gt; <span class="built_in">Int</span> =</span><br><span class="line">        ::advance</span><br><span class="line">    println(one(<span class="number">3</span>))     <span class="comment">// 4</span></span><br><span class="line">    println(two(<span class="number">3</span>, <span class="number">2</span>))  <span class="comment">// 5</span></span><br><span class="line">    <span class="comment">// println(two(3))  // 缺少一个实参</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>给 <code>one</code> 赋值时，编译器把引用适配成只接收一个整数的函数，效果相当于调用 <code>advance(count)</code>。<code>two</code> 的类型要求两个参数，调用时就得给两个。</p>
+</details>
+
+<h2 id="3-Lambda-表达式"><a href="#3-Lambda-表达式" class="headerlink" title="3. Lambda 表达式"></a>3. Lambda 表达式</h2><h3 id="3-1-Lambda-的基本语法"><a href="#3-1-Lambda-的基本语法" class="headerlink" title="3.1 Lambda 的基本语法"></a>3.1 Lambda 的基本语法</h3><p><strong>Lambda 表达式可以直接写出一个函数值。</strong> 如果「加 1」只在一个地方用到，可以就地写下计算过程，省去单独声明 <code>next</code> 的步骤。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">next</span><span class="params">(count: <span class="type">Int</span>)</span></span> = count + <span class="number">1</span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> named: (<span class="built_in">Int</span>) -&gt; <span class="built_in">Int</span> = ::next</span><br><span class="line">    <span class="keyword">val</span> added: (<span class="built_in">Int</span>) -&gt; <span class="built_in">Int</span> =</span><br><span class="line">        &#123; count: <span class="built_in">Int</span> -&gt; count + <span class="number">1</span> &#125;</span><br><span class="line"></span><br><span class="line">    println(named(<span class="number">3</span>))  <span class="comment">// 4</span></span><br><span class="line">    println(added(<span class="number">3</span>))  <span class="comment">// 4</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>named</code> 引用已有函数，<code>added</code> 右边的花括号给出新的函数值。两个箭头分别有什么含义？</p>
+<p><img src="/images/kotlin-functions/lambda.svg" alt="函数类型的箭头连接参数类型与返回类型，Lambda 的箭头分隔参数声明与函数体。"></p>
+<ul>
+<li><code>(Int) -&gt; Int</code> 描述<strong>怎样调用</strong>。传入一个整数，得到一个整数。</li>
+<li><code>{ count: Int -&gt; count + 1 }</code> 描述<strong>怎样计算</strong>。箭头左边声明参数，右边是函数体。调用 <code>added(3)</code> 时，<code>count</code> 取 3，结果为 4。</li>
+</ul>
+<h3 id="3-2-类型推断与隐式参数-it"><a href="#3-2-类型推断与隐式参数-it" class="headerlink" title="3.2 类型推断与隐式参数 it"></a>3.2 类型推断与隐式参数 it</h3><p>上例把参数类型 <code>Int</code> 写了两遍。编译器能根据一侧的信息补全另一侧，这叫作<strong>类型推断</strong>。用下面任一行替换 <code>added</code> 的声明，去掉行首的 <code>//</code> 后，<code>added(3)</code> 都得到 4。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> added: (<span class="built_in">Int</span>) -&gt; <span class="built_in">Int</span> = &#123; n -&gt; n + <span class="number">1</span> &#125;</span><br><span class="line"><span class="comment">// val added: (Int) -&gt; Int = &#123; it + 1 &#125;</span></span><br><span class="line"><span class="comment">// val added = &#123; n: Int -&gt; n + 1 &#125;</span></span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>前两行的左边已经写明输入是一个 <code>Int</code>，右边可以省略 <code>: Int</code>。已知只有一个参数时，还可以省去 <code>n -&gt;</code>，用隐式名字 <code>it</code> 指代它。</li>
+<li>第三行保留 <code>n: Int</code>，从右边推断整个函数类型。单独写 <code>val added = { it + 1 }</code> 时，两边都缺少参数信息，编译器无法确定 <code>it</code> 指谁。</li>
+</ul>
+<h3 id="3-3-最后一个表达式与返回值"><a href="#3-3-最后一个表达式与返回值" class="headerlink" title="3.3 最后一个表达式与返回值"></a>3.3 最后一个表达式与返回值</h3><p>在计算前加一行日志，看看哪些操作会执行，哪些值会交给调用方。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> rule: (<span class="built_in">Int</span>) -&gt; <span class="built_in">Int</span> = &#123; n -&gt;</span><br><span class="line">        println(<span class="string">&quot;读到 <span class="variable">$n</span>&quot;</span>)</span><br><span class="line">        n + <span class="number">1</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">val</span> show: (<span class="built_in">Int</span>) -&gt; <span class="built_in">Unit</span> = &#123;</span><br><span class="line">        rule(it)</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    println(rule(<span class="number">3</span>))</span><br><span class="line">    println(show(<span class="number">3</span>))</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>rule(3)</code> 打印「读到 3」，返回 <code>4</code>。Lambda 正常执行到末尾时，最后一个表达式 <code>n + 1</code> 给出结果。把两行调换，末尾的 <code>println</code> 返回 <code>Unit</code>，与要求的 <code>Int</code> 不符，编译失败。</li>
+<li><code>show(3)</code> 也打印「读到 3」，外层的 <code>println</code> 却打印 <code>kotlin.Unit</code>。<code>show</code> 的期望返回类型是 <code>Unit</code>，Kotlin 允许它丢弃 <code>rule(it)</code> 算出的 4。计算和打印仍然发生。</li>
+</ul>
+<h2 id="4-高阶函数"><a href="#4-高阶函数" class="headerlink" title="4. 高阶函数"></a>4. 高阶函数</h2><h3 id="4-1-将函数作为参数传递"><a href="#4-1-将函数作为参数传递" class="headerlink" title="4.1 将函数作为参数传递"></a>4.1 将函数作为参数传递</h3><p><strong>如果一个函数接收或返回另一个函数，就称它为高阶函数。</strong></p>
+<p><code>next(next(3))</code> 连续加两次 1，<code>double(double(3))</code> 连续翻两次倍。两者都把第一次的结果交给第二次调用。可以把相同的步骤写进 <code>twice</code>，让调用方选择计算规则。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">next</span><span class="params">(count: <span class="type">Int</span>)</span></span> = count + <span class="number">1</span></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">double</span><span class="params">(count: <span class="type">Int</span>)</span></span> = count * <span class="number">2</span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">twice</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    start: <span class="type">Int</span>, rule: (<span class="type">Int</span>) -&gt; <span class="type">Int</span></span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span>: <span class="built_in">Int</span> &#123;</span><br><span class="line">    <span class="keyword">val</span> first = rule(start)</span><br><span class="line">    <span class="keyword">return</span> rule(first)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    println(twice(<span class="number">3</span>, ::next))    <span class="comment">// 5</span></span><br><span class="line">    println(twice(<span class="number">3</span>, ::double))  <span class="comment">// 12</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>调用 <code>twice(3, ::next)</code> 时，<code>start</code> 取 3，<code>rule</code> 引用 <code>next</code>。于是 <code>rule(start)</code> 算出 4，<code>rule(first)</code> 算出 5。换成 <code>::double</code>，两次计算就变成了乘法。</p>
+<p><img src="/images/kotlin-functions/twice.svg" alt="twice 从 3 出发，加 1 两次得到 4、5，翻倍两次得到 6、12。"></p>
+<p>为什么要求 <code>(Int) -&gt; Int</code>？第一次的输出要能作为第二次的输入。传入 <code>{ n -&gt; println(n) }</code> 只能交回 <code>Unit</code>，无法供下一次使用，编译器会指出类型不匹配。</p>
+<h3 id="4-2-尾随-Lambda"><a href="#4-2-尾随-Lambda" class="headerlink" title="4.2 尾随 Lambda"></a>4.2 尾随 Lambda</h3><p><strong>当函数声明中的最后一个参数是函数类型时，传给它的 Lambda 可以写在圆括号外面。</strong> 这种写法叫作<a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/lambdas.html#passing-trailing-lambdas">尾随 Lambda</a>。</p>
+<p><code>twice</code> 的最后一个参数 <code>rule</code> 的类型是 <code>(Int) -&gt; Int</code>。所以 <code>twice(3, { n -&gt; n + 1 })</code> 可以写成 <code>twice(3) { n -&gt; n + 1 }</code>，再简写成 <code>twice(3) { it + 1 }</code>。如果移出 Lambda 后没有其他实参，空括号也可以省略。</p>
+<p>只有一段 Lambda，怎样知道它执行了几次？保留 <code>twice</code>，把 <code>main</code> 的内容换成下面几行。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> result = twice(<span class="number">3</span>) &#123; n -&gt;</span><br><span class="line">    println(<span class="string">&quot;收到 <span class="variable">$n</span>&quot;</span>)</span><br><span class="line">    n + <span class="number">1</span></span><br><span class="line">&#125;</span><br><span class="line">println(<span class="string">&quot;结果 <span class="variable">$result</span>&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>依次打印「收到 3」「收到 4」「结果 5」。两次日志分别来自 <code>rule(start)</code> 和 <code>rule(first)</code>。把 <code>twice</code> 的最后一行改成 <code>return first</code>，就只会看到「收到 3」「结果 4」。<strong>函数类型保持不变，调用次数由 <code>twice</code> 的实现决定。</strong></p>
+<details>
+<summary>同一个 Lambda，为什么会得到 XB 和 AX？</summary>
+
+<p>当两个参数都接收函数，而且都有默认值时，先判断 Lambda 传给了谁。下面的 <code>String</code> 表示字符串类型，<code>+</code> 把左右两段文字拼在一起。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">pair</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    left: () -&gt; <span class="type">String</span> = &#123; <span class="string">&quot;A&quot;</span> &#125;,</span></span></span><br><span class="line"><span class="params"><span class="function">    right: () -&gt; <span class="type">String</span> = &#123; <span class="string">&quot;B&quot;</span> &#125;</span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span> = left() + right()</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    println(pair(&#123; <span class="string">&quot;X&quot;</span> &#125;))  <span class="comment">// XB</span></span><br><span class="line">    println(pair &#123; <span class="string">&quot;X&quot;</span> &#125;)   <span class="comment">// AX</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>pair({ &quot;X&quot; })</code> 按位置传给第一个参数，等价于 <code>pair(left = { &quot;X&quot; })</code>。<code>right</code> 沿用默认值，得到 <code>&quot;XB&quot;</code>。</li>
+<li><code>pair { &quot;X&quot; }</code> 把尾随 Lambda 传给最后一个参数，等价于 <code>pair(right = { &quot;X&quot; })</code>。<code>left</code> 沿用默认值，得到 <code>&quot;AX&quot;</code>。</li>
+</ul>
+<p>两次调用都只写了一个实参。改写前，先确认这个实参对应的就是声明中的最后一个参数。</p>
+</details>
+
+<h3 id="4-3-将函数作为返回值"><a href="#4-3-将函数作为返回值" class="headerlink" title="4.3 将函数作为返回值"></a>4.3 将函数作为返回值</h3><p>如果用户先选定步长 2，以后每次只提供当前读数，就可以用一个函数先生成「加 2」这条规则。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">makeStep</span><span class="params">(step: <span class="type">Int</span>)</span></span>: (<span class="built_in">Int</span>) -&gt; <span class="built_in">Int</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> &#123; count -&gt; count + step &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> plusTwo = makeStep(<span class="number">2</span>)</span><br><span class="line">    println(plusTwo(<span class="number">3</span>))      <span class="comment">// 5</span></span><br><span class="line">    println(plusTwo(<span class="number">8</span>))      <span class="comment">// 10</span></span><br><span class="line">    println(makeStep(<span class="number">2</span>)(<span class="number">3</span>))  <span class="comment">// 5</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>makeStep</code> 的返回类型是完整的 <code>(Int) -&gt; Int</code>。<code>makeStep(2)(3)</code> 可以分两步读。</p>
+<ol>
+<li><code>makeStep(2)</code> 接收步长 2，交回一个等待读数的函数。</li>
+<li>用 3 调用这个函数，<code>count</code> 得到 3，这时才执行 <code>3 + 2</code>。</li>
+</ol>
+<p>第二步时，<code>makeStep</code> 的调用已经结束。为什么还能读到它的参数 <code>step</code>？</p>
+<h2 id="5-闭包与变量捕获"><a href="#5-闭包与变量捕获" class="headerlink" title="5. 闭包与变量捕获"></a>5. 闭包与变量捕获</h2><h3 id="5-1-什么是闭包？"><a href="#5-1-什么是闭包？" class="headerlink" title="5.1 什么是闭包？"></a>5.1 什么是闭包？</h3><p>一个名字能在代码中使用的范围叫作<strong>作用域</strong>。在 <code>{ count -&gt; count + step }</code> 中，<code>count</code> 是调用 Lambda 时传进来的，<code>step</code> 来自外层函数 <code>makeStep</code>。</p>
+<p>函数使用外层作用域里的局部变量或参数，这种行为叫作<strong>捕获</strong>。函数和它捕获的环境一起构成<strong>闭包</strong>。在 <code>main</code> 里不能直接用 <code>step</code> 这个名字，但调用 <code>plusTwo(3)</code> 时，函数体仍能读到它捕获的 2。</p>
+<h3 id="5-2-捕获变量与保存当前值的区别"><a href="#5-2-捕获变量与保存当前值的区别" class="headerlink" title="5.2 捕获变量与保存当前值的区别"></a>5.2 捕获变量与保存当前值的区别</h3><p>函数参数 <code>step</code> 是只读的。换成允许重新赋值的 <code>var</code>，看看创建函数后再改步长，下一次调用会用哪个值。把下面的代码放进空的 <code>main</code>。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> step = <span class="number">1</span></span><br><span class="line"><span class="keyword">val</span> saved = step</span><br><span class="line"><span class="keyword">val</span> live: (<span class="built_in">Int</span>) -&gt; <span class="built_in">Int</span> = &#123; it + step &#125;</span><br><span class="line"><span class="keyword">val</span> fixed: (<span class="built_in">Int</span>) -&gt; <span class="built_in">Int</span> = &#123; it + saved &#125;</span><br><span class="line"></span><br><span class="line">println(live(<span class="number">3</span>))   <span class="comment">// 4</span></span><br><span class="line">println(fixed(<span class="number">3</span>))  <span class="comment">// 4</span></span><br><span class="line">step = <span class="number">2</span></span><br><span class="line">println(live(<span class="number">3</span>))   <span class="comment">// 5</span></span><br><span class="line">println(fixed(<span class="number">3</span>))  <span class="comment">// 4</span></span><br></pre></td></tr></table></figure>
+
+<p>两个函数都捕获了外层变量。<code>live</code> 每次执行都读取 <code>step</code>，能看到后来的 2。<code>fixed</code> 读取 <code>saved</code>，其中仍是整数 1。用户修改步长后，如果要立即生效，就用 <code>live</code>。如果这一轮要保持原步长，就在每轮开始时保存一次步长并创建 <code>fixed</code>。</p>
+<h3 id="5-3-计数器如何保存状态？"><a href="#5-3-计数器如何保存状态？" class="headerlink" title="5.3 计数器如何保存状态？"></a>5.3 计数器如何保存状态？</h3><p><code>plusTwo(3)</code> 每次从 3 开始。要让计数器记住上次的结果，可以在创建时给它一个 <code>count</code>，以后每次调用都更新同一个变量。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">makeCounter</span><span class="params">(start: <span class="type">Int</span>)</span></span>: () -&gt; <span class="built_in">Int</span> &#123;</span><br><span class="line">    <span class="keyword">var</span> count = start</span><br><span class="line">    <span class="keyword">return</span> &#123;</span><br><span class="line">        count = count + <span class="number">1</span></span><br><span class="line">        count</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> a = makeCounter(<span class="number">3</span>)</span><br><span class="line">    <span class="keyword">val</span> alias = a</span><br><span class="line">    <span class="keyword">val</span> b = makeCounter(<span class="number">3</span>)</span><br><span class="line"></span><br><span class="line">    println(a())      <span class="comment">// 4</span></span><br><span class="line">    println(alias())  <span class="comment">// 5</span></span><br><span class="line">    println(b())      <span class="comment">// 4</span></span><br><span class="line">    println(a())      <span class="comment">// 6</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>() -&gt; Int</code> 表示调用时不传参数，返回一个整数。第一次调用 <code>a()</code>，函数读出 3，写回 4，末尾的 <code>count</code> 再把 4 交给调用方。</p>
+<p><img src="/images/kotlin-functions/closures.svg" alt="a 和 alias 共用第一份读数，b 使用另一份从 3 开始的读数。"></p>
+<p><code>makeCounter(3)</code> 执行了两次，创建了两份独立的 <code>count</code>。<code>val alias = a</code> 给同一个函数值起了另一个名字，所以 <code>alias()</code> 接着 <code>a()</code> 的结果往下数。<code>val</code> 限制的是给 <code>a</code> 重新赋值，闭包内部的 <code>var count</code> 仍然可以改变。</p>
+<p><strong>为什么连点两次，屏幕上却都是 1？</strong> 保留 <code>makeCounter</code>，把 <code>main</code> 的内容换成下面几行。字符串里用 <code>${…}</code> 可以放入计算结果，这里每行模拟两次点击。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> reset = &#123;</span><br><span class="line">    <span class="keyword">var</span> count = <span class="number">0</span></span><br><span class="line">    count = count + <span class="number">1</span></span><br><span class="line">    count</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">val</span> fresh = &#123; makeCounter(<span class="number">0</span>)() &#125;</span><br><span class="line"><span class="keyword">val</span> shared = makeCounter(<span class="number">0</span>)</span><br><span class="line"></span><br><span class="line">println(<span class="string">&quot;<span class="subst">$&#123;reset()&#125;</span>、<span class="subst">$&#123;reset()&#125;</span>&quot;</span>)</span><br><span class="line">println(<span class="string">&quot;<span class="subst">$&#123;fresh()&#125;</span>、<span class="subst">$&#123;fresh()&#125;</span>&quot;</span>)</span><br><span class="line">println(<span class="string">&quot;<span class="subst">$&#123;shared()&#125;</span>、<span class="subst">$&#123;shared()&#125;</span>&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>点击时执行</th>
+<th>两次读数</th>
+<th><code>count</code> 何时初始化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>reset()</code></td>
+<td>1、1</td>
+<td>每次进入 Lambda 都执行 <code>var count = 0</code></td>
+</tr>
+<tr>
+<td><code>fresh()</code></td>
+<td>1、1</td>
+<td>每次都新建计数器，只向它要一次读数</td>
+</tr>
+<tr>
+<td><code>shared()</code></td>
+<td>1、2</td>
+<td>创建一次，两次点击共用同一个计数器</td>
+</tr>
+</tbody></table>
+<p><code>makeCounter(0)()</code> 的第一对括号创建计数器，第二对立刻调用它。排查时既要看变量写在哪里，也要看计数器创建了几次。这里按顺序模拟点击，多线程更新同一个计数器时还需要同步读、改、写这三步。</p>
+<h3 id="5-4-Android-点击事件与回调"><a href="#5-4-Android-点击事件与回调" class="headerlink" title="5.4 Android 点击事件与回调"></a>5.4 Android 点击事件与回调</h3><p>上一节的 <code>a()</code> 直接返回新读数。现在让计数器在读数变化时主动通知界面。假设目标为 3，页面打开显示 0，前三次点击依次显示 1、2、3。第四次点击后数字保持 3，界面也不应再收到通知。</p>
+<p><strong>回调</strong>是交给另一段代码、由它在约定时机调用的函数。这里把显示读数的函数 <code>show</code> 交给计数器。</p>
+<p>在 <code>val click = makeClick(3, show)</code> 中，3 传给参数 <code>limit</code>，<code>show</code> 是传入的回调，<code>click</code> 保存返回的函数。</p>
+<table>
+<thead>
+<tr>
+<th>名字</th>
+<th>类型</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>limit</code></td>
+<td><code>Int</code></td>
+<td>限定次数</td>
+</tr>
+<tr>
+<td><code>show</code></td>
+<td><code>(Int) -&gt; Unit</code></td>
+<td>显示读数</td>
+</tr>
+<tr>
+<td><code>click</code></td>
+<td><code>() -&gt; Unit</code></td>
+<td>响应点击</td>
+</tr>
+</tbody></table>
+<p>把下面的函数写入 <code>Counter.kt</code>。先找出哪一次 <code>show</code> 在创建时执行，哪一次要等到点击后才执行。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">makeClick</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    limit: <span class="type">Int</span>,</span></span></span><br><span class="line"><span class="params"><span class="function">    show: (<span class="type">Int</span>) -&gt; <span class="type">Unit</span></span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span>: () -&gt; <span class="built_in">Unit</span> &#123;</span><br><span class="line">    require(limit &gt;= <span class="number">0</span>)</span><br><span class="line">    <span class="keyword">var</span> count = <span class="number">0</span></span><br><span class="line">    show(count)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> &#123;</span><br><span class="line">        <span class="keyword">if</span> (count &lt; limit) &#123;</span><br><span class="line">            count = count + <span class="number">1</span></span><br><span class="line">            show(count)</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ol>
+<li>调用 <code>makeClick</code> 时，<code>require(limit &gt;= 0)</code> 检查上限。传入负数会抛出 <code>IllegalArgumentException</code>。检查通过后，计数器立即执行 <code>show(0)</code>，然后把 <code>return</code> 后面的 Lambda 交给调用方，保存为 <code>click</code>。</li>
+<li>调用 <code>click()</code> 时，<code>if (count &lt; limit)</code> 判断读数是否低于上限。满足条件才加 1 并调用 <code>show</code>。第四次点击时，<code>count</code> 和 <code>limit</code> 都是 3，程序会跳过 <code>if</code> 中的两行代码。</li>
+</ol>
+<details>
+<summary>不用 Android 设备，怎样验证每次点击都在正确的时机通知界面？</summary>
+
+<p>在 <code>Counter.kt</code> 末尾加上 <code>main</code>。用一个列表代替屏幕。<code>mutableListOf&lt;Int&gt;()</code> 创建空列表，<code>add</code> 追加每次收到的读数。<code>==</code> 比较两个列表的内容和顺序，<code>check</code> 在条件不成立时抛出异常。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> seen = mutableListOf&lt;<span class="built_in">Int</span>&gt;()</span><br><span class="line">    <span class="keyword">val</span> show: (<span class="built_in">Int</span>) -&gt; <span class="built_in">Unit</span> = &#123;</span><br><span class="line">        seen.add(it)</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">val</span> click = makeClick(<span class="number">3</span>, show)</span><br><span class="line">    check(seen == listOf(<span class="number">0</span>))</span><br><span class="line">    click()</span><br><span class="line">    check(seen == listOf(<span class="number">0</span>, <span class="number">1</span>))</span><br><span class="line">    click()</span><br><span class="line">    check(seen == listOf(<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>))</span><br><span class="line">    click()</span><br><span class="line">    check(seen == listOf(<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>))</span><br><span class="line">    click()</span><br><span class="line">    check(seen == listOf(<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>))</span><br><span class="line"></span><br><span class="line">    seen.clear()</span><br><span class="line">    <span class="keyword">val</span> noMore = makeClick(<span class="number">0</span>, show)</span><br><span class="line">    noMore()</span><br><span class="line">    check(seen == listOf(<span class="number">0</span>))</span><br><span class="line">    println(<span class="string">&quot;检查通过&quot;</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>为什么每次点击都要检查？假如前两次点击没有通知，第三次才连续发出 1、2、3，最终列表仍是 <code>[0, 1, 2, 3]</code>。逐次检查能在第一次点击时发现问题。</p>
+<p>第四次点击后，列表应保持不变。重复通知一次会多出一个 3。<code>seen.clear()</code> 清空列表后再测上限为 0 的情况，这时应该只收到初始读数。</p>
+<p>这里用到了第 3.3 节的规则。<code>show</code> 的返回类型是 <code>Unit</code>，所以 <code>seen.add(it)</code> 的布尔结果被丢弃，读数仍会加入列表。</p>
+</details>
+
+<p>接入 Android 时，在同一文件中保留 <code>makeClick</code>，去掉测试用的 <code>main</code>，加入下面的函数。<code>Button</code> 是按钮，<code>TextView</code> 用来显示文字。页面创建好两个控件后，在界面线程调用一次 <code>bindCounter(button, output)</code>。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">bindCounter</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    button: <span class="type">android</span>.<span class="type">widget</span>.<span class="type">Button</span>,</span></span></span><br><span class="line"><span class="params"><span class="function">    output: <span class="type">android</span>.<span class="type">widget</span>.<span class="type">TextView</span></span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> click = makeClick(<span class="number">3</span>) &#123; n -&gt;</span><br><span class="line">        output.text = n.toString()</span><br><span class="line">    &#125;</span><br><span class="line">    button.setOnClickListener &#123; _ -&gt;</span><br><span class="line">        click()</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/kotlin-functions/click.svg" alt="绑定时 makeClick 先显示 0，再注册监听器。点击时 onClick 调用 click，show 显示 1。"></p>
+<ol>
+<li><strong>绑定时</strong>，<code>makeClick</code> 立即执行 <code>show(0)</code>。第一个 Lambda 把 0 转成字符串 <code>&quot;0&quot;</code>，写入 <code>output.text</code>。随后按钮保存第二个 Lambda 对应的监听器。</li>
+<li><strong>点击时</strong>，按钮执行监听器。第二个 Lambda 调用 <code>click()</code>，读数变成 1，<code>show(1)</code> 再次执行第一个 Lambda。</li>
+</ol>
+<p><a target="_blank" rel="noopener" href="https://developer.android.com/reference/android/view/View.OnClickListener"><code>View.OnClickListener</code></a> 是只有一个抽象方法 <code>onClick(View)</code> 的 Java 接口。Kotlin 可以把签名匹配的 Lambda 转为这个接口的实现，这叫作 <strong>SAM 转换</strong>。<code>_</code> 表示忽略传入的控件，里面的 <code>click()</code> 自己不需要参数。</p>
+<p>下面两行分别摘自 Android <a target="_blank" rel="noopener" href="https://android.googlesource.com/platform/frameworks/base/+/master/core/java/android/view/View.java">View.java</a> 的两个方法。<code>setOnClickListener</code> 通过赋值保存监听器，再次注册会替换旧值。<code>performClick</code> 确认监听器存在后才调用它。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">getListenerInfo().mOnClickListener = l;</span><br><span class="line">li.mOnClickListener.onClick(<span class="built_in">this</span>);</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>在 Android 页面上运行完整示例</summary>
+
+<p>在 Android Views 工程中，保留 <code>MainActivity.kt</code> 顶部原有的 <code>package</code> 行，把其余内容替换为下面的代码。<code>Counter.kt</code> 放在同一个包下，文件开头使用相同的 <code>package</code> 行。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> android.app.Activity</span><br><span class="line"><span class="keyword">import</span> android.os.Bundle</span><br><span class="line"><span class="keyword">import</span> android.view.Gravity</span><br><span class="line"><span class="keyword">import</span> android.widget.*</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">MainActivity</span> : <span class="type">Activity</span>() &#123;</span><br><span class="line">    <span class="keyword">override</span> <span class="function"><span class="keyword">fun</span> <span class="title">onCreate</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">        state: <span class="type">Bundle</span>?</span></span></span><br><span class="line"><span class="params"><span class="function">    )</span></span> &#123;</span><br><span class="line">        <span class="keyword">super</span>.onCreate(state)</span><br><span class="line">        <span class="keyword">val</span> output = TextView(<span class="keyword">this</span>)</span><br><span class="line">        <span class="keyword">val</span> button = Button(<span class="keyword">this</span>)</span><br><span class="line">        button.text = <span class="string">&quot;完成一次&quot;</span></span><br><span class="line"></span><br><span class="line">        <span class="keyword">val</span> page = LinearLayout(<span class="keyword">this</span>)</span><br><span class="line">        page.orientation =</span><br><span class="line">            LinearLayout.VERTICAL</span><br><span class="line">        page.gravity = Gravity.CENTER</span><br><span class="line">        page.addView(output)</span><br><span class="line">        page.addView(button)</span><br><span class="line">        setContentView(page)</span><br><span class="line">        bindCounter(button, output)</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>启动后预期显示 0，连续点四次，依次看到 1、2、3、3。重新执行 <code>bindCounter</code> 会创建新的一轮计数，读数回到 0。</p>
+</details>
+
+<h3 id="5-5-闭包的生命周期与内存泄漏"><a href="#5-5-闭包的生命周期与内存泄漏" class="headerlink" title="5.5 闭包的生命周期与内存泄漏"></a>5.5 闭包的生命周期与内存泄漏</h3><p>旋转屏幕导致页面重建时，重新绑定会把读数重置为 0。能把旧的 <code>click</code> 存到全局变量里继续用吗？</p>
+<p>全局变量 → <code>click</code> → <code>show</code> → 旧 <code>TextView</code> → 旧 <code>Activity</code></p>
+<p><code>click</code> 捕获了 <code>show</code>，<code>show</code> 用到了 <code>output</code>，而 <code>TextView(this)</code> 把当前页面 <code>Activity</code> 作为控件的上下文。再次调用旧的 <code>click</code> 会更新旧控件。即使一直不调用，只要全局变量还持有它，旧页面也无法回收。</p>
+<p>需要继续计数时，可以用 <a target="_blank" rel="noopener" href="https://developer.android.com/topic/libraries/architecture/saving-states">ViewModel 或保存实例状态</a> 保留<strong>当前次数</strong>，让新页面用它初始化计数器并绑定新控件。回调若注册在比页面存活更久的对象上，页面退出时要解除订阅。</p>
+<h2 id="6-进阶：Lambda-的底层实现与内联"><a href="#6-进阶：Lambda-的底层实现与内联" class="headerlink" title="6. 进阶：Lambda 的底层实现与内联"></a>6. 进阶：Lambda 的底层实现与内联</h2><h3 id="6-1-Lambda-在-JVM-中如何执行？"><a href="#6-1-Lambda-在-JVM-中如何执行？" class="headerlink" title="6.1 Lambda 在 JVM 中如何执行？"></a>6.1 Lambda 在 JVM 中如何执行？</h3><p><code>twice(3) { it + 1 }</code> 只写了一次加法，为什么执行了两次？可以用 JDK 自带的 <code>javap</code> 查看 Java 虚拟机（JVM）执行的指令，也就是<strong>字节码</strong>。在这个实验中，编译器把 <code>Inspect.kt</code> 里的顶层函数编译成 <code>InspectKt</code> 类的静态方法。</p>
+<details>
+<summary>展开复现实验，查看 Inspect.kt 和编译命令</summary>
+
+<p>将程序保存为 <code>Inspect.kt</code>。<code>twice</code> 与 <code>twiceInline</code> 的函数体相同，后者多了一个 <code>inline</code> 关键字。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">twice</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    start: <span class="type">Int</span>, rule: (<span class="type">Int</span>) -&gt; <span class="type">Int</span></span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span>: <span class="built_in">Int</span> &#123;</span><br><span class="line">    <span class="keyword">val</span> first = rule(start)</span><br><span class="line">    <span class="keyword">return</span> rule(first)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">inline</span> <span class="function"><span class="keyword">fun</span> <span class="title">twiceInline</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    start: <span class="type">Int</span>, rule: (<span class="type">Int</span>) -&gt; <span class="type">Int</span></span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span>: <span class="built_in">Int</span> &#123;</span><br><span class="line">    <span class="keyword">val</span> first = rule(start)</span><br><span class="line">    <span class="keyword">return</span> rule(first)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">regular</span><span class="params">(n: <span class="type">Int</span>)</span></span> =</span><br><span class="line">    twice(n) &#123; it + <span class="number">1</span> &#125;</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">inlined</span><span class="params">(n: <span class="type">Int</span>)</span></span> =</span><br><span class="line">    twiceInline(n) &#123; it + <span class="number">1</span> &#125;</span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">supplied</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    n: <span class="type">Int</span>, rule: (<span class="type">Int</span>) -&gt; <span class="type">Int</span></span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span> = twiceInline(n, rule)</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">makeCounter</span><span class="params">(start: <span class="type">Int</span>)</span></span>: () -&gt; <span class="built_in">Int</span> &#123;</span><br><span class="line">    <span class="keyword">var</span> count = start</span><br><span class="line">    <span class="keyword">return</span> &#123;</span><br><span class="line">        count = count + <span class="number">1</span></span><br><span class="line">        count</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    println(regular(<span class="number">3</span>))</span><br><span class="line">    println(inlined(<span class="number">3</span>))</span><br><span class="line">    println(supplied(<span class="number">3</span>) &#123; it + <span class="number">1</span> &#125;)</span><br><span class="line">    <span class="keyword">val</span> next = makeCounter(<span class="number">3</span>)</span><br><span class="line">    println(next())</span><br><span class="line">    println(next())</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>在装有 Kotlin 命令行工具和 JDK 的终端中，进入文件所在目录，依次执行下面三条命令。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">kotlinc Inspect.kt -jvm-target 17 -d out</span><br><span class="line">kotlin -classpath out InspectKt</span><br><span class="line">javap -classpath out -p -c InspectKt</span><br></pre></td></tr></table></figure>
+
+<p>第二条命令依次输出 <code>5、5、5、4、5</code>。第三条命令中，<code>-p</code> 显示私有方法，<code>-c</code> 列出指令。</p>
+</details>
+
+<p>先找 <code>fun regular(n: Int) = twice(n) { it + 1 }</code> 对应的 <code>regular(int)</code> 方法，再进入它调用的 <code>twice</code>。下面只摘录关键指令，冒号前的数字是它们在方法内的偏移量。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">regular</span><br><span class="line"> 1: invokedynamic    // 取得 Function1</span><br><span class="line"> 6: invokestatic     // 调用 twice</span><br><span class="line"></span><br><span class="line">twice</span><br><span class="line">11: invokeinterface  // rule(start)</span><br><span class="line">28: invokeinterface  // rule(first)</span><br></pre></td></tr></table></figure>
+
+<p><code>Function1</code> 是表示单参数函数的接口。<code>regular</code> 里的 <code>invokedynamic</code> 在这里取得代表加 1 规则的函数对象。<code>twice</code> 中的两条 <code>invokeinterface</code> 都调用了 <code>Function1.invoke</code>。第一次传入 3，交回 4。第二次传入 4，交回 5。</p>
+<details>
+<summary>参数和结果都是 Int，为什么还有装箱和拆箱？</summary>
+
+<p>在 <code>twice</code> 第一次调用 <code>invoke</code> 的前后，还能看到 <code>Integer.valueOf</code> 和 <code>Number.intValue</code>。前者把整数 3 包装为对象，叫作<strong>装箱</strong>，后者从返回的对象中取出整数 4，叫作<strong>拆箱</strong>。</p>
+<p><code>Function1</code> 的输入和输出使用类型参数。经过<a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/generics.html#type-erasure">类型擦除</a>，<code>invoke</code> 的方法描述符中，参数写作 <code>(Ljava/lang/Object;)</code>，返回类型写作 <code>Ljava/lang/Object;</code>。两处都要求对象。做加法本身用的是整数，通过这个通用接口传递时才需要包装。</p>
+</details>
+
+<h3 id="6-2-外层函数结束后，变量为什么还存在？"><a href="#6-2-外层函数结束后，变量为什么还存在？" class="headerlink" title="6.2 外层函数结束后，变量为什么还存在？"></a>6.2 外层函数结束后，变量为什么还存在？</h3><p><code>Inspect.kt</code> 的 <code>main</code> 只调用一次 <code>makeCounter(3)</code>。随后两次调用 <code>next()</code>，一次得到 4，一次得到 5。<code>makeCounter</code> 早已返回，第二次调用从哪里读到了 4？</p>
+<p>在 <code>makeCounter(int)</code> 中找下面几条指令。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"> 0: new            // 创建 Ref$IntRef</span><br><span class="line">10: putfield       // 写入 element</span><br><span class="line">13: aload_1        // 取出同一个对象的引用</span><br><span class="line">14: invokedynamic  // 取得 Function0</span><br></pre></td></tr></table></figure>
+
+<p>起始值 3 写进了 <code>Ref$IntRef</code> 对象的 <code>element</code> 字段。偏移量 14 处的指令接收这个对象的引用，返回一个实现了 <code>Function0</code> 接口的函数对象。<code>Function0</code> 表示<strong>调用时</strong>不接收参数。<code>next()</code> 能找到读数，是因为它在<strong>创建时</strong>就拿到了保存读数的对象。</p>
+<p>再找 <code>makeCounter$lambda$0</code>。<code>getfield → iadd → putfield</code> 对应读出、加 1、写回，最后再用 <code>getfield</code> 读出新值并返回。第一次读 3 写 4，第二次读 4 写 5。这也解释了第 5.3 节的结果。<code>alias = a</code> 继续使用同一份读数，再调用一次 <code>makeCounter(3)</code> 才会创建另一份。</p>
+<details>
+<summary>为什么有的编译结果里，Lambda 会单独生成一个 class 文件？</summary>
+
+<p>从 <a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/whatsnew20.html#generation-of-lambda-functions-using-invokedynamic">Kotlin 2.0</a> 开始，Kotlin&#x2F;JVM 默认用 <code>invokedynamic</code> 生成 Lambda。保留第 6.1 节的 <code>Inspect.kt</code>，只改变 Lambda 的生成方式，输出到另一个目录，方便对照。</p>
+<p>在 macOS 或 Linux 终端中执行下面的命令。行末的 <code>\</code> 表示命令还没结束。最后一行的单引号保留类名中的 <code>$</code>。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">kotlinc Inspect.kt -jvm-target 17 \</span><br><span class="line">    -Xlambdas=class -d out-class</span><br><span class="line">kotlin -classpath out-class InspectKt</span><br><span class="line">javap -classpath out-class -p -c \</span><br><span class="line">    <span class="string">&#x27;InspectKt$makeCounter$1&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>程序仍然输出 <code>5、5、5、4、5</code>。这次多了一个 <code>InspectKt$makeCounter$1.class</code> 文件。在 <code>javap</code> 的输出中，找到字段 <code>$count</code>，再跟着它读两处代码。</p>
+<ul>
+<li>构造方法把 <code>Ref$IntRef</code> 的引用存入 <code>$count</code>。</li>
+<li><code>invoke()</code> 先读 <code>$count</code> 找到那个对象，再读写它的 <code>element</code> 字段。</li>
+</ul>
+<p>两次实验都能解释为什么第二次调用从 4 开始。函数持有同一个对象的引用，第一次写回的 4 留在了 <code>element</code> 里。具体类名、字段名和指令偏移会随编译器版本和选项变化。</p>
+</details>
+
+<h3 id="6-3-inline-如何改变函数调用？"><a href="#6-3-inline-如何改变函数调用？" class="headerlink" title="6.3 inline 如何改变函数调用？"></a>6.3 inline 如何改变函数调用？</h3><p><code>inline</code> 允许编译器把函数体和符合条件的 Lambda 展开到调用处，称为<strong>内联</strong>。给 <code>twice</code> 加上 <code>inline</code> 并改名为 <code>twiceInline</code>，函数体保持不变。用同一个输入 3 和加 1 的规则，下面三种写法都得到 5。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>源码写法</th>
+<th>关键指令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>regular</code></td>
+<td><code>twice</code>，直接写加法</td>
+<td>调用 <code>twice</code></td>
+</tr>
+<tr>
+<td><code>inlined</code></td>
+<td><code>twiceInline</code>，直接写加法</td>
+<td>两次 <code>iadd</code></td>
+</tr>
+<tr>
+<td><code>supplied</code></td>
+<td><code>twiceInline</code>，传入 <code>rule</code></td>
+<td>两次 <code>invoke</code></td>
+</tr>
+</tbody></table>
+<p>后两行的字节码都没有调用 <code>twiceInline</code>。在 <code>inlined</code> 中，编译器能看到具体的加法，直接生成两条整数加法指令 <code>iadd</code>。在 <code>supplied</code> 中，调用者还可能传入翻倍规则。编译器展开了 <code>twiceInline</code> 的函数体，仍然保留了两次对 <code>rule</code> 的调用。</p>
+<p>只看 <code>twiceInline</code> 自身，仍能找到 <code>invoke</code>，所以要检查<strong>调用点</strong>。运行时还可能继续优化，Android 构建还会生成 DEX。实际耗时与分配次数需要在目标环境测量。</p>
+<h3 id="6-4-局部返回与非局部返回"><a href="#6-4-局部返回与非局部返回" class="headerlink" title="6.4 局部返回与非局部返回"></a>6.4 局部返回与非局部返回</h3><p>如果当前读数为负，这一步先校正为 0，下一步再加 1。从 −1 开始，期望得到 −1 → 0 → 1。下面用 <code>return@twiceInline</code> 提前结束当前这一次 Lambda 调用。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">inline</span> <span class="function"><span class="keyword">fun</span> <span class="title">twiceInline</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    start: <span class="type">Int</span>, rule: (<span class="type">Int</span>) -&gt; <span class="type">Int</span></span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span>: <span class="built_in">Int</span> &#123;</span><br><span class="line">    <span class="keyword">val</span> first = rule(start)</span><br><span class="line">    <span class="keyword">return</span> rule(first)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">corrected</span><span class="params">(start: <span class="type">Int</span>)</span></span>: <span class="built_in">Int</span> &#123;</span><br><span class="line">    <span class="keyword">val</span> result = twiceInline(start) &#123;</span><br><span class="line">        println(<span class="string">&quot;收到 <span class="variable">$it</span>&quot;</span>)</span><br><span class="line">        <span class="keyword">if</span> (it &lt; <span class="number">0</span>) <span class="keyword">return</span><span class="symbol">@twiceInline</span> <span class="number">0</span></span><br><span class="line">        it + <span class="number">1</span></span><br><span class="line">    &#125;</span><br><span class="line">    println(<span class="string">&quot;两步完成&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> result</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    println(corrected(-<span class="number">1</span>))</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>@twiceInline</code> 是标签，取自接收这个 Lambda 的函数名。先运行一次，再把 <code>return@twiceInline 0</code> 改成 <code>return 0</code>，只改变这一处。</p>
+<table>
+<thead>
+<tr>
+<th>观察点</th>
+<th>带标签返回</th>
+<th>直接返回</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0 交给谁</td>
+<td>变量 <code>first</code></td>
+<td><code>corrected</code> 的调用方</td>
+</tr>
+<tr>
+<td>第二次输入</td>
+<td>0</td>
+<td>没有第二次调用</td>
+</tr>
+<tr>
+<td>打印「两步完成」</td>
+<td>会</td>
+<td>不会</td>
+</tr>
+<tr>
+<td>最终结果</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<p>带标签的写法只结束当前这次 Lambda 调用，叫作<strong>局部返回</strong>。这里的 Lambda 可以直接展开到 <code>corrected</code> 中，所以 <code>return 0</code> 能结束外层函数 <code>corrected</code>，这叫作<strong>非局部返回</strong>。去掉 <code>inline</code> 再试，带标签的写法仍然有效，直接写 <code>return 0</code> 会编译失败。</p>
+<details>
+<summary>匿名函数、noinline 和 crossinline 怎样影响返回路径？</summary>
+
+<p>用 <code>fun</code> 省略名字可以写出<strong>匿名函数</strong>。把 <code>corrected</code> 中给 <code>result</code> 赋值的部分换成以下写法。这里的 <code>return 0</code> 结束匿名函数，第二次计算仍会执行，最终得到 1。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">val</span> result = twiceInline(</span><br><span class="line">    start, <span class="function"><span class="title">fun</span><span class="params">(n: <span class="type">Int</span>)</span></span>: <span class="built_in">Int</span> &#123;</span><br><span class="line">        <span class="keyword">if</span> (n &lt; <span class="number">0</span>) <span class="keyword">return</span> <span class="number">0</span></span><br><span class="line">        <span class="keyword">return</span> n + <span class="number">1</span></span><br><span class="line">    &#125;</span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+
+<p>如果把操作留到点击时再执行，原来的函数可能早已结束，点击代码就无法从那次调用里返回。下面给点击操作加一个日志开关。<code>enabled</code> 是布尔值，<code>true</code> 表示开启，<code>false</code> 表示关闭。</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">inline</span> <span class="function"><span class="keyword">fun</span> <span class="title">withLog</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    enabled: <span class="type">Boolean</span>,</span></span></span><br><span class="line"><span class="params"><span class="function">    <span class="keyword">noinline</span> click: () -&gt; <span class="type">Unit</span>,</span></span></span><br><span class="line"><span class="params"><span class="function">    <span class="keyword">crossinline</span> log: () -&gt; <span class="type">Unit</span></span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span>: () -&gt; <span class="built_in">Unit</span> &#123;</span><br><span class="line">    <span class="keyword">if</span> (!enabled) <span class="keyword">return</span> click</span><br><span class="line">    <span class="keyword">return</span> &#123;</span><br><span class="line">        log()</span><br><span class="line">        click()</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> click = &#123; println(<span class="string">&quot;执行&quot;</span>) &#125;</span><br><span class="line">    <span class="keyword">val</span> logged = withLog(<span class="literal">true</span>, click) &#123;</span><br><span class="line">        println(<span class="string">&quot;收到点击&quot;</span>)</span><br><span class="line">    &#125;</span><br><span class="line">    println(<span class="string">&quot;等待点击&quot;</span>)</span><br><span class="line">    logged()</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>开启时，依次打印「等待点击」「收到点击」「执行」。<code>withLog</code> 返回了一个新的 Lambda。<code>crossinline</code> 允许把 <code>log</code> 内联到这个 Lambda 里，同时禁止它做非局部返回。</li>
+<li>把 <code>true</code> 改成 <code>false</code>，只打印「等待点击」「执行」。<code>!enabled</code> 表示开关关闭。<code>noinline</code> 让 <code>click</code> 保持为普通函数值，可以直接把它返回给调用方。</li>
+</ul>
+</details>
+
+<h2 id="7-总结与自测"><a href="#7-总结与自测" class="headerlink" title="7. 总结与自测"></a>7. 总结与自测</h2><p>读到函数值时，先找出它在哪里创建，再看谁在什么时候调用它，最后检查哪些变量会留到下一次。</p>
+<h3 id="7-1-如何阅读复杂的函数类型？"><a href="#7-1-如何阅读复杂的函数类型？" class="headerlink" title="7.1 如何阅读复杂的函数类型？"></a>7.1 如何阅读复杂的函数类型？</h3><p>给 <code>build</code> 和 <code>step</code> 写出合适的函数类型。哪一行才真正做加法？</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">makeStep</span><span class="params">(step: <span class="type">Int</span>)</span></span>: (<span class="built_in">Int</span>) -&gt; <span class="built_in">Int</span> =</span><br><span class="line">    &#123; count -&gt; count + step &#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">val</span> build = ::makeStep</span><br><span class="line">    <span class="keyword">val</span> step = build(<span class="number">2</span>)</span><br><span class="line">    <span class="keyword">val</span> number = step(<span class="number">3</span>)</span><br><span class="line">    println(number)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>核对两次调用的参数和结果</summary>
+
+<p><code>build</code> 可声明为 <code>(Int) -&gt; (Int) -&gt; Int</code>。箭头向右结合，即 <code>(Int) -&gt; ((Int) -&gt; Int)</code>。<code>build(2)</code> 得到 <code>(Int) -&gt; Int</code> 类型的 <code>step</code>，记住了步长 2。直到 <code>step(3)</code> 才做加法，结果为 5。两次调用可连写成 <code>build(2)(3)</code>。如果类型是 <code>(Int, Int) -&gt; Int</code>，就得一次传入两个整数。</p>
+</details>
+
+<h3 id="7-2-保存计算结果与保存计算规则"><a href="#7-2-保存计算结果与保存计算规则" class="headerlink" title="7.2 保存计算结果与保存计算规则"></a>7.2 保存计算结果与保存计算规则</h3><p>先预测三行输出。<code>next</code> 是 <code>sumTwo</code> 接收的函数参数。程序总共调用了几次 <code>next()</code>？<code>main</code> 里定义的 <code>read</code> 总共执行了几次？</p>
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">sumTwo</span><span class="params">(next: () -&gt; <span class="type">Int</span>)</span></span> =</span><br><span class="line">    next() + next()</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    <span class="keyword">var</span> count = <span class="number">0</span></span><br><span class="line">    <span class="keyword">val</span> read = &#123;</span><br><span class="line">        count = count + <span class="number">1</span></span><br><span class="line">        count</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">val</span> saved = read()</span><br><span class="line">    println(sumTwo &#123; saved &#125;)</span><br><span class="line">    println(sumTwo(read))</span><br><span class="line">    println(count)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<details>
+<summary>逐次核对读数</summary>
+
+<p>依次输出 <code>2、5、3</code>。看每一步传给 <code>next</code> 的是哪一个函数。</p>
+<ol>
+<li><code>val saved = read()</code> 先执行一次 <code>read</code>，把 <code>count</code> 加到 1，<code>saved</code> 保存整数 1。</li>
+<li><code>sumTwo { saved }</code> 传入一个只读取 <code>saved</code> 的 Lambda。两次 <code>next()</code> 都得到 1，和为 2。<code>count</code> 仍是 1。</li>
+<li><code>sumTwo(read)</code> 把 <code>read</code> 本身传进去。两次 <code>next()</code> 分别把 <code>count</code> 加到 2 和 3，和为 5。</li>
+</ol>
+<p>两次 <code>sumTwo</code> 共调用 <code>next()</code> <strong>4 次</strong>，只有后两次执行了 <code>read</code>。加上第 1 步，<code>read</code> 总共执行 <strong>3 次</strong>，所以最后的 <code>count</code> 是 3。</p>
+</details>
+
+<h3 id="7-3-实现一个失败后自动重试的高阶函数"><a href="#7-3-实现一个失败后自动重试的高阶函数" class="headerlink" title="7.3 实现一个失败后自动重试的高阶函数"></a>7.3 实现一个失败后自动重试的高阶函数</h3><p>写一个 <code>retryOnce</code>，接收一个无参数的操作。操作返回布尔值 <code>Boolean</code>，<code>true</code> 表示成功，<code>false</code> 表示失败。首次成功就结束，失败才再试一次。想一想，如果只传入第一次的结果，还能再次执行这个操作吗？</p>
+<table>
+<thead>
+<tr>
+<th>操作结果</th>
+<th>最终结果</th>
+<th>执行次数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一次就成功</td>
+<td><code>true</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>先失败再成功</td>
+<td><code>true</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>两次都失败</td>
+<td><code>false</code></td>
+<td>2</td>
+</tr>
+</tbody></table>
+<details>
+<summary>查看实现与三组测试</summary>
+
+<figure class="highlight kotlin"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">retryOnce</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    attempt: () -&gt; <span class="type">Boolean</span></span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span>: <span class="built_in">Boolean</span> &#123;</span><br><span class="line">    <span class="keyword">if</span> (attempt()) <span class="keyword">return</span> <span class="literal">true</span></span><br><span class="line">    <span class="keyword">return</span> attempt()</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">test</span><span class="params">(</span></span></span><br><span class="line"><span class="params"><span class="function">    successAt: <span class="type">Int</span>,</span></span></span><br><span class="line"><span class="params"><span class="function">    expected: <span class="type">Boolean</span>,</span></span></span><br><span class="line"><span class="params"><span class="function">    times: <span class="type">Int</span></span></span></span><br><span class="line"><span class="params"><span class="function">)</span></span> &#123;</span><br><span class="line">    <span class="keyword">var</span> calls = <span class="number">0</span></span><br><span class="line">    <span class="keyword">val</span> result = retryOnce &#123;</span><br><span class="line">        calls = calls + <span class="number">1</span></span><br><span class="line">        calls == successAt</span><br><span class="line">    &#125;</span><br><span class="line">    check(result == expected)</span><br><span class="line">    check(calls == times)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">fun</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">    test(<span class="number">1</span>, <span class="literal">true</span>, <span class="number">1</span>)</span><br><span class="line">    test(<span class="number">2</span>, <span class="literal">true</span>, <span class="number">2</span>)</span><br><span class="line">    test(<span class="number">3</span>, <span class="literal">false</span>, <span class="number">2</span>)</span><br><span class="line">    println(<span class="string">&quot;三组检查通过&quot;</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>successAt</code> 指定第几次尝试才成功。两条 <code>check</code> 分别核对结果和次数。第一组能发现成功后多试一次的问题。第二组能发现重复读取第一次结果的错误。第三组要到第 3 次才会成功，<code>retryOnce</code> 应在第 2 次失败后停止。</p>
+</details>
+
+<p><code>twice</code> 连续调用两次，把第一次的结果交给第二次。<code>retryOnce</code> 根据第一次的结果决定是否再次调用。<strong>传入 <code>attempt()</code> 算出的布尔值，接收方只能知道这一次是否成功。传入函数 <code>attempt</code>，接收方就能决定什么时候执行、执行几次。</strong></p>
+<p><a href="/android/#language">返回 Android 技术地图</a></p>
+<h3 id="参考与复现"><a href="#参考与复现" class="headerlink" title="参考与复现"></a>参考与复现</h3><ul>
+<li><a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/functions.html">函数与参数</a>、<a target="_blank" rel="noopener" href="https://kotlinlang.org/spec/expressions.html#function-calls-and-property-access">求值顺序</a>、<a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/whatsnew14.html#references-to-functions-that-include-parameters-with-default-values">默认参数与函数引用</a>。</li>
+<li><a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/lambdas.html">Lambda 与高阶函数</a>、<a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/inline-functions.html">内联与非局部返回</a>、<a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/returns.html">返回与标签</a>。</li>
+<li><a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/java-to-kotlin-interop.html#package-level-functions">JVM 顶层函数</a>、<a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/whatsnew20.html#generation-of-lambda-functions-using-invokedynamic">Lambda 生成方式</a>、<a target="_blank" rel="noopener" href="https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-6.html">JVM 指令集</a>、<a target="_blank" rel="noopener" href="https://kotlinlang.org/docs/java-interop.html#sam-conversions">SAM 转换</a>。</li>
+</ul>
+<p>示例在 Kotlin&#x2F;JVM 2.3.20、JDK 21.0.11 下验证，目标为 JVM 17。点击顺序与边界用例在 JVM 上模拟。Android 页面用 SDK 36 编译，经 Build Tools 37.0.0 的 D8 转换为 DEX，源码对照 SDK Sources 36.1 的 <code>View.java</code>。未在设备上运行。</p>
+
+                            </div>
+
+                            
+                                <section class="post-copyright">
+                                    
+                                        <p class="copyright-item">
+                                            <span>Author:</span>
+                                            <span>yyhappynice</span>
+                                        </p>
+                                        
+                                            
+                                                <p class="copyright-item">
+                                                    <span>Permalink:</span>
+                                                    <span><a href="https://yyhappynice.github.io/2026/12/31/kotlin-functions-and-lambdas/">https://yyhappynice.github.io/2026/12/31/kotlin-functions-and-lambdas/</a></span>
+                                                </p>
+                                                
+                                                    
+                                                        <p class="copyright-item">
+                                                            <span>License:</span>
+                                                            <span>Copyright (c) 2019 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> LICENSE</span>
+                                                        </p>
+                                                        
+                                                            
+                                                                <p class="copyright-item">
+                                                                    <span>Slogan:</span>
+                                                                    <span>Do you believe in <strong>DESTINY</strong>?</span>
+                                                                </p>
+                                                                
+
+                                </section>
+                                
+                                    <section class="post-tags">
+                                        <div>
+                                            <span>Tag(s):</span>
+                                            <span class="tag">
+                                                
+                                                    
+                                                        <a href="/tags/Kotlin/"># Kotlin</a>
+                                                        
+                                                        <a href="/tags/%E5%87%BD%E6%95%B0/"># 函数</a>
+                                                        
+                                                        <a href="/tags/Lambda/"># Lambda</a>
+                                                        
+                                                        <a href="/tags/%E9%AB%98%E9%98%B6%E5%87%BD%E6%95%B0/"># 高阶函数</a>
+                                                        
+                                                            
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <a href="javascript:window.history.back();">back</a>
+                                            <span>· </span>
+                                            <a href="/">home</a>
+                                        </div>
+                                    </section>
+                                    <section class="post-nav">
+                                        
+                                                
+                                                    <a class="next" rel="next" href="/2026/12/14/kotlin-variables-and-numbers/">Kotlin 变量、空安全与数值运算</a>
+                                                    
+                                    </section>
+
+                                    <script src="https://giscus.app/client.js" data-repo="yyhappynice/yyhappynice.github.io"
+  data-repo-id="MDEwOlJlcG9zaXRvcnkxNTk5NTcwNzA=" data-category="Announcements" data-category-id="DIC_kwDOCYjATs4Cwd0z"
+  data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom"
+  data-theme="preferred_color_scheme" data-lang="zh-CN" crossorigin="anonymous" async>
+  </script>
+
+                        </article>
+</div>
+            </div>
+            <footer id="footer" class="footer">
+    <div class="copyright">
+        <span>© yyhappynice | Powered by <a href="https://hexo.io" target="_blank">Hexo</a> & <a href="https://github.com/Siricee/hexo-theme-Chic" target="_blank">Chic</a></span>
+    </div>
+</footer>
+
+    </div>
+</body>
+
+</html>

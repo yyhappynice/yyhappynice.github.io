@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="230" viewBox="0 0 550 230" role="img" aria-labelledby="title desc" font-family="Monaco, 'PingFang SC', Menlo, Consolas, monospace" text-anchor="middle">
+  <title id="title">函数类型和 Lambda 里的两个箭头</title>
+  <desc id="desc">第一行是函数类型，输入和输出都是 Int。第二行是 Lambda，参数为 count，计算 count 加一。第三行调用 added，输入 3，结果是 4。</desc>
+  <rect width="550" height="230" rx="14" fill="#f3f7ff"/>
+  <rect x="13" y="83" width="524" height="64" rx="9" fill="white" stroke="#d0dff8"/>
+  <g font-size="19" fill="#254363" text-anchor="start" font-weight="600">
+    <text x="28" y="51">函数类型</text>
+    <text x="28" y="122">Lambda</text>
+    <text x="28" y="193">added(3)</text>
+  </g>
+  <path d="M228 61v32 M228 137v32" stroke="#87aae6" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M435 61v32 M435 137v32" stroke="#dea283" stroke-width="2" stroke-dasharray="4 4"/>
+  <g font-size="21" font-weight="600">
+    <g fill="#0052e0">
+      <text x="228" y="51">(Int)</text>
+      <text x="228" y="122">count: Int</text>
+      <text x="228" y="195" font-size="25">3</text>
+    </g>
+    <g fill="#142947">
+      <text x="332" y="51">-&gt;</text>
+      <text x="140" y="122">{</text>
+      <text x="332" y="122">-&gt;</text>
+      <text x="517" y="122">}</text>
+      <text x="332" y="194" font-size="25">→</text>
+    </g>
+    <g fill="#a43d15">
+      <text x="435" y="51">Int</text>
+      <text x="435" y="122">count + 1</text>
+      <text x="435" y="195" font-size="25">4</text>
+    </g>
+  </g>
+</svg>

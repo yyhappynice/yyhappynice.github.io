@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="540" height="250" viewBox="0 0 540 250" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif" fill="#142947">
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="250" viewBox="0 0 540 250" role="img" aria-labelledby="title desc" font-family="Monaco, 'PingFang SC', Menlo, Consolas, monospace" fill="#142947">
   <title id="title">IEEE 754 二进制浮点数的三个字段</title>
   <desc id="desc">两条色带各占一行，按各字段在本行所占比例绘制。Float 共 32 位，Double 共 64 位，最高位均为符号位。</desc>
   <rect width="540" height="250" rx="12" fill="#f3f7ff"/>
