@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="540" height="267" viewBox="0 0 540 267" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif" text-anchor="middle" fill="#142947">
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="267" viewBox="0 0 540 267" role="img" aria-labelledby="title desc" font-family="Monaco, 'PingFang SC', Menlo, Consolas, monospace" text-anchor="middle" fill="#142947">
   <title id="title">安全调用和整数解析产生的空值</title>
   <desc id="desc">空值跳过解析。空串和 abc 执行解析但失败。这三者都得到 null，只有字符串 0 解析为整数 0。</desc>
   <defs>
     <marker id="arrow" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L6 3.5L0 7Z" fill="#7591bc"/></marker>
   </defs>
   <rect width="540" height="267" rx="12" fill="#f3f7ff"/>
-  <text x="270" y="33" font-weight="700" font-size="21" font-family="Menlo, Consolas, monospace">text?.toIntOrNull()</text>
+  <text x="270" y="33" font-weight="700" font-size="21">text?.toIntOrNull()</text>
   <g fill="white" stroke="#b6ccf7" stroke-width="1.5">
     <rect x="17" y="53" width="112" height="43" rx="8"/>
     <rect x="148" y="53" width="112" height="43" rx="8"/>
     <rect x="279" y="53" width="112" height="43" rx="8"/>
     <rect x="410" y="53" width="112" height="43" rx="8"/>
   </g>
-  <g font-size="21" font-family="Menlo, Consolas, monospace">
+  <g font-size="21">
     <text x="73" y="82" fill="#a43d15">null</text>
     <text x="204" y="82">""</text>
     <text x="335" y="82">"abc"</text>
@@ -31,7 +31,7 @@
   </g>
   <rect x="148" y="204" width="112" height="44" rx="9" fill="#ffede4" stroke="#ecb598"/>
   <rect x="410" y="204" width="112" height="44" rx="9" fill="#dfeaff" stroke="#94b6f6"/>
-  <g font-weight="700" font-size="23" font-family="Menlo, Consolas, monospace">
+  <g font-weight="700" font-size="23">
     <text x="204" y="234" fill="#a43d15">null</text>
     <text x="466" y="234" fill="#0052ff">0</text>
   </g>

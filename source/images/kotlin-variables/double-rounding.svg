@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="540" height="230" viewBox="0 0 540 230" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif" text-anchor="middle" fill="#142947">
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="230" viewBox="0 0 540 230" role="img" aria-labelledby="title desc" font-family="Monaco, 'PingFang SC', Menlo, Consolas, monospace" text-anchor="middle" fill="#142947">
   <title id="title">0.1 加 0.2 的 Double 舍入过程</title>
   <desc id="desc">两个近似值的精确和位于相邻 Double 的中点。右端的二进制有效数字末位为 0，舍入到右端，打印为 0.30000000000000004。</desc>
   <rect width="540" height="230" rx="12" fill="#f3f7ff"/>
@@ -11,7 +11,7 @@
   <circle cx="413" cy="97" r="14" fill="#dbe7ff"/>
   <circle cx="413" cy="97" r="8" fill="#0052ff"/>
   <path d="M270 115 Q340 171 410 116 M397 116 L410 116 L407 129" fill="none" stroke="#0052ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <g font-size="19" font-family="Menlo,Consolas,monospace">
+  <g font-size="19">
     <text x="127" y="175">0.3</text>
     <text x="413" y="175" fill="#0052ff" font-weight="700">0.30000000000000004</text>
   </g>
