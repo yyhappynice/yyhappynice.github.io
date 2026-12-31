@@ -545,7 +545,7 @@ println(done * 100L / total)
 
 </details>
 
-[返回 Android 技术地图](/android/#language)
+[返回 Android 技术地图](/android/#language) · 继续阅读 {% post_link kotlin-functions-and-lambdas 'Kotlin 函数、Lambda 与高阶函数' %}
 
 ### 参考与复现
 

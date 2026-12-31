@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="330" viewBox="0 0 540 330" role="img" aria-labelledby="title desc" font-family="Monaco, 'PingFang SC', Menlo, Consolas, monospace" text-anchor="middle">
+  <title id="title">绑定按钮和第一次点击的执行顺序</title>
+  <desc id="desc">先读左列。页面绑定时执行 makeClick，先显示 0，再设置监听器。之后读右列。首次点击触发 onClick，执行 click 函数，显示 1。</desc>
+  <defs>
+    <marker id="tip" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#7089af"/>
+    </marker>
+  </defs>
+  <rect width="540" height="330" rx="14" fill="#f3f7ff"/>
+  <path d="M270 20V310" stroke="#bed0ea" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <g font-size="21" font-weight="650">
+    <text x="137" y="39" fill="#144caa">页面绑定时</text>
+    <text x="403" y="39" fill="#994120">第一次点击时</text>
+  </g>
+  <g fill="white" stroke-width="1.4">
+    <g stroke="#9ebfee">
+      <rect x="20" y="60" width="234" height="46" rx="9"/>
+      <rect x="20" y="137" width="234" height="46" rx="9"/>
+      <rect x="20" y="214" width="234" height="46" rx="9"/>
+    </g>
+    <g stroke="#e7b591">
+      <rect x="286" y="60" width="234" height="46" rx="9"/>
+      <rect x="286" y="137" width="234" height="46" rx="9"/>
+      <rect x="286" y="214" width="234" height="46" rx="9"/>
+    </g>
+  </g>
+  <g stroke="#7089af" stroke-width="2" marker-end="url(#tip)">
+    <path d="M137 109v24"/>
+    <path d="M137 186v24"/>
+    <path d="M403 109v24"/>
+    <path d="M403 186v24"/>
+  </g>
+  <g fill="#142947" font-weight="550" font-size="20">
+    <text x="137" y="90">makeClick(3) { … }</text>
+    <text x="137" y="167">show(0)</text>
+    <text x="137" y="244" font-size="18">setOnClickListener</text>
+    <text x="403" y="90">onClick(view)</text>
+    <text x="403" y="167">click()</text>
+    <text x="403" y="244">show(1)</text>
+  </g>
+  <g font-size="20" font-weight="600">
+    <text x="137" y="302" fill="#144caa">屏幕显示 0</text>
+    <text x="403" y="302" fill="#994120">屏幕显示 1</text>
+  </g>
+</svg>

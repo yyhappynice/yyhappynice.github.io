@@ -34,7 +34,7 @@
 
 ### 01 语言基础
 
-- **Android**　从 `val`、`var`、类型推断与空安全，到函数、Lambda、集合和数据类。再用接口、泛型与型变、扩展函数、委托和 DSL 表达可复用的规则。
+- **Android**　从 [Kotlin 变量、空安全与数值运算](source/_posts/kotlin-variables-and-numbers.md)和 [Kotlin 函数、Lambda 与高阶函数](source/_posts/kotlin-functions-and-lambdas.md)学起，再用集合和数据类组织数据。随后学习接口、泛型与型变、扩展函数、委托和 DSL，表达可复用的规则。
 - **iOS**　从 `let`、`var`、Optional、函数、闭包与集合，到结构体、类和枚举的值与引用语义。再学习协议、关联类型、泛型、扩展、属性包装器、代理和 Result Builder。
 - **练习**　将摄氏温度字符串转换为华氏温度。输入 `-40`、`1`、`0` 应得到 `-40`、`33.8`、`32`。再加入空串和非法字符，检查解析失败与有效的零能否区分。
 
